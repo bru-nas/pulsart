@@ -427,7 +427,16 @@ footer{font-size:11.5px;color:var(--mut);margin-top:26px}
 @media (min-width:1500px){.hero{padding:112px 72px 24px!important}}
 @media (max-width:899px){section{padding:48px 0}.final{padding-bottom:80px}}
 </style>
-<style id="ctr2p">#ctr h1:before,#ctr h1:after{content:none!important;display:none!important}#ctr h1{padding:0!important}body:not(.pp-print) #ctr{font-size:10.3pt!important;line-height:1.32!important}body:not(.pp-print) #ctr h1{font-size:13pt!important;margin:0 0 6px!important}body:not(.pp-print) #ctr h4{margin:7px 0 2px!important;font-size:10.3pt!important}body:not(.pp-print) #ctr p{margin:0 0 3px!important;line-height:1.32!important}body:not(.pp-print) #ctr .sg{margin-top:22px!important}body:not(.pp-print) #ctr .dt{margin-top:8px!important}@page{margin:12mm 15mm 12mm 15mm}</style></head>
+<style id="ctr2p">#ctr h1:before,#ctr h1:after{content:none!important;display:none!important}#ctr h1{padding:0!important}body:not(.pp-print) #ctr{font-size:10.3pt!important;line-height:1.32!important}body:not(.pp-print) #ctr h1{font-size:13pt!important;margin:0 0 6px!important}body:not(.pp-print) #ctr h4{margin:7px 0 2px!important;font-size:10.3pt!important}body:not(.pp-print) #ctr p{margin:0 0 3px!important;line-height:1.32!important}body:not(.pp-print) #ctr .sg{margin-top:22px!important}body:not(.pp-print) #ctr .dt{margin-top:8px!important}@page{margin:12mm 15mm 12mm 15mm}</style><style id="lado">
+.car{margin:10px 0 0}
+.rail{display:flex;justify-content:center;gap:12px;overflow:visible;scroll-snap-type:none;padding:18px 20px 24px}
+.vcard{flex:1 1 0;min-width:0;max-width:256px;width:auto;transform:none!important;opacity:1!important;box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 0 1px rgba(242,184,99,.35);border-radius:16px}
+.nav,.dots,.count{display:none!important}
+.vcard .cap{font-size:.62rem;left:8px;right:8px;bottom:8px;line-height:1.3}
+@media(max-width:600px){.car{margin:10px -20px 0}.rail{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;gap:12px;padding:18px 20px 24px;-webkit-overflow-scrolling:touch}.vcard{flex:none;width:min(62vw,240px);max-width:none;scroll-snap-align:start;border-radius:18px}.vcard .cap{font-size:.7rem}}
+@media(min-width:900px){.rail{gap:20px}.vcard .cap{font-size:.74rem}}
+</style>
+</head>
 <body>
 
 <script>{document.documentElement.classList.add("lock");setTimeout(function(){document.documentElement.classList.remove("lock");document.documentElement.classList.add("go")},25000)}</script>
@@ -648,8 +657,8 @@ const VIDEOS = [
   {f:"o3", id:"v2783", t:"Voz, violão e bateria"},
   {f:"o3", id:"v2782", t:"Voz, violão e bateria"},
   {f:"o3", id:"v2788", t:"Voz, violão e bateria"},
-  {f:"o4", id:"v2787", t:"Voz, violão, bateria e sanfona"},
   {f:"o4", id:"v2786", t:"Voz, violão, bateria e sanfona"},
+  {f:"o4", id:"v2787", t:"Voz, violão, bateria e sanfona"},
   {f:"o4", id:"v2785", t:"Voz, violão, bateria e sanfona"}
 ];
 const ABAS = [
@@ -727,8 +736,7 @@ $("#dots").addEventListener("click",e=>{const d=e.target.closest("[data-dot]"); 
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-aba]"); if(!b)return; pauseAll(); aba=b.dataset.aba; drawTabs();});
 $("#rail").addEventListener("click",e=>{
   const b=e.target.closest("[data-vid]"); if(!b)return;
-  const card=b.closest(".vcard"), i=+card.dataset.i;
-  if(!card.classList.contains("on")){ goTo(i); return; }
+  const card=b.closest(".vcard");
   pauseAll();
   const v=document.createElement("video");
   v.src=blobUrl(b.dataset.vid+".mp4"); v.controls=true; v.playsInline=true; v.autoplay=true; v.preload="auto";
