@@ -1915,8 +1915,9 @@ var sk=D.querySelector("#intro .isk");if(sk)sk.addEventListener("click",function
    <label>Nome completo</label><input id="d-nome">
    <div class="g2"><div><label>CPF ou CNPJ</label><input id="d-cpf" inputmode="numeric" placeholder="CPF ou CNPJ"></div><div><label>Banco</label><input id="d-banco"></div></div>
    <label>Chave Pix</label><input id="d-pix">
-   <div class="g2"><div><label>Sinal: % no ato da contratação</label><input id="d-sinal" type="number" min="0" max="100" value="50"></div><div><label>2ª parcela: % antes do evento</label><input id="d-p2" type="number" min="0" max="100" value="50"></div></div>
-   <div class="g2"><div><label>2ª parcela: quantos dias antes do evento</label><input id="d-p2d" type="number" min="0" max="365" value="7"></div><div><label>Restante: % no dia do evento</label><input id="d-p3" readonly value="0" style="opacity:.7"></div></div>
+   <div class="g2"><div><label>1ª parcela (sinal): % no ato da contratação</label><input id="d-sinal" type="number" min="0" max="100" value="50"></div><div><label>Soma das parcelas</label><input id="d-tot" readonly value="100%" style="opacity:.7"></div></div>
+   <div class="g2"><div><label>2ª parcela: %</label><input id="d-p2" type="number" min="0" max="100" value="50"></div><div><label>2ª parcela: dias antes do evento</label><input id="d-p2d" type="number" min="0" max="365" value="7"></div></div>
+   <div class="g2"><div><label>3ª parcela: %</label><input id="d-p3" type="number" min="0" max="100" value="0"></div><div><label>3ª parcela: dias antes (0 = no dia do evento)</label><input id="d-p3d" type="number" min="0" max="365" value="0"></div></div>
    <label>Cidade/UF do foro</label><input id="d-foro" value="" placeholder="Ex.: Recife, Estado de Pernambuco">
    <button class="bt o" id="d-salvar">Salvar meus dados</button><span id="d-ok" style="color:#9fd69f"></span>
   </div>
@@ -2086,7 +2087,7 @@ function view(n){views.forEach(v=>$("#"+v).style.display=(v===n?"block":"none"))
 $("#pnx").onclick=()=>{pn.classList.remove("on");document.body.style.overflow=""};
 $("#sair").onclick=()=>$("#pnx").onclick();
 function entrar(){ const s=load(), d=s.d||{};
-  $("#d-nome").value=d.nome||"";$("#d-cpf").value=d.cpf||"";$("#d-banco").value=d.banco||"";$("#d-pix").value=d.pix||"";$("#d-sinal").value=d.sinal??50;$("#d-p2").value=d.p2??Math.max(0,100-(d.sinal??50));$("#d-p2d").value=d.p2d??7;pgSync();$("#d-foro").value=d.foro||"";
+  $("#d-nome").value=d.nome||"";$("#d-cpf").value=d.cpf||"";$("#d-banco").value=d.banco||"";$("#d-pix").value=d.pix||"";$("#d-sinal").value=d.sinal??50;$("#d-p2").value=d.p2??Math.max(0,100-(d.sinal??50));$("#d-p2d").value=d.p2d??7;$("#d-p3").value=d.p3??0;$("#d-p3d").value=d.p3d??0;pgSync();$("#d-foro").value=d.foro||"";
   setVal(); view("v-app")}
 /*ADAPTER_BEGIN*/
 const PAGE_DATA={"precos": [], "midia": [{"id": "hero", "tipo": "img", "label": "Foto principal (topo do site)", "grupo": "Fotos"}]};
@@ -2576,14 +2577,17 @@ async function aplicarPublico(){
       else{ const [p,t]=await Promise.all([m.tipo==="vid"?dbGet("midia/"+PAGE.art+"/"+m.id+"/p"):null,m.tipo==="aud"?dbGet("midia/"+PAGE.art+"/"+m.id+"/t"):null]); PAGE.aplicar(m.id,{lazy:true,poster:p,t:t}) } }catch(_){}}))}catch(_){}}
 aplicarPublico();
 
-function pgSync(){const a=Math.min(100,Math.max(0,+$("#d-sinal").value||0)),b=Math.max(0,Math.min(100-a,+$("#d-p2").value||0));$("#d-p3").value=Math.max(0,100-a-b)}
-["d-sinal","d-p2"].forEach(i=>$("#"+i).addEventListener("input",pgSync));
-function PG_(tot,d){const a=Math.min(100,Math.max(0,+d.sinal||0)),b=d.p2==null?Math.max(0,100-a):Math.max(0,Math.min(100-a,+d.p2||0)),c=Math.max(0,100-a-b),dias=d.p2d==null?7:Math.max(0,Math.round(+d.p2d||0));
- const va=Math.round(tot*a)/100,vb=Math.round(tot*b)/100,vc=Math.round((tot-va-vb)*100)/100,m=x=>`no valor de ${brl(x)} (${reaisExt(x)})`,dd=dias===1?"1 (um) dia":`${dias} dias`;
- const P=[];if(a>0)P.push([a,`${a}% (sinal) no ato da contratação, ${m(va)}`]);if(b>0)P.push([b,`${b}% até ${dd} antes da data do evento, ${m(vb)}`]);if(c>0)P.push([c,`${c}% no dia da apresentação, ${m(vc)}`]);
- if(P.length===1)return P[0][0]>=100?(a>0?"integralmente no ato da contratação.":(b>0?`integralmente até ${dd} antes da data do evento.`:"integralmente no dia da apresentação.")):P[0][1]+".";
- return P.slice(0,-1).map(x=>x[1]).join("; ")+"; e "+P[P.length-1][1]+"."}
-$("#d-salvar").onclick=()=>{const s=load();s.d={nome:$("#d-nome").value.trim(),cpf:$("#d-cpf").value.trim(),banco:$("#d-banco").value.trim(),pix:$("#d-pix").value.trim(),sinal:Math.min(100,Math.max(0,+$("#d-sinal").value||0)),p2:Math.max(0,Math.min(100-(Math.min(100,Math.max(0,+$("#d-sinal").value||0))),+$("#d-p2").value||0)),p2d:Math.max(0,Math.round(+$("#d-p2d").value||0)),foro:$("#d-foro").value.trim()};save(s);$("#d-ok").textContent=" ✓ salvo";setTimeout(()=>$("#d-ok").textContent="",2000)};
+function pgTot(){return (+$("#d-sinal").value||0)+(+$("#d-p2").value||0)+(+$("#d-p3").value||0)}
+function pgSync(){const t=pgTot();$("#d-tot").value=t+"%"+(t===100?"":" (precisa dar 100%)");$("#d-tot").style.color=t===100?"":"#c0392b"}
+["d-sinal","d-p2","d-p3"].forEach(i=>$("#"+i).addEventListener("input",pgSync));
+function PG_(tot,d){const a=+d.sinal||0,b=d.p2==null?Math.max(0,100-a):+d.p2||0,c=+d.p3||0,db=d.p2d==null?7:Math.max(0,Math.round(+d.p2d||0)),dc=Math.max(0,Math.round(+d.p3d||0));
+ const q=n=>n<=0?"no dia da apresentação":(n===1?"até 1 (um) dia antes da data do evento":`até ${n} dias antes da data do evento`);
+ const L=[[a,"no ato da contratação"+(a<100?" (sinal)":"")],[b,q(db)],[c,q(dc)]].filter(x=>x[0]>0);
+ if(!L.length)return "no dia da apresentação.";
+ let acc=0;const P=L.map((x,i)=>{let v=i===L.length-1?Math.round((tot-acc)*100)/100:Math.round(tot*x[0])/100;acc+=v;return `${x[0]}% ${x[1]}, no valor de ${brl(v)} (${reaisExt(v)})`});
+ if(P.length===1)return L[0][0]>=100?(L[0][1].replace(" (sinal)","").replace(/^/,"integralmente ")+"."):P[0]+".";
+ return P.slice(0,-1).join("; ")+"; e "+P[P.length-1]+"."}
+$("#d-salvar").onclick=()=>{if(pgTot()!==100){$("#d-ok").textContent=" A soma das parcelas precisa dar 100%";setTimeout(()=>$("#d-ok").textContent="",3500);return}const s=load();s.d={nome:$("#d-nome").value.trim(),cpf:$("#d-cpf").value.trim(),banco:$("#d-banco").value.trim(),pix:$("#d-pix").value.trim(),sinal:+$("#d-sinal").value||0,p2:+$("#d-p2").value||0,p2d:Math.max(0,Math.round(+$("#d-p2d").value||0)),p3:+$("#d-p3").value||0,p3d:Math.max(0,Math.round(+$("#d-p3d").value||0)),foro:$("#d-foro").value.trim()};save(s);$("#d-ok").textContent=" ✓ salvo";setTimeout(()=>$("#d-ok").textContent="",2000)};
 function tot_(){const v=+$("#c-val").value||0,x=+$("#c-ext").value||0,hx=$("#c-mot").value==="Hora extra"; $("#c-tot").textContent=v?("Total do contrato: "+brl(hx?v:v+x)+(hx&&x>0?" (hora extra à parte: "+brl(x)+", só se houver)":"")):""}
 function setVal(){const v=$("#c-fmt").value.split("|")[2]; $("#c-val").value=v; tot_()}
 ["c-val","c-ext"].forEach(i=>$("#"+i).addEventListener("input",tot_));$("#c-mot").addEventListener("change",tot_);
