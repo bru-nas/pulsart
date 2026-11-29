@@ -232,7 +232,7 @@ function pintar() {
   $('sel').hidden = !esconde; if (esconde) $('selN').textContent = PROD[base].nome;
   $('hProd').parentElement.style.display = esconde ? 'none' : '';
   $('cPlano').hidden = u;
-  const of = $('oferta'); of.hidden = true;
+  const of = $('oferta'); of.hidden = base !== 'siap';
   of.style.display = of.hidden ? 'none' : 'flex';
   if (!of.hidden) $('oferTx').innerHTML = OFERTA[base];
   $('oferCk').checked = extra;
