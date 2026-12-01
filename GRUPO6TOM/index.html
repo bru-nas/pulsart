@@ -589,7 +589,7 @@ html,body{background:#0a0908}
 .plano .n{color:var(--ac2)}
 .plano .act{margin-top:auto;padding-top:22px}
 .plano .preco{font-size:3.2rem;color:var(--tx);text-shadow:3px 3px 0 #000}
-.fnote{text-align:center;margin:28px auto 0;opacity:.78;max-width:560px}
+.fnote{list-style:none;padding:0;text-align:center;margin:32px auto 0;max-width:640px;display:flex;flex-direction:column;gap:8px}.fnote li{opacity:.85;line-height:1.5}.fnote b{color:var(--ac2)}
 #fmtw{display:block}
 /* rodapé / final */
 footer img{width:190px}
@@ -650,7 +650,7 @@ setTimeout(function(){sp.style.display="none"},3500);
 <section class="fmt" id="formatos"><div class="wrap"><div class="shead rv"><div class="tag">O show</div><h2 class="st">Leve para o seu evento</h2></div>
 <div class="planos two"><article class="plano rv"><div class="n">01</div><h3>Roda de samba</h3><div class="r">2h30 de apresentação</div><div class="act"><div class="preco">R$ 1.200</div><button class="btn b1 pick" type="button" data-i="Roda de samba">Quero este show</button></div></article>
 <article class="plano rv"><div class="n">02</div><h3>Banda Completa</h3><div class="r">2h30 de apresentação</div><div class="act"><div class="preco">R$ 1.700</div><button class="btn b1 pick" type="button" data-i="Banda Completa">Quero este show</button></div></article></div>
-<p class="fnote rv">Chame no WhatsApp e confirme a disponibilidade da sua data.</p></div></section>
+<ul class="fnote rv"><li>Fora da cidade de Três Rios, o valor do deslocamento deve ser combinado.</li><li>O serviço de sonorização para o evento tem acréscimo de <b>R$ 600</b>.</li><li>Chame no WhatsApp e confirme a disponibilidade da sua data.</li></ul></div></section>
 <section class="final" id="contato"><div class="wrap"><div class="tag rv">Contratação</div><h2 class="rv">Leve o Grupo 6TOM <em class="pisca">pro seu evento</em></h2><p class="rv">Chame no WhatsApp, conte sobre a festa e combine os detalhes.</p>
 <div class="btns rv"><button class="btn b1" data-open type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.46-9.44 2.52 0 4.9.99 6.68 2.77a9.4 9.4 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.43 9.45zM20.1 3.9A11.4 11.4 0 0 0 12.04.5C5.74.5.6 5.63.6 11.93c0 2.02.53 3.98 1.53 5.72L.5 23.5l6.02-1.58a11.4 11.4 0 0 0 5.52 1.4h.01c6.3 0 11.44-5.13 11.44-11.43 0-3.05-1.19-5.92-3.4-8.09z"/></svg> Chamar no WhatsApp</button><a class="btn b2" href="https://instagram.com/grupo6tom" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.1a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg> @grupo6tom</a></div></div></section>
 </main>
@@ -663,7 +663,7 @@ setTimeout(function(){sp.style.display="none"},3500);
  <label for="nome">Seu nome</label><input id="nome" placeholder="Como podemos te chamar?"><div class="er2" id="e-nome">Digite seu nome.</div>
  <label for="tpev">Tipo de evento (opcional)</label><input id="tpev" placeholder="Ex.: aniversário, casamento, festa corporativa">
  <label for="pess">Quantidade de pessoas no evento</label><input id="pess" type="number" min="1" inputmode="numeric" placeholder="Ex.: 150"><div class="er2" id="e-pess">Digite quantas pessoas, aproximadamente.</div>
- <label for="cdev">Cidade do evento</label><input id="cdev" placeholder="Ex.: Volta Redonda - RJ"><div class="er2" id="e-cd">Digite a cidade do evento.</div>
+ <label for="cdev">Cidade do evento</label><input id="cdev" placeholder="Ex.: Três Rios - RJ"><div class="er2" id="e-cd">Digite a cidade do evento.</div>
  <label for="dtev">Data do evento (se já souber)</label><input id="dtev" placeholder="Ex.: 18/12">
  <button class="btn go b1" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.46-9.44 2.52 0 4.9.99 6.68 2.77a9.4 9.4 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.43 9.45zM20.1 3.9A11.4 11.4 0 0 0 12.04.5C5.74.5.6 5.63.6 11.93c0 2.02.53 3.98 1.53 5.72L.5 23.5l6.02-1.58a11.4 11.4 0 0 0 5.52 1.4h.01c6.3 0 11.44-5.13 11.44-11.43 0-3.05-1.19-5.92-3.4-8.09z"/></svg> Enviar pelo WhatsApp</button></form></div></div>
 
@@ -706,7 +706,7 @@ setTimeout(function(){sp.style.display="none"},3500);
    <label>Nome completo</label><input id="d-nome">
    <div class="g2"><div><label>CPF ou CNPJ</label><input id="d-cpf" inputmode="numeric" placeholder="CPF ou CNPJ"></div><div><label>Banco</label><input id="d-banco"></div></div>
    <label>Chave Pix</label><input id="d-pix">
-   <div class="g2"><div><label>Sinal (% no ato da contratação)</label><input id="d-sinal" type="number" min="0" max="100" value="50"></div><div><label>Cidade/UF do foro</label><input id="d-foro" value="Estado do Rio de Janeiro"></div></div>
+   <div class="g2"><div><label>Sinal (% no ato da contratação)</label><input id="d-sinal" type="number" min="0" max="100" value="50"></div><div><label>Cidade/UF do foro</label><input id="d-foro" value="Três Rios, Estado do Rio de Janeiro"></div></div>
    <button class="bt o" id="d-salvar">Salvar meus dados</button><span id="d-ok" style="color:#9fd69f"></span>
   </div>
   <div class="box"><h3>Novo contrato</h3>
@@ -808,7 +808,7 @@ function view(n){views.forEach(v=>$("#"+v).style.display=(v===n?"block":"none"))
 $("#pnx").onclick=()=>{pn.classList.remove("on");document.body.style.overflow=""};
 $("#sair").onclick=()=>$("#pnx").onclick();
 function entrar(){ const s=load(), d=s.d||{};
-  $("#d-nome").value=d.nome||"";$("#d-cpf").value=d.cpf||"";$("#d-banco").value=d.banco||"";$("#d-pix").value=d.pix||"";$("#d-sinal").value=d.sinal??50;$("#d-foro").value=d.foro||"Estado do Rio de Janeiro";
+  $("#d-nome").value=d.nome||"";$("#d-cpf").value=d.cpf||"";$("#d-banco").value=d.banco||"";$("#d-pix").value=d.pix||"";$("#d-sinal").value=d.sinal??50;$("#d-foro").value=d.foro||"Três Rios, Estado do Rio de Janeiro";
   setVal(); view("v-app")}
 /*ADAPTER_BEGIN*/
 const PAGE_DATA={"precos": [{"id": "p0", "label": "Roda de samba", "i": 0}, {"id": "p1", "label": "Banda Completa", "i": 1}], "midia": [{"id": "hero", "tipo": "img", "label": "Foto principal (topo do site)", "grupo": "Fotos"}, {"id": "g0", "tipo": "img", "label": "Foto da galeria 1", "grupo": "Fotos"}, {"id": "g1", "tipo": "img", "label": "Foto da galeria 2", "grupo": "Fotos"}, {"id": "g2", "tipo": "img", "label": "Foto da galeria 3", "grupo": "Fotos"}, {"id": "g3", "tipo": "img", "label": "Foto da galeria 4", "grupo": "Fotos"}, {"id": "g4", "tipo": "img", "label": "Foto da galeria 5", "grupo": "Fotos"}]};
@@ -1344,7 +1344,7 @@ $("#c-gerar").onclick=()=>{
   const sp=d.sinal||0, sinal=Math.round(tot*sp)/100, hoje=new Date(), hj=`${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,"0")}-${String(hoje.getDate()).padStart(2,"0")}`;
   const pg=sp>0&&sp<100?`${sp}% (sinal) no ato da contratação, no valor de ${brl(sinal)} (${reaisExt(sinal)}), e o saldo restante de ${brl(tot-sinal)} (${reaisExt(tot-sinal)}) no dia da apresentação.`:(sp>=100?"integralmente no ato da contratação.":"integralmente no dia da apresentação.");
   const banco=d.banco?` — ${d.banco}`:"";
-  const cidade=(d.foro||"Estado do Rio de Janeiro");
+  const cidade=(d.foro||"Três Rios, Estado do Rio de Janeiro");
   const S=[
    ["CONTRATO DE PRESTAÇÃO DE SERVIÇOS ARTÍSTICOS MUSICAIS",null],
    ["I – DA IDENTIFICAÇÃO DAS PARTES CONTRATANTES",[
