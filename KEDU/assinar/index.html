@@ -127,7 +127,7 @@ footer a{color:var(--mute)}
       <div class="opts dois" id="gPlano">
         <button type="button" class="opt" data-v="mensal" aria-pressed="true"><b>Mensal</b><small>Pague só quando for usar</small><span class="pv" id="pvM"></span></button>
         <button type="button" class="opt" data-v="semestral" id="bSem" aria-pressed="false"><b>Semestral</b><small>6 meses, pagamento único</small><span class="pv" id="pvS"></span></button>
-        <button type="button" class="opt" data-v="anual" aria-pressed="false"><span class="tag">Melhor valor</span><b>Anual</b><small id="sAnual">12 meses, pagamento único</small><span class="pv" id="pvA"></span></button>
+        <button type="button" class="opt" data-v="anual" aria-pressed="false"><span class="tag">Melhor valor</span><b>Anual</b><small id="sAnual">10 meses de aula, pagamento único</small><span class="pv" id="pvA"></span></button>
       </div>
       <label class="ofer" id="recL" style="display:none;margin-top:10px"><input type="checkbox" id="recCk"><span>Renovar sozinho todo mês <em>(opcional; sem marcar, cada pagamento vale 30 dias e você paga de novo só quando quiser)</em></span></label>
     </section>
@@ -187,9 +187,9 @@ const cart = v => Math.round(v * 103) / 100;
 const trio = v => ({ pix: v, boleto: v, cartao: cart(v) });
 const trioA = (v, px) => ({ pix: px, boleto: v, cartao: v });
 const PROD = {
-  siap:     { nome:'K.Edu para sistemas', mensal:trio(34.90), semestral:{ pix:179.90, boleto:179.90, cartao:179.90 }, anual:trioA(299.90, 269.91), dias:365, sAnual:'12 meses, pagamento único' },
+  siap:     { nome:'K.Edu para sistemas', mensal:trio(34.90), semestral:{ pix:179.90, boleto:179.90, cartao:179.90 }, anual:trioA(299.90, 269.91), dias:300, sAnual:'10 meses de aula, pagamento único' },
   corrige:  { nome:'K.Edu Corrige', mensal:trio(129.90), anual:trioA(1299, 1169.10), dias:365, sAnual:'12 meses, pagamento único' },
-  combo:    { nome:'K.Edu para sistemas + K.Edu Corrige', mensal:trio(144.90), anual:trioA(1399.90, 1259.91), dias:365, sAnual:'12 meses, pagamento único' },
+  combo:    { nome:'K.Edu para sistemas + K.Edu Corrige', mensal:trio(144.90), anual:trioA(1399.90, 1259.91), dias:300, sAnual:'10 meses de aula, pagamento único' },
   upgrade:  { nome:'K.Edu Corrige (só a diferença)', mensal:trio(110), anual:trioA(1100, 990), dias:365, sAnual:'12 meses, pagamento único' },
   pacote30: { nome:'Pacote de 30 redações', unico:trio(29.90) },
   pacote100:{ nome:'Pacote de 100 redações', unico:trio(79.90) }
@@ -257,7 +257,7 @@ function pintar() {
     $('pvA').innerHTML = brl(P.anual[forma]) + '<small style="font-size:13px;font-weight:500;color:var(--mute)"> /ano</small>';
   }
   $('rProd').textContent = P.nome;
-  $('rPlano').textContent = u ? 'Pacote avulso' : plano === 'mensal' ? (recorrente ? 'Mensal (renova sozinho)' : 'Mensal (30 dias)') : plano === 'semestral' ? 'Semestral' : 'Anual';
+  $('rPlano').textContent = u ? 'Pacote avulso' : plano === 'mensal' ? (recorrente ? 'Mensal (renova sozinho)' : 'Mensal (30 dias)') : plano === 'semestral' ? 'Semestral' : (pr === 'siap' || pr === 'combo' ? 'Anual (10 meses de aula)' : 'Anual');
   $('rForma').textContent = (forma==='pix' && plano==='mensal' && recorrente && !u) ? 'Pix Automático' : NOMES[forma];
   $('bPix').textContent = plano==='mensal' && recorrente && !u ? 'Pix Automático' : 'Pix';
   $('rTipo').textContent = u || plano !== 'mensal' || !recorrente ? 'pagamento único' : 'por mês';
