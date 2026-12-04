@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Página pocket · PULSART</title>
+<title>Crie sua página de artista · PULSART</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,6 +84,16 @@ ol.st{padding-left:20px;margin:14px 0}ol.st li{margin:6px 0}
 
 .slot{display:flex;align-items:center;gap:14px}
 .slot .rm{color:var(--er);font-size:.85rem;cursor:pointer;padding:6px}
+.vsl{border:1px solid rgba(201,160,99,.35);border-radius:14px;overflow:hidden;background:#0b0b0d;aspect-ratio:9/14;max-height:68vh;margin:0 auto;width:100%;max-width:340px}
+.vsl video{width:100%;height:100%;object-fit:cover;display:block}
+.vph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;background:radial-gradient(circle at 50% 40%,#2a2113,#0b0b0d 70%)}
+.vph b{width:68px;height:68px;border-radius:50%;background:var(--g);color:#1a1409;display:flex;align-items:center;justify-content:center;font-size:1.6rem;padding-left:4px}
+.vph span{color:#f3e6c8;font-size:1.05rem}.vph small{color:var(--mut)}
+ol.stp{list-style:none;padding:0;margin:12px 0;counter-reset:s}
+ol.stp li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-bottom:1px solid rgba(201,160,99,.12)}
+ol.stp li:before{content:counter(s);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;border:1px solid var(--g);color:var(--g2);display:flex;align-items:center;justify-content:center}
+ol.stp b{display:block;color:#f3e6c8;font-weight:400}
+ol.stp span{color:var(--mut);font-size:.95rem}
 .vbar{display:none;height:6px;border-radius:9px;background:rgba(201,160,99,.18);margin-top:12px;overflow:hidden}.vbar.on{display:block}.vbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--g2))}
 .opts{display:grid;gap:8px;margin-top:16px}.opts label{display:flex;gap:12px;align-items:center;border:1px solid var(--ln);border-radius:12px;padding:12px 14px;cursor:pointer}.opts input{width:20px;height:20px;accent-color:#c9a063}.opts b{display:block;font-weight:400;color:#f3e6c8}.opts small{color:var(--mut)}
 .pill.ok2{border-color:#4cd17a;color:#8fe3ab}.pill.er2{border-color:var(--er);color:var(--er)}
@@ -92,7 +102,7 @@ ol.st{padding-left:20px;margin:14px 0}ol.st li{margin:6px 0}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div class="brand">PULSART<i>POCKET</i></div><div class="r2"><button class="pvbtn" id="lo" style="display:none">Sair</button><button class="pvbtn" id="pvb" style="display:none">Prévia</button></div></div><div class="prog"><i id="pg"></i></div></header>
+<header class="top"><div class="wrap"><div class="brand">PULSART<i>ARTISTA</i></div><div class="r2"><button class="pvbtn" id="lo" style="display:none">Sair</button><button class="pvbtn" id="pvb" style="display:none">Prévia</button></div></div><div class="prog"><i id="pg"></i></div></header>
 <main class="wrap" id="app"></main>
 <div class="bar" id="bar" style="display:none"><div class="wrap"><button class="btn s" id="bk">Voltar</button><button class="btn p" id="nx">Continuar</button></div></div>
 <div class="ov" id="ov"><div class="oh"><div class="r" id="ovs"></div><div class="r"><div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px" id="ovp"></div><button class="chip x" id="ovx">Fechar</button></div></div><iframe id="ovf" title="Prévia da página"></iframe></div>
@@ -292,16 +302,25 @@ function draw(){
   app.innerHTML=h;bind();
 }
 function head(k,t,l){return '<div class="kick">Passo '+k+' de 8</div><h2>'+t+'</h2><p class="lead">'+l+'</p>'}
-function tIntro(){return '<div class="kick">Página pocket</div><h1 style="font-size:2.3rem;line-height:1.12;color:#f3e6c8">Sua página de show,<br>pronta no celular</h1>'+
- '<p class="lead">É um cartão de visitas completo para você mostrar o seu show: foto, logo, vídeo, formatos de apresentação e os seus contatos, tudo num link só. Você mesmo monta, sem precisar de ninguém.</p>'+
- '<ul class="pts"><li>Escolha entre 4 estilos, cada um com 3 paletas de cores</li><li>Foto principal, logo e 3 fotos de palco</li><li>Texto sobre você e até 3 formatos de show, com ou sem valores</li><li>Um vídeo de até 30 segundos</li><li>Botões de WhatsApp, YouTube e Spotify</li><li>Seu link: <b style="color:var(--g2)">www.pulsart.com.br/#seunome</b></li></ul>'+
- '<div class="card"><div class="price">R$ '+VALOR+'<small>pagamento único</small></div><p class="hint" style="margin-top:12px">Você monta e vê a prévia sem pagar. Quando estiver pronta, paga por Pix, cartão ou boleto e a página entra no ar sozinha. Depois, pode voltar e trocar fotos, textos e valores quando quiser.</p></div>'+
- '<div style="height:18px"></div><button class="btn p" id="go1" style="width:100%">Criar minha página</button><div style="height:10px"></div><button class="btn" id="go2" style="width:100%">Já tenho página</button>'}
+var VSL="";
+function vslBox(){if(VSL)return '<div class="vsl"><video src="'+VSL+'" controls playsinline preload="metadata"></video></div>';
+ return '<div class="vsl"><div class="vph"><b>▶</b><span>Vídeo de apresentação</span><small>Veja como funciona em 1 minuto</small></div></div>'}
+function tIntro(){return '<div class="kick">Página do artista</div><h1 style="font-size:2.1rem;line-height:1.14;color:#f3e6c8">O contratante quer ver o seu show antes de fechar. <span style="color:var(--g2)">Dê a ele um link que impressiona.</span></h1>'+
+ '<p class="lead" style="margin-bottom:16px">Foto, vídeo, formatos de show e seus contatos em <b style="color:#f3e6c8;font-weight:400">um link só</b>. Você monta sozinho, pelo celular, em poucos minutos. Sem site, sem programador, sem mensalidade.</p>'+
+ vslBox()+
+ '<div style="height:16px"></div><button class="btn p" id="go1" style="width:100%">Quero minha página · R$ '+VALOR+'</button>'+
+ '<p class="hint" style="text-align:center;margin-top:8px">Pagamento único · você só paga depois de ver a prévia</p>'+
+ '<div class="kick" style="margin-top:34px">Como funciona</div>'+
+ '<ol class="stp"><li><b>Monte</b><span>Escolha o estilo, coloque fotos, logo, vídeo e seus contatos.</span></li><li><b>Pague</b><span>Pix, cartão ou boleto. A página entra no ar sozinha.</span></li><li><b>Divulgue</b><span>Mande o seu link: <i style="color:var(--g2);font-style:normal">www.pulsart.com.br/#seunome</i></span></li></ol>'+
+ '<div class="kick" style="margin-top:30px">O que vem na sua página</div>'+
+ '<ul class="pts"><li>4 estilos, cada um com 3 paletas de cores</li><li>Foto principal, logo e 3 fotos de palco</li><li>Sobre você e até 3 formatos de show, com ou sem valores</li><li>Um vídeo de até 30 segundos</li><li>Botão que chama você direto no WhatsApp</li><li>YouTube e Spotify, se você quiser</li><li>Você pode voltar e trocar fotos, textos e valores quando quiser</li></ul>'+
+ '<div class="card" style="text-align:center"><div class="price">R$ '+VALOR+'<small>pagamento único</small></div><p class="hint" style="margin-top:12px">Sem mensalidade. Pix, cartão ou boleto.</p></div>'+
+ '<div style="height:16px"></div><button class="btn p" id="go1b" style="width:100%">Quero minha página</button><div style="height:10px"></div><button class="btn" id="go2" style="width:100%">Já tenho página</button>'+upsell()}
 function tLogin(){return '<div class="kick">Entrar</div><h2>Sua página</h2><p class="lead">Digite o seu link e a senha que você criou.</p>'+
  '<label class="l" for="f-slug">Seu link</label><input type="text" id="f-slug" value="'+esc(D.slug)+'" placeholder="joaosilva" autocomplete="username" autocapitalize="off" spellcheck="false"><div class="hint">www.pulsart.com.br/#<b style="color:var(--g2)">'+esc(D.slug||'seunome')+'</b></div>'+
  '<label class="l" for="f-senha">Senha</label><input type="password" id="f-senha" autocomplete="current-password"><div class="err" id="err"></div>'+
  '<div style="height:18px"></div><button class="btn p" id="dl" style="width:100%">Entrar</button><div style="height:10px"></div><button class="btn" id="dv" style="width:100%">Voltar</button>'+
- '<p class="hint" style="margin-top:16px">Esqueceu a senha? Chame a PULSART no <a style="color:var(--g2)" target="_blank" rel="noopener" href="https://wa.me/'+ZAP_PULSART+'?text='+encodeURIComponent('Oi! Esqueci a senha da minha página pocket.')+'">WhatsApp</a>.</p>'}
+ '<p class="hint" style="margin-top:16px">Esqueceu a senha? Chame a PULSART no <a style="color:var(--g2)" target="_blank" rel="noopener" href="https://wa.me/'+ZAP_PULSART+'?text='+encodeURIComponent('Oi! Esqueci a senha da minha página.')+'">WhatsApp</a>.</p>'}
 function tLink(){var lock=!!SS;
  return head(1,'Seu link e senha','O nome vira o endereço da sua página. A senha é para você voltar e editar depois.')+
  '<label class="l" for="f-nome">Nome do artista</label><input type="text" id="f-nome" value="'+esc(D.nome)+'" placeholder="Ex.: João Silva" autocomplete="off" maxlength="40">'+
@@ -336,7 +355,7 @@ function tLinks(){return head(7,'Seus contatos','O WhatsApp é obrigatório: é 
  '<label class="l" for="f-zap">WhatsApp (com DDD)</label><input type="tel" id="f-zap" inputmode="tel" value="'+esc(D.zap)+'" placeholder="(62) 99999-9999">'+
  '<label class="l" for="f-yt">Link do YouTube (opcional)</label><input type="url" id="f-yt" value="'+esc(D.yt)+'" placeholder="youtube.com/@seucanal">'+
  '<label class="l" for="f-sp">Link do Spotify (opcional)</label><input type="url" id="f-sp" value="'+esc(D.sp)+'" placeholder="open.spotify.com/artist/...">'+'<div class="err" id="err"></div>'}
-function upsell(){return '<div class="up"><small>Antes de finalizar</small><h3>Quer uma página 100% personalizada?</h3><p>Do jeito que você imaginar: com agenda de shows, contratação online, contrato, vários vídeos e um painel para você mesmo atualizar. Fale com a PULSART.</p><a class="btn" href="https://wa.me/'+ZAP_PULSART+'?text='+encodeURIComponent('Oi! Vi a página pocket e quero conversar sobre uma página personalizada.')+'" target="_blank" rel="noopener">Falar com a PULSART</a></div>'}
+function upsell(){return '<div class="up"><small>Para quem quer ir além</small><h3>Página 100% personalizada</h3><div class="price" style="font-size:2.2rem;margin:4px 0 10px">R$ 200</div><p>Feita por nós, do seu jeito: agenda de shows, contratação online, contrato, vários vídeos e um painel para você mesmo atualizar. O pagamento é direto com a gente, pelo WhatsApp.</p><a class="btn p" href="https://wa.me/'+ZAP_PULSART+'?text='+encodeURIComponent('Oi! Quero a minha página 100% personalizada (R$ 200).')+'" target="_blank" rel="noopener">Quero a minha personalizada</a></div>'}
 function tFinal(){return '<div class="kick">Passo 8 de 8</div><h2>Revisar e salvar</h2><p class="lead">Confira como a sua página ficou. Se estiver tudo certo, toque em salvar.</p>'+
  '<iframe class="frame" id="fr9" title="Prévia" style="height:520px"></iframe><div class="err" id="err"></div>'+upsell()}
 function myUrl(){return location.origin+'/#'+D.slug}
@@ -344,7 +363,7 @@ function tStatus(){
   var st=DOC&&DOC.bloq===true?'bloq':(DOC&&DOC.ativo===true?'ar':(SAVED?'pag':'novo')),link='www.pulsart.com.br/#'+D.slug,h='';
   if(st=='ar'){h='<div class="kick">Tudo certo</div><h2>Sua página está no ar</h2><p class="lead">Já pode divulgar o seu link.</p><div class="card"><span class="pill ok2">Página no ar</span><p style="margin:12px 0 0">Seu link:<br><b style="color:var(--g2);font-weight:400;font-size:1.1rem;word-break:break-all">'+esc(link)+'</b></p>'+
    '<div class="row2" style="margin-top:14px"><button class="btn" id="cplink">Copiar link</button><a class="btn w" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Veja a minha página: https://www.pulsart.com.br/#'+D.slug)+'">Enviar</a></div><div style="height:10px"></div><a class="btn" target="_blank" rel="noopener" href="'+esc(myUrl())+'">Ver minha página</a></div>'}
-  else if(st=='bloq'){h='<div class="kick">Atenção</div><h2>Sua página está bloqueada</h2><div class="card"><span class="pill er2">Bloqueada</span><p style="margin:12px 0 0">Fale com a PULSART para resolver.</p><div style="height:12px"></div><a class="btn w" target="_blank" rel="noopener" href="https://wa.me/'+ZAP_PULSART+'?text='+encodeURIComponent('Oi! Minha página pocket #'+D.slug+' está bloqueada.')+'">Falar com a PULSART</a></div>'}
+  else if(st=='bloq'){h='<div class="kick">Atenção</div><h2>Sua página está bloqueada</h2><div class="card"><span class="pill er2">Bloqueada</span><p style="margin:12px 0 0">Fale com a PULSART para resolver.</p><div style="height:12px"></div><a class="btn w" target="_blank" rel="noopener" href="https://wa.me/'+ZAP_PULSART+'?text='+encodeURIComponent('Oi! Minha página #'+D.slug+' está bloqueada.')+'">Falar com a PULSART</a></div>'}
   else if(st=='pag'){h='<div class="kick">Quase lá</div><h2>Sua página está salva</h2><p class="lead">Ela entra no ar sozinha assim que o pagamento for confirmado.</p><div class="card"><span class="pill">Aguardando pagamento</span><p style="margin:12px 0 0">Seu link:<br><b style="color:var(--g2);font-weight:400;font-size:1.1rem;word-break:break-all">'+esc(link)+'</b></p></div>'+
    '<div class="card"><div class="price">R$ '+VALOR+'<small>pagamento único</small></div>'+
    '<label class="l" for="p-nome">Nome completo</label><input type="text" id="p-nome" value="'+esc(D.pnome||D.nome||'')+'" autocomplete="name">'+
@@ -427,7 +446,7 @@ async function pagar(){
 function refreshChips(){var c=chipsHTML();$('chs').innerHTML=c[0];$('pls').innerHTML=c[1]}
 function bind(){
   var s=step;
-  if(s=='intro'){$('go1').onclick=function(){resetD();go('link')};$('go2').onclick=function(){go('login')}}
+  if(s=='intro'){$('go1').onclick=$('go1b').onclick=function(){resetD();go('link')};$('go2').onclick=function(){go('login')}}
   if(s=='login'){
     $('f-slug').oninput=function(){D.slug=slugify(this.value);if(this.value!==D.slug)this.value=D.slug};
     $('dv').onclick=function(){go('intro')};
@@ -495,6 +514,7 @@ async function boot(){
   if(sv&&sv.rt&&!DEMO){SS={slug:sv.slug,uid:'',id:'',exp:0,rt:sv.rt};D.slug=sv.slug;
     step='status';app.innerHTML='<p class="lead" style="margin-top:40px">Carregando a sua página...</p>';$('lo').style.display='block';
     try{await irStatus();return}catch(e){}}
+  if(DEMO&&Q.get('passo')=='fotos'){resetD();D.nome='Artista Teste';D.slug='artistateste';D.senha='123456';try{await criarConta()}catch(e){}go('fotos');return}
   draw()}
 if(VIEW)viewer();else boot();
 
