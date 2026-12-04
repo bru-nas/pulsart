@@ -396,11 +396,18 @@ async function irStatus(){
   EDIT=true;go('status');
   if(!(DOC&&DOC.ativo===true))poll=setInterval(async function(){try{var p=await fsGet('pockets/'+D.slug);if(p&&(p.f.ativo===true||p.f.bloq===true)){DOC=p.f;if(step=='status')draw()}}catch(e){}},6000)}
 async function criarConta(){
-  var e=null;
   if(SS&&SS.slug==D.slug)return;
-  try{var j=await authCall('signUp',D.slug,D.senha);setSS(D.slug,j)}catch(x){throw new Error(msgAuth(x))}
+  var ocupado='Esse link já está em uso. Se a página é sua, volte e toque em "Já tenho página".';
+  try{var j=await authCall('signUp',D.slug,D.senha);setSS(D.slug,j)}
+  catch(x){
+    if(!/EMAIL_EXISTS/.test(String(x&&x.message)))throw new Error(msgAuth(x));
+    /* conta sobrou de uma tentativa que não terminou: se a senha é a mesma, retoma */
+    try{var j2=await authCall('signInWithPassword',D.slug,D.senha);setSS(D.slug,j2)}catch(y){throw new Error(ocupado)}
+  }
+  var ex=null;try{ex=await fsGet('pockets/'+D.slug)}catch(z){}
+  if(ex){SS=null;ssSave();throw new Error(ocupado)}
   try{await fsSet('pockets/'+D.slug,{uid:SS.uid,nome:D.nome.trim(),ativo:false},await tok(),{novo:true})}
-  catch(x){SS=null;ssSave();throw new Error('Esse link não está disponível. Escolha outro.')}}
+  catch(x){SS=null;ssSave();throw new Error(x&&x.st==409?'Esse link não está disponível. Escolha outro.':'Não consegui reservar esse link agora (erro '+((x&&x.st)||'rede')+'). Tente de novo.')}}
 async function salvar(){
   if(DOC&&DOC.ativo===true&&(Object.keys(DIRTY).length||VF||VDEL)&&!confirm('Você trocou fotos ou vídeo.\n\nAo salvar, as imagens e o vídeo anteriores serão apagados de vez e não dá para recuperar.\n\nQuer salvar assim mesmo?'))return;
   var ov=$('sv'),bar=$('svb'),txt=$('svt');ov.classList.add('on');
