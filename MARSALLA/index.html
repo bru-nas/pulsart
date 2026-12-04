@@ -2721,10 +2721,16 @@ window.nativo2=async function(el,o){var d=el.ownerDocument,r=el.getBoundingClien
   var x=new XMLSerializer().serializeToString(ht).replace(/^<html[^>]*>/,'<html xmlns="http://www.w3.org/1999/xhtml" style="overflow:hidden">');
   var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+vw*K+'" height="'+vh*K+'" viewBox="0 0 '+vw+' '+vh+'"><foreignObject x="0" y="0" width="'+vw+'" height="'+vh+'">'+x+'</foreignObject></svg>';
   var pe=new DOMParser().parseFromString(svg,"image/svg+xml").querySelector("parsererror");if(pe)return Promise.reject(new Error("xml"));return new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){no(new Error("render"))};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)})}
- var cv=document.createElement("canvas");cv.width=Math.round(W*S);cv.height=Math.round(H*S);var c=cv.getContext("2d");c.imageSmoothingQuality="high";
- for(var n=0;n<2;n++){var im=await mk();await new Promise(function(r2){setTimeout(r2,n?150:450)});
-  if(K>1){try{var q=document.createElement("canvas");q.width=q.height=1;var qc=q.getContext("2d");qc.drawImage(im,(r.left+W-3)*K,(r.top+H-3)*K,1,1,0,0,1,1);if(qc.getImageData(0,0,1,1).data[3]<8){K=1;im=await mk();await new Promise(function(r2){setTimeout(r2,450)})}}catch(e){}}
-  c.fillStyle="#fff";c.fillRect(0,0,cv.width,cv.height);c.drawImage(im,r.left*K,r.top*K,W*K,H*K,0,0,cv.width,cv.height)}
+ function th(x){var t=document.createElement("canvas");t.width=24;t.height=34;var g=t.getContext("2d");g.drawImage(x,0,0,24,34);return g.getImageData(0,0,24,34).data}
+ function dif(a,b){var s=0,n=0;for(var i=0;i<a.length;i+=4){s+=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);n+=3}return s/n}
+ async function pass(KK,cvx,reps){var cx=cvx.getContext("2d");cx.imageSmoothingQuality="high";K=KK;
+  for(var n=0;n<reps;n++){var im=await mk();await new Promise(function(r2){setTimeout(r2,n?150:450)});
+   if(K>1){try{var q=document.createElement("canvas");q.width=q.height=1;var qc=q.getContext("2d");qc.drawImage(im,(r.left+W-3)*K,(r.top+H-3)*K,1,1,0,0,1,1);if(qc.getImageData(0,0,1,1).data[3]<8){K=1;im=await mk();await new Promise(function(r2){setTimeout(r2,450)})}}catch(e){}}
+   cx.fillStyle="#fff";cx.fillRect(0,0,cvx.width,cvx.height);cx.drawImage(im,r.left*K,r.top*K,W*K,H*K,0,0,cvx.width,cvx.height)}}
+ var cv=document.createElement("canvas");cv.width=Math.round(W*S);cv.height=Math.round(H*S);
+ await pass(K,cv,2);
+ if(K>1){var cv1=document.createElement("canvas");cv1.width=Math.round(W*S);cv1.height=Math.round(H*S);await pass(1,cv1,1);if(dif(th(cv),th(cv1))>18){cv=cv1}}
+ var c=cv.getContext("2d");
  return cv};
 
 async function fontes(d){try{if(d.fonts){await Promise.all(["Great Vibes","Cormorant Garamond","Montserrat"].map(function(f){return d.fonts.load('20px "'+f+'"').catch(function(){})}));await d.fonts.ready}}catch(e){}}
