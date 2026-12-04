@@ -99,7 +99,7 @@ input:focus{border-color:var(--g2)}
 
  <!-- PAINEL -->
  <section id="mn" class="hide">
-  <div class="tb"><button class="tab on" id="t1" type="button">Briefings</button><button class="tab" id="t2" type="button">Atalhos</button><span class="sp"></span><button class="ib" id="rf" type="button">Atualizar</button><button class="ib" id="sr" type="button">Sair</button></div>
+  <div class="tb"><button class="tab on" id="t1" type="button">Briefings</button><button class="tab" id="t2" type="button">Atalhos</button><button class="tab" id="t3" type="button">Pockets</button><span class="sp"></span><button class="ib" id="rf" type="button">Atualizar</button><button class="ib" id="sr" type="button">Sair</button></div>
 
   <div id="pb">
    <div class="card" id="av"><h2>Avisos</h2><p id="avs">...</p>
@@ -111,7 +111,11 @@ input:focus{border-color:var(--g2)}
    <div class="at" id="atl"></div>
    <div class="nl hide" id="nl"><input id="nn" placeholder="Nome do atalho"><input id="nu" placeholder="Endereço (https://...)" inputmode="url"><div class="row"><button class="ib" id="nsv" type="button">Salvar</button><button class="ib" id="ncn" type="button">Cancelar</button></div><div class="er" id="ne"></div></div>
   </div>
-  <div class="ft">PULSART Manager</div>
+  <div id="pk" class="hide">
+    <div class="card hide" id="pkl"><h2>Entrar nos Pockets</h2><p>Use o e-mail e a senha da sua conta de administradora do K.Edu.</p><input id="pke" type="email" placeholder="E-mail" autocomplete="username"><input id="pks" type="password" placeholder="Senha" autocomplete="current-password" style="margin-top:8px"><div class="row" style="margin-top:10px"><button class="ib" id="pkgo" type="button">Entrar</button></div><div class="er" id="pker"></div></div>
+    <div id="pkb" class="hide"><div class="row" style="margin-bottom:12px"><button class="ib" id="pkrf" type="button">Atualizar</button><button class="ib" id="pkso" type="button">Sair dos Pockets</button></div><div id="pkls"></div></div>
+   </div>
+   <div class="ft">PULSART Manager</div>
  </section>
 </div>
 
@@ -235,6 +239,56 @@ window.addEventListener('appinstalled',function(){$('insb').classList.add('hide'
 
 /* início */
 aba(1);if(K)carregar();else tela('lg');
+})();
+</script>
+<script>
+/* ===== Pockets: páginas que os cantores montam sozinhos (R$ 57) ===== */
+(function(){
+var KEY="AIzaSyCY-kjvz0zSg6sEwFI_6CqIxft3q0bsn4g",PROJ="kedu-ff626",WK="https://kedu-leitor.miztella.workers.dev";
+var FS="https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents";
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var RT='',ID='',EXP=0;try{RT=localStorage.getItem('pm_fb')||''}catch(e){}
+function dec(f){var o={};for(var k in (f||{})){var v=f[k];o[k]='stringValue' in v?v.stringValue:'booleanValue' in v?v.booleanValue:'integerValue' in v?Number(v.integerValue):null}return o}
+function tok(){if(ID&&EXP>Date.now()+60000)return Promise.resolve(ID);
+ if(!RT)return Promise.reject(new Error('login'));
+ return fetch("https://securetoken.googleapis.com/v1/token?key="+KEY,{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(RT)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error('login');ID=j.id_token;RT=j.refresh_token||RT;EXP=Date.now()+(+j.expires_in||3600)*1000;try{localStorage.setItem('pm_fb',RT)}catch(e){}return ID})})}
+function api(path,opt){return tok().then(function(t){opt=opt||{};opt.headers=Object.assign({Authorization:"Bearer "+t},opt.headers||{});return fetch(path,opt)})}
+function show(l){$('pkl').classList.toggle('hide',!l);$('pkb').classList.toggle('hide',l)}
+function abrir(on){$('pk').classList.toggle('hide',!on);if(on){$('pb').classList.add('hide');$('pa').classList.add('hide');$('t1').classList.remove('on');$('t2').classList.remove('on');$('t3').classList.add('on');$('rf').classList.add('hide')}else $('t3').classList.remove('on')}
+$('t1').addEventListener('click',function(){abrir(false)});$('t2').addEventListener('click',function(){abrir(false)});
+$('t3').onclick=function(){abrir(true);if(RT)lista();else show(true)};
+$('pkgo').onclick=function(){var b=this,e=$('pke').value.trim(),s=$('pks').value;$('pker').textContent='';if(!e||!s)return;b.disabled=true;
+ fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+KEY,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:e,password:s,returnSecureToken:true})}).then(function(r){return r.json().then(function(j){b.disabled=false;if(!r.ok){$('pker').textContent='E-mail ou senha incorretos.';return}RT=j.refreshToken;ID=j.idToken;EXP=Date.now()+(+j.expiresIn||3600)*1000;try{localStorage.setItem('pm_fb',RT)}catch(x){}$('pks').value='';lista()})}).catch(function(){b.disabled=false;$('pker').textContent='Sem conexão.'})};
+$('pkso').onclick=function(){RT='';ID='';try{localStorage.removeItem('pm_fb')}catch(e){}$('pkls').innerHTML='';show(true)};
+$('pkrf').onclick=function(){lista()};
+var DATA=[];
+function lista(){show(false);$('pkls').innerHTML='<p style="color:var(--m)">Carregando...</p>';
+ api(FS+"/pockets?pageSize=300").then(function(r){if(r.status==401||r.status==403){RT='';try{localStorage.removeItem('pm_fb')}catch(e){}show(true);$('pker').textContent='Essa conta não tem acesso. Use a conta de administradora.';return null}return r.json()}).then(function(j){if(!j)return;
+  DATA=(j.documents||[]).map(function(d){var f=dec(d.fields);f.slug=d.name.split('/').pop();return f});
+  DATA.sort(function(a,b){return rank(a)-rank(b)||a.slug.localeCompare(b.slug)});desenha()}).catch(function(){if(!RT)show(true);else $('pkls').innerHTML='<p class="er">Não consegui carregar. Toque em Atualizar.</p>'})}
+function rank(p){return p.bloq===true?2:(p.ativo===true?1:0)}
+function desenha(){var h='';
+ if(!DATA.length)h='<p style="color:var(--m)">Nenhuma página pocket ainda.</p>';
+ DATA.forEach(function(p){var st=p.bloq===true?'Bloqueada':(p.ativo===true?'No ar':'Aguardando pagamento'),cl=p.bloq===true?'#ff9a9a':(p.ativo===true?'#9fe0a8':'#f3d9a4');
+  var pg=p.pago_em?' · pago '+new Date(p.pago_em).toLocaleDateString('pt-BR')+(p.forma?' ('+esc(p.forma)+')':''):'';
+  h+='<div class="card pkc" data-s="'+esc(p.slug)+'"><h2 style="letter-spacing:.1em;text-transform:none;font-size:1.05rem">#'+esc(p.slug)+'</h2><p style="margin:0 0 8px">'+esc(p.nome||'')+' · <b style="color:'+cl+';font-weight:400">'+st+'</b>'+pg+'</p><div class="row">';
+  if(p.ativo!==true)h+='<button class="ib" data-a="lib">Liberar</button>';
+  if(p.bloq===true)h+='<button class="ib" data-a="desb">Desbloquear</button>';else if(p.ativo===true)h+='<button class="ib" data-a="blq">Bloquear</button>';
+  h+='<a class="ib" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.pulsart.com.br/#'+esc(p.slug)+'">Ver página</a><button class="ib" data-a="sen">Trocar senha</button><button class="ib" data-a="exc" style="color:#ff9a9a">Excluir</button></div><div class="er pke"></div></div>'});
+ $('pkls').innerHTML=h}
+function patch(slug,obj){var q=Object.keys(obj).map(function(k){return 'updateMask.fieldPaths='+k}).join('&'),f={};for(var k in obj)f[k]={booleanValue:obj[k]};
+ return api(FS+"/pockets/"+slug+"?"+q,{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({fields:f})}).then(function(r){if(!r.ok)throw new Error('fs')})}
+function wk(path,body){return tok().then(function(t){body.idToken=t;return fetch(WK+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.mensagem||'erro');return j})})})}
+$('pkls').onclick=function(e){var b=e.target.closest('[data-a]');if(!b)return;var c=b.closest('.pkc'),slug=c.dataset.s,a=b.dataset.a,er=c.querySelector('.pke');er.textContent='';
+ function fim(p){return p.then(lista).catch(function(x){er.textContent='Não deu certo: '+(x.message||'erro')})}
+ if(a=='lib'){if(!confirm('Liberar #'+slug+' agora?'))return;fim(patch(slug,{ativo:true,bloq:false}))}
+ else if(a=='blq'){if(!confirm('Bloquear #'+slug+'? A página sai do ar.'))return;fim(patch(slug,{bloq:true}))}
+ else if(a=='desb'){fim(patch(slug,{bloq:false}))}
+ else if(a=='sen'){var n=prompt('Nova senha para #'+slug+' (mínimo 6 caracteres):');if(!n)return;wk('/pocket/reset',{slug:slug,senha:n}).then(function(){er.style.color='#9fe0a8';er.textContent='Senha trocada. Avise o cantor.'}).catch(function(x){er.style.color='';er.textContent=x.message})}
+ else if(a=='exc'){if(!confirm('Excluir #'+slug+' de vez? Apaga a página, as fotos e o login. Não dá para desfazer.'))return;
+  var ids=['c/main','m/main','m/logo','m/p0','m/p1','m/p2'];for(var i=0;i<24;i++)ids.push('m/v'+i);
+  fim(Promise.all(ids.map(function(i){return api(FS+"/pockets/"+slug+"/"+i,{method:"DELETE"})})).then(function(){return api(FS+"/pockets/"+slug,{method:"DELETE"})}).then(function(r){if(!r.ok)throw new Error('fs');return wk('/pocket/excluir',{slug:slug})}))}};
 })();
 </script>
 </body></html>
