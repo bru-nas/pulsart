@@ -73,7 +73,8 @@ ol.st{padding-left:20px;margin:14px 0}ol.st li{margin:6px 0}
 .up .btn{flex:none}
 .ov{position:fixed;inset:0;z-index:60;background:#000;display:none;flex-direction:column}
 .ov.on{display:flex}
-.ov .oh{padding:10px 14px;border-bottom:1px solid var(--ln);background:#0a0805}
+#ovx2{position:absolute;top:10px;right:12px;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid var(--g);background:rgba(10,8,5,.92);color:var(--g2);font-size:1.25rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.ov .oh{padding:10px 64px 10px 14px;border-bottom:1px solid var(--ln);background:#0a0805}
 .ov .oh .r{display:flex;gap:6px;max-width:520px;margin:0 auto}
 .ov .oh .r+.r{margin-top:7px}
 .ov .chip{flex:1;padding:8px 2px;font-size:.8rem;border-radius:99px}
@@ -135,7 +136,11 @@ ol.stp span{color:var(--mut);font-size:.95rem}
 .ba{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:20px}.bx{background:rgba(27,20,9,.07);border:1px solid rgba(27,20,9,.18);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:#3a2f1c}.bx h4{margin:0 0 4px;font:600 .8rem 'Jost',sans-serif;text-transform:uppercase;letter-spacing:.08em}.bx span{background:rgba(27,20,9,.09);border-radius:8px;padding:5px 8px}.bx.on{background:#0d0b08;border-color:var(--g);color:var(--tx)}.bx.on h4{color:var(--g2)}.bx.on b{color:var(--g2);font-weight:500;font-size:.78rem;word-break:break-all}.bx.on span{background:rgba(201,160,99,.14)}.ar{font-size:1.4rem;color:#8a5a14}
 .tl{margin-top:22px;position:relative}.tl:before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:var(--ln)}.st{display:flex;gap:14px;padding:10px 0;position:relative}.st i{flex:0 0 32px;height:32px;border-radius:50%;background:#000;border:2px solid var(--g);color:var(--g2);font:600 .95rem 'Jost',sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center;z-index:1}.st h4{margin:3px 0 2px;font:600 1rem 'Jost',sans-serif;color:#f3e6c8}.st p{margin:0;color:var(--mut);font-size:.92rem;line-height:1.4}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.tl2{border:1px solid var(--ln);background:#0d0b08;border-radius:14px;padding:13px}.tl2 h4{margin:0 0 4px;font:600 .92rem 'Jost',sans-serif;color:var(--g2)}.tl2 p{margin:0;font-size:.85rem;line-height:1.35;color:var(--mut)}
-.snap{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -18px 0;padding:0 18px 6px}.snap{scrollbar-width:none;-ms-overflow-style:none}.snap::-webkit-scrollbar{display:none;height:0}.sline{position:relative;height:2px;margin:12px auto 0;width:96px;background:rgba(176,120,20,.28);border-radius:2px;overflow:hidden}.sline i{position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,#f0b23c,#d9961a);border-radius:2px;transition:left .12s linear}.dq2{flex:0 0 84%;scroll-snap-align:start;background:#fffaf0;border:1px solid rgba(27,20,9,.15);border-radius:16px;padding:16px;color:#2b2111}.dq2 p{margin:0 0 10px;font-size:.95rem}.dq2 small{color:#8a5a14;font-weight:500}
+.snap{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -18px 0;padding:0 18px 6px}.sc{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 4px;margin:0 -2px}.sc::-webkit-scrollbar{display:none}
+.sci{flex:0 0 auto;scroll-snap-align:center;text-align:center}.sci b{display:block;margin-top:8px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--g2)}
+.ph3{width:208px;height:402px;border:6px solid #26221c;border-radius:28px;overflow:hidden;background:#000}.ph3 iframe{width:390px;height:780px;border:0;transform:scale(.5);transform-origin:0 0;background:#111;pointer-events:none}
+.pl{border-radius:14px;overflow:hidden;background:#000}.pl iframe{display:block;width:100%;border:0}.pl.yt{aspect-ratio:16/9}.pl.yt iframe{height:100%}
+.snap{scrollbar-width:none;-ms-overflow-style:none}.snap::-webkit-scrollbar{display:none;height:0}.sline{position:relative;height:2px;margin:12px auto 0;width:96px;background:rgba(176,120,20,.28);border-radius:2px;overflow:hidden}.sline i{position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,#f0b23c,#d9961a);border-radius:2px;transition:left .12s linear}.dq2{flex:0 0 84%;scroll-snap-align:start;background:#fffaf0;border:1px solid rgba(27,20,9,.15);border-radius:16px;padding:16px;color:#2b2111}.dq2 p{margin:0 0 10px;font-size:.95rem}.dq2 small{color:#8a5a14;font-weight:500}
 .tk{border:2px solid var(--g);border-radius:20px;background:#0a0805;position:relative;overflow:hidden}.tk1,.tk2{padding:20px}.tk1 small{display:block;text-align:center;letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;color:var(--mut)}.tk1 h3{margin:6px 0 12px;text-align:center;font:600 1.5rem 'Jost',sans-serif;text-transform:uppercase;color:var(--g2)}.tkd{border-top:2px dashed var(--ln);position:relative;margin:0 14px}.tkd:before,.tkd:after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#000;border:2px solid var(--g)}.tkd:before{left:-25px}.tkd:after{right:-25px}
 .faq.dkf details{border-bottom:1px solid var(--ln)}.faq.dkf summary{color:#f3e6c8}.faq.dkf p{color:var(--mut)}
 
@@ -188,7 +193,7 @@ ol.stp span{color:var(--mut);font-size:.95rem}
 <header class="top"><div class="wrap"><div class="brand">PULSART<i>ARTISTA</i></div><div class="r2"><button class="pvbtn" id="lo" style="display:none">Sair</button><button class="pvbtn" id="pvb" style="display:none">Ver prévia</button></div></div><div class="prog"><i id="pg"></i></div></header>
 <main class="wrap" id="app"></main>
 <div class="bar" id="bar" style="display:none"><div class="wrap"><button class="btn s" id="bk">Voltar</button><button class="btn p" id="nx">Continuar</button></div></div>
-<div class="ov" id="ov"><div class="oh"><div class="r" id="ovs"></div><div class="r"><div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px" id="ovp"></div><button class="chip x" id="ovx">Fechar</button></div></div><div class="ovn" id="ovn"></div><div class="pf"><iframe id="ovf" title="Prévia da página"></iframe></div></div>
+<div class="ov" id="ov"><div class="oh"><div class="r" id="ovs"></div><div class="r"><div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px" id="ovp"></div><button class="chip x" id="ovx">Fechar</button></div></div><div class="ovn" id="ovn"></div><button id="ovx2" aria-label="Fechar a prévia" title="Fechar">✕</button><div class="pf"><iframe id="ovf" title="Prévia da página"></iframe></div></div>
 
 
 <div class="sv" id="sv"><div><div id="svt" style="color:#f3e6c8">Salvando a sua página...</div><div class="sb"><i id="svb"></i></div><p class="hint">Não feche esta tela.</p></div></div>
@@ -218,6 +223,13 @@ function cpfMask(s){var d=digits(s).slice(0,11);return d.replace(/(\d{3})(\d)/,'
 var IC={wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>',
  yt:'<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8ZM9.8 15.5v-7l6 3.5-6 3.5Z"/></svg>',
  sp:'<svg viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm4.8 15.1c-.2.3-.6.4-.9.2-2.5-1.5-5.6-1.8-9.3-1-.4.1-.7-.1-.8-.5-.1-.4.1-.7.5-.8 4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9Zm1.3-2.9c-.2.4-.7.5-1 .3-2.8-1.8-7.2-2.3-10.5-1.2-.4.1-.8-.1-1-.5-.1-.4.1-.8.5-1 3.8-1.1 8.6-.6 11.8 1.4.3.2.5.6.2 1Zm.1-3c-3.4-2-9-2.2-12.2-1.2-.5.2-1.1-.1-1.2-.6-.2-.5.1-1.1.6-1.2 3.7-1.1 9.9-.9 13.8 1.4.5.3.6.9.4 1.4-.3.4-.9.6-1.4.2Z"/></svg>'};
+function ytEmb(u){try{var x=new URL(url(u)),h=x.hostname.replace(/^www\.|^m\./,''),id='',p=x.pathname.split('/').filter(Boolean);
+  if(h=='youtu.be')id=p[0];else if(/(^|\.)youtube(-nocookie)?\.com$/.test(h)){if(p[0]=='watch')id=x.searchParams.get('v');else if(/^(shorts|embed|live|v)$/.test(p[0]))id=p[1];
+   else if(p[0]=='playlist'&&x.searchParams.get('list'))return 'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(x.searchParams.get('list'));
+   else if(p[0]=='channel'&&/^UC[\w-]{22}$/.test(p[1]||''))return 'https://www.youtube-nocookie.com/embed/videoseries?list=UU'+p[1].slice(2)}
+  if(id&&/^[\w-]{6,15}$/.test(id))return 'https://www.youtube-nocookie.com/embed/'+id+(x.searchParams.get('list')?'?list='+encodeURIComponent(x.searchParams.get('list')):'')}catch(e){}return ''}
+function spEmb(u){try{var x=new URL(url(u));if(!/(^|\.)spotify\.com$/.test(x.hostname))return null;var p=x.pathname.split('/').filter(Boolean);if(/^(intl-|embed)/.test(p[0]||''))p.shift();if(p[0]=='embed')p.shift();
+  var t=p[0],id=p[1];if(/^(track|album|playlist|artist|episode|show)$/.test(t)&&/^[A-Za-z0-9]{10,30}$/.test(id||''))return {u:'https://open.spotify.com/embed/'+t+'/'+id,h:(t=='track'||t=='episode')?152:352}}catch(e){}return null}
 function lk(t,k,i,b,s,h){return '<section class="sec"><h2>'+t+'</h2><div class="lk"><a class="c '+k+'" href="'+h+'"><div class="ic">'+IC[i]+'</div><div><b>'+b+'</b><span>'+s+'</span></div><div class="go">›</div></a></div></section>'}
 function vidScript(vl){return '<script>(function(){var VL='+JSON.stringify(vl)+',v=document.getElementById("vv"),busy=0;if(!v)return;v.onclick=function(){if(busy)return;busy=1;var b=v.querySelector("b");b.textContent="…";var nm=[];for(var i=0;i<VL.n;i++)nm.push("projects/'+PROJ+'/databases/(default)/documents/pockets/"+VL.slug+"/m/v"+i);'+
  'fetch("'+FSB+':batchGet",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({documents:nm})}).then(function(r){return r.json()}).then(function(a){var m={};a.forEach(function(x){if(x.found)m[x.found.name.split("/").pop()]=x.found.fields.d.stringValue});var p=[];for(var i=0;i<VL.n;i++){var s=m["v"+i];if(!s)throw 0;var bin=atob(s),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);p.push(u)}var u2=URL.createObjectURL(new Blob(p,{type:VL.mime}));v.onclick=null;v.innerHTML=\'<video controls autoplay playsinline src="\'+u2+\'" style="width:100%;height:100%;object-fit:cover"></video>\'}).catch(function(){busy=0;b.textContent="▶"})}})()<\/script>'}
@@ -225,7 +237,7 @@ function pageHTML(d){
   var hl=!!d.logo,o=[];
   o.push('<!doctype html><html lang="pt-BR" data-s="'+d.estilo+'" data-p="'+d.pal+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(d.nome||'Página')+'</title><base target="_blank">');
   o.push('<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Bebas+Neue&family=Bungee&family=Space+Grotesk:wght@400;500;700&family=Syncopate:wght@400;700&family=Lora:wght@400;600&family=Oswald:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">');
-  o.push('<style>'+PAGE_CSS+'</style></head><body'+(hl?' class="hl"':'')+'>');
+  o.push('<style>'+PAGE_CSS+'.pl{border-radius:14px;overflow:hidden;background:#000}.pl iframe{display:block;width:100%;border:0}.pl.yt{aspect-ratio:16/9}.pl.yt iframe{height:100%}</style></head><body'+(hl?' class="hl"':'')+'>');
   o.push('<header class="hero"><div class="ph" role="img" aria-label="'+esc(d.nome)+'" style="'+(d.main?"background-image:url('"+d.main+"')":'')+'"></div><div class="hn"><h1>'+esc(d.nome||'Nome do artista')+'</h1>'+(d.logo?'<img class="logo" alt="'+esc(d.nome)+'" src="'+d.logo+'">':'')+(d.tag?'<small>'+esc(d.tag)+'</small>':'')+'</div></header><main class="col">');
   if((d.sobre||'').trim())o.push('<section class="sec"><h2>Sobre</h2><p>'+esc(d.sobre).replace(/\n/g,'<br>')+'</p></section>');
   var pc=(d.palco||[]).filter(Boolean);
@@ -241,8 +253,8 @@ function pageHTML(d){
   else if(d.vidKeep){o.push('<section class="sec"><h2>Vídeo</h2><div class="vid fr"><div class="v" id="vv" style="background:#000"><b>▶</b></div></div></section>');if(d.vl)vs=vidScript(d.vl)}
   if(dp.length)o.push('<section class="sec"><h2>Depoimentos</h2><div class="deps">'+dp.map(function(x,i){return '<div class="dp"><img src="'+x+'" alt="Depoimento '+(i+1)+'"></div>'}).join('')+'</div></section>');
   if(z)o.push(lk('Fale comigo','k1','wa','WhatsApp','Chamar para conversar','https://wa.me/'+z+'?text='+encodeURIComponent('Olá, '+d.nome+'! Vi a sua página.')));
-  if(url(d.yt))o.push(lk('Assista','k2','yt','YouTube','Ver o canal e os vídeos',esc(url(d.yt))));
-  if(url(d.sp))o.push(lk('Ouça','k3','sp','Spotify','Ouvir as músicas',esc(url(d.sp))));
+  if(url(d.yt)){var ye=ytEmb(d.yt);o.push(ye?'<section class="sec"><h2>Assista</h2><div class="pl yt"><iframe src="'+ye+'" title="YouTube" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>':lk('Assista','k2','yt','YouTube','Ver o canal e os vídeos',esc(url(d.yt))))}
+  if(url(d.sp)){var se=spEmb(d.sp);o.push(se?'<section class="sec"><h2>Ouça</h2><div class="pl sp"><iframe src="'+se.u+'" title="Spotify" loading="lazy" style="height:'+se.h+'px" allow="encrypted-media; clipboard-write; fullscreen"></iframe></div></section>':lk('Ouça','k3','sp','Spotify','Ouvir as músicas',esc(url(d.sp))))}
   o.push('<script>document.addEventListener("click",function(e){if(e.target.closest("a,button,video"))return;var t=e.target.closest(".fr img");if(!t)t=e.target.closest(".hero")&&document.querySelector(".hero .ph");if(t)t.classList.toggle("cor")})<\/script>');
   o.push('</main><footer><b>Página criada por PULSART • Criatividade e tecnologia</b><a href="https://www.pulsart.com.br" style="color:inherit;text-decoration:none">www.pulsart.com.br</a></footer>'+vs+'</body></html>');
   return o.join('');
@@ -475,6 +487,7 @@ function tLogin(){return '<div class="kick">Entrar</div><h2>Sua página</h2><p c
  '<p class="hint" style="margin-top:16px">Esqueceu a senha? Chame a PULSART no <a style="color:var(--g2)" target="_blank" rel="noopener" href="https://wa.me/'+ZAP_PULSART+'?text='+encodeURIComponent('Oi! Esqueci a senha da minha página.')+'">WhatsApp</a>.</p>'}
 function tLink(){var lock=!!SS;
  return head(1,'Seu link e senha','O nome vira o endereço da sua página. A senha é para você voltar e editar depois.')+
+ '<div class="kick" style="margin:2px 0 8px">Os 4 estilos · deslize para o lado</div><div class="sc" id="sc">'+STY.map(function(x){return '<div class="sci"><div class="ph3"><iframe data-st="'+x[0]+'" title="Estilo '+x[1]+'" tabindex="-1"></iframe></div><b>'+x[1]+'</b></div>'}).join('')+'</div><p class="hint" style="margin:6px 0 14px">No final você escolhe o seu estilo e a cor, com as suas fotos e o seu vídeo.</p>'+
  '<label class="l" for="f-nome">Nome do artista</label><input type="text" id="f-nome" value="'+esc(D.nome)+'" placeholder="Ex.: João Silva" autocomplete="off" maxlength="40">'+
  '<label class="l" for="f-slug">Seu link</label><input type="text" id="f-slug" value="'+esc(D.slug)+'" placeholder="joaosilva" autocomplete="off" autocapitalize="off" spellcheck="false"'+(lock?' disabled':'')+'>'+
  '<div class="hint" id="slugh">www.pulsart.com.br/#<b style="color:var(--g2)">'+esc(D.slug||'seunome')+'</b>'+(lock?' · link reservado para você':'')+'</div>'+
@@ -507,8 +520,8 @@ function tDep(){return head(6,'Depoimentos','Opcional. Suba até 3 prints de elo
  slot('t0','Depoimento 1','Print da conversa ou do comentário',D.dep[0],false,true)+slot('t1','Depoimento 2','',D.dep[1],false,true)+slot('t2','Depoimento 3','',D.dep[2],false,true)+'<div class="err" id="err"></div>'}
 function tLinks(){return head(7,'Seus contatos','O WhatsApp é obrigatório: é para onde vão os pedidos de show. YouTube e Spotify só aparecem se você preencher.')+
  '<label class="l" for="f-zap">WhatsApp (com DDD)</label><input type="tel" id="f-zap" inputmode="tel" value="'+esc(D.zap)+'" placeholder="(62) 99999-9999">'+
- '<label class="l" for="f-yt">Link do YouTube (opcional)</label><input type="url" id="f-yt" value="'+esc(D.yt)+'" placeholder="youtube.com/@seucanal">'+
- '<label class="l" for="f-sp">Link do Spotify (opcional)</label><input type="url" id="f-sp" value="'+esc(D.sp)+'" placeholder="open.spotify.com/artist/...">'+'<div class="err" id="err"></div>'}
+ '<label class="l" for="f-yt">Link de um vídeo do YouTube (opcional)</label><input type="url" id="f-yt" value="'+esc(D.yt)+'" placeholder="youtube.com/watch?v=...">'+
+ '<label class="l" for="f-sp">Link do Spotify: música, álbum, playlist ou artista (opcional)</label><input type="url" id="f-sp" value="'+esc(D.sp)+'" placeholder="open.spotify.com/track/... ou /artist/...">'+'<div class="err" id="err"></div>'}
 function upsell(){return '<div class="up"><small>Quer algo só seu?</small><h3>Página 100% personalizada, construída pela PULSART</h3><div class="price" style="font-size:2.2rem;margin:4px 0 10px">R$ 200</div><p style="margin:0 0 10px">Feita por nós, do seu jeito:</p><ul class="upl"><li>Agenda de shows</li><li>Contrato personalizado</li><li>Propostas com a sua identidade</li><li>Galeria de fotos</li><li>Vários vídeos</li><li>Painel para você mesmo atualizar</li></ul><p style="margin:12px 0 14px">O pagamento é direto com a gente, pelo WhatsApp.</p><a class="btn p" href="https://wa.me/'+ZAP_PULSART+'?text='+encodeURIComponent('Oi! Quero a minha página 100% personalizada (R$ 200).')+'" target="_blank" rel="noopener">Quero a minha personalizada</a></div>'}
 function tFinal(){return '<div class="kick">Passo 9 de 9</div><h2>Revisar e salvar</h2><p class="lead">Confira como a sua página ficou. Se estiver tudo certo, toque em salvar.</p>'+
  '<iframe class="frame" id="fr9" title="Prévia" style="height:520px"></iframe><div class="err" id="err"></div>'}
@@ -636,7 +649,7 @@ function bind(){
       try{var j=await authCall('signInWithPassword',sl,se);resetD();setSS(sl,j);D.slug=sl;await irStatus()}
       catch(e){setErr(msgAuth(e));b.disabled=false;b.textContent='Entrar'}};
     $('dl').onclick=ent;$('f-senha').onkeydown=function(e){if(e.key=='Enter')ent()}}
-  if(s=='link'){
+  if(s=='link'){[].forEach.call(app.querySelectorAll('#sc iframe'),function(f){f.srcdoc=demoPage(f.dataset.st)});
     $('f-nome').oninput=function(){D.nome=this.value;if(!SS&&!D.slugTouched){D.slug=slugify(this.value);$('f-slug').value=D.slug;$('slugh').innerHTML='www.pulsart.com.br/#<b style="color:var(--g2)">'+esc(D.slug||'seunome')+'</b>'}};
     $('f-slug').oninput=function(){D.slugTouched=true;D.slug=slugify(this.value);if(this.value!==D.slug)this.value=D.slug;$('slugh').innerHTML='www.pulsart.com.br/#<b style="color:var(--g2)">'+esc(D.slug||'seunome')+'</b>'};
     var sn=$('f-senha');if(sn)sn.oninput=function(){D.senha=this.value}}
@@ -688,7 +701,7 @@ $('lo').onclick=function(){SS=null;ssSave();resetD();go('intro')};
 function ovNote(){var live=DOC&&DOC.ativo===true,h='<b>'+(live?'Assim a sua página aparece no celular.':'Assim a sua página vai aparecer no celular.')+'</b>'+(live?'':'Ela ainda não está no ar: entra no ar depois do pagamento.');var t=noirHint();if(t)h+='<br>'+t;$('ovn').innerHTML=h}
 function ovDraw(){ovNote();var c=chipsHTML();$('ovs').innerHTML=c[0];var p='';PAL[D.estilo].forEach(function(x,i){p+='<button class="chip'+(D.pal==i?' on':'')+'" data-p="'+i+'">'+x[0]+'</button>'});$('ovp').innerHTML=p}
 $('pvb').onclick=function(){ovDraw();$('ovf').srcdoc=pageHTML(pd());$('ov').classList.add('on')};
-$('ovx').onclick=function(){$('ov').classList.remove('on');$('ovf').srcdoc=''};
+$('ovx').onclick=$('ovx2').onclick=function(){$('ov').classList.remove('on');$('ovf').srcdoc=''};
 $('ov').onclick=function(e){var b=e.target.closest('[data-s],[data-p]');if(!b)return;if(b.dataset.s){D.estilo=b.dataset.s;D.pal=0}else D.pal=+b.dataset.p;ovDraw();liveStyle()};
 async function boot(){
   var sv=null;try{sv=JSON.parse(localStorage.getItem('pk_sess')||'null')}catch(e){}
