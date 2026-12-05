@@ -242,9 +242,9 @@ function pageHTML(d){
   o.push('<header class="hero"><div class="ph" role="img" aria-label="'+esc(d.nome)+'" style="'+(d.main?"background-image:url('"+d.main+"')":'')+'"></div><div class="hn"><h1>'+esc(d.nome||'Nome do artista')+'</h1>'+(d.logo?'<img class="logo" alt="'+esc(d.nome)+'" src="'+d.logo+'">':'')+(d.tag?'<small>'+esc(d.tag)+'</small>':'')+'</div></header><main class="col">');
   if((d.sobre||'').trim())o.push('<section class="sec"><h2>Sobre</h2><p>'+esc(d.sobre).replace(/\n/g,'<br>')+'</p></section>');
   var pc=(d.palco||[]).filter(Boolean);
+  var dp=(d.dep||[]).filter(Boolean);
   if(pc.length)o.push('<section class="sec"><h2>No palco</h2><div class="palco n'+pc.length+'">'+pc.map(function(x,i){return '<div class="fr"><img src="'+x+'" alt="Show '+(i+1)+'"></div>'}).join('')+'</div></section>');
   if(dp.length)o.push('<section class="sec"><h2>Depoimentos</h2><div class="deps">'+dp.map(function(x,i){return '<div class="dp"><img src="'+x+'" alt="Depoimento '+(i+1)+'"></div>'}).join('')+'</div></section>');
-  var dp=(d.dep||[]).filter(Boolean);
   var fm=(d.fmt||[]).filter(function(f){return (f.n||'').trim()}),z=zapNum(d.zap);
   if(fm.length)o.push('<section class="sec"><h2>Formatos de show</h2><div class="fmt">'+fm.map(function(f){
     var p=String(f.p||'').trim(),pr=(f.show&&p)?'<div class="pr">'+esc(/^[\d.,\s]+$/.test(p)?'R$ '+p:p)+'</div>':'';
