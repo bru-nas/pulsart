@@ -162,6 +162,7 @@ ol.stp span{color:var(--mut);font-size:.95rem}
 .vtap b{width:76px;height:76px;border-radius:50%;background:linear-gradient(180deg,#ffd87a,#f0b23c);color:#1a1000;display:grid;place-items:center;font-size:30px;padding-left:5px;box-shadow:0 0 0 0 rgba(240,178,60,.6);animation:vpl 1.6s infinite}
 .vtap span{font-weight:700;font-size:1.2rem;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 @keyframes vpl{70%{box-shadow:0 0 0 22px rgba(240,178,60,0)}100%{box-shadow:0 0 0 0 rgba(240,178,60,0)}}
+.upl{list-style:none;margin:0;padding:0;text-align:left;display:inline-block}.upl li{position:relative;padding:5px 0 5px 28px;color:#f3e6c8;font-size:.98rem}.upl li:before{content:'✓';position:absolute;left:0;top:4px;color:var(--g2);font-weight:700}
 .rest{display:none}.rest.on{display:block;animation:rin .8s ease both}
 @keyframes rin{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 </style>
@@ -486,7 +487,7 @@ function tLinks(){return head(7,'Seus contatos','O WhatsApp é obrigatório: é 
  '<label class="l" for="f-zap">WhatsApp (com DDD)</label><input type="tel" id="f-zap" inputmode="tel" value="'+esc(D.zap)+'" placeholder="(62) 99999-9999">'+
  '<label class="l" for="f-yt">Link do YouTube (opcional)</label><input type="url" id="f-yt" value="'+esc(D.yt)+'" placeholder="youtube.com/@seucanal">'+
  '<label class="l" for="f-sp">Link do Spotify (opcional)</label><input type="url" id="f-sp" value="'+esc(D.sp)+'" placeholder="open.spotify.com/artist/...">'+'<div class="err" id="err"></div>'}
-function upsell(){return '<div class="up"><small>Quer algo só seu?</small><h3>Página 100% personalizada, construída pela PULSART</h3><div class="price" style="font-size:2.2rem;margin:4px 0 10px">R$ 200</div><p>Feita por nós, do seu jeito: agenda de shows, contratação online, contrato, vários vídeos e um painel para você mesmo atualizar. O pagamento é direto com a gente, pelo WhatsApp.</p><a class="btn p" href="https://wa.me/'+ZAP_PULSART+'?text='+encodeURIComponent('Oi! Quero a minha página 100% personalizada (R$ 200).')+'" target="_blank" rel="noopener">Quero a minha personalizada</a></div>'}
+function upsell(){return '<div class="up"><small>Quer algo só seu?</small><h3>Página 100% personalizada, construída pela PULSART</h3><div class="price" style="font-size:2.2rem;margin:4px 0 10px">R$ 200</div><p style="margin:0 0 10px">Feita por nós, do seu jeito:</p><ul class="upl"><li>Agenda de shows</li><li>Contratação online</li><li>Contrato personalizado</li><li>Propostas com a sua identidade</li><li>Vários vídeos</li><li>Painel para você mesmo atualizar</li></ul><p style="margin:12px 0 14px">O pagamento é direto com a gente, pelo WhatsApp.</p><a class="btn p" href="https://wa.me/'+ZAP_PULSART+'?text='+encodeURIComponent('Oi! Quero a minha página 100% personalizada (R$ 200).')+'" target="_blank" rel="noopener">Quero a minha personalizada</a></div>'}
 function tFinal(){return '<div class="kick">Passo 9 de 9</div><h2>Revisar e salvar</h2><p class="lead">Confira como a sua página ficou. Se estiver tudo certo, toque em salvar.</p>'+
  '<iframe class="frame" id="fr9" title="Prévia" style="height:520px"></iframe><div class="err" id="err"></div>'}
 function myUrl(){return location.origin+'/#'+D.slug}
