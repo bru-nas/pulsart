@@ -1098,8 +1098,8 @@ setTimeout(fim,5000);
     <div class="er" id="pp-e"></div><button class="bt" id="pp-gerar">Gerar proposta</button>
    </div>
   </div>
-  <div class="pane" data-p="ft"><div class="box"><h3>Fotos</h3><p class="h">Escolha a foto no celular. Ela é reduzida automaticamente. Cada foto só pode ser trocada de novo daqui a 6 meses.</p><div id="ft-list"></div></div></div>
-  <div class="pane" data-p="vd"><div class="box"><h3>Vídeos</h3><p class="h">O vídeo é comprimido no seu aparelho (leva quase o tempo dele) — mantenha a tela ligada. Máximo de 90 segundos. Cada vídeo só pode ser trocado de novo daqui a 6 meses.</p><div id="vd-list"></div></div></div>
+  <div class="pane" data-p="ft"><div class="box"><h3>Fotos</h3><p class="h">Escolha a foto no celular. Ela é reduzida automaticamente. Você pode trocar quando quiser.</p><div id="ft-list"></div></div></div>
+  <div class="pane" data-p="vd"><div class="box"><h3>Vídeos</h3><p class="h">O vídeo é comprimido no seu aparelho (leva quase o tempo dele) — mantenha a tela ligada. Máximo de 90 segundos. Você pode trocar quando quiser.</p><div id="vd-list"></div></div></div>
   <div class="pane" data-p="ctr">
    <p class="h">Preencha seus dados uma vez. Depois é só criar o contrato de cada evento.</p>
   <div class="box"><h3>Meus dados (uma vez só)</h3>
@@ -1341,8 +1341,8 @@ const PAGE={art:"elvysmaxpiano",agendaAntes:".cta",
    if(!Q('button[data-p="'+p+'"]',tabs)){const b=document.createElement("button");b.dataset.p=p;b.textContent=nome;tabs.insertBefore(b,ctrB)}
    if(!Q('#v-app .pane[data-p="'+p+'"]')){const d=document.createElement("div");d.className="pane";d.dataset.p=p;d.innerHTML=html;ctrP.parentNode.insertBefore(d,ctrP)}}
  const tem=t=>PAGE.midia.some(m=>m.tipo===t);
- if(tem("vid"))aba("vd","Vídeos",'<div class="box"><h3>Vídeos</h3><p class="h">O vídeo é comprimido no seu aparelho (leva quase o tempo dele) — mantenha a tela ligada. Máximo de 90 segundos. Cada vídeo só pode ser trocado de novo daqui a 6 meses.</p><div id="vd-list"></div></div>');
- if(tem("aud"))aba("au","Áudios",'<div class="box"><h3>Áudios</h3><p class="h">O áudio é comprimido no seu aparelho (leva o tempo dele) — mantenha a tela ligada. Máximo de 7 minutos. Cada áudio só pode ser trocado de novo daqui a 6 meses.</p><div id="au-list"></div></div>');
+ if(tem("vid"))aba("vd","Vídeos",'<div class="box"><h3>Vídeos</h3><p class="h">O vídeo é comprimido no seu aparelho (leva quase o tempo dele) — mantenha a tela ligada. Máximo de 90 segundos. Você pode trocar quando quiser.</p><div id="vd-list"></div></div>');
+ if(tem("aud"))aba("au","Áudios",'<div class="box"><h3>Áudios</h3><p class="h">O áudio é comprimido no seu aparelho (leva o tempo dele) — mantenha a tela ligada. Máximo de 7 minutos. Você pode trocar quando quiser.</p><div id="au-list"></div></div>');
  /* ---------- links ---------- */
  const grupos=[];const porHref={};
  const hash=s=>{let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return "l"+(x>>>0).toString(36)};
@@ -1534,7 +1534,7 @@ async function carregarStatus(){
   try{ST.agenda=(await dbGet("agenda/"+PAGE.art))||[]}catch(_){ST.agenda=[]}
   if(!Array.isArray(ST.agenda))ST.agenda=Object.values(ST.agenda);
   desenharPrecos();desenharMidia();desenharAgendaForm();desenharPedidos()}
-const travaDe=ts=>ts&&Date.now()<ts+SEIS_MESES?ts+SEIS_MESES:0;
+const travaDe=ts=>0;
 const infoTrava=(ts,vazio)=>{const t=travaDe(ts);return t?{trv:1,txt:"🔒 Trocado em "+fmtData(ts)+" — libera em "+fmtData(t)}:{trv:0,txt:ts?"✓ Liberado para trocar (última troca: "+fmtData(ts)+")":(vazio||"✓ Liberado para trocar")}};
 
 /* ---------- preços ---------- */
@@ -1613,13 +1613,13 @@ async function trocarMidia(it,file){
     if(m.tipo==="img"){ msg("Reduzindo a foto…"); data=await imgComprimir(file,id==="hero"||id==="capa"?1600:1400,.82); url=data }
     else{ msg(m.tipo==="vid"?"Comprimindo o vídeo… mantenha a tela ligada.":"Comprimindo o áudio… mantenha a tela ligada."); const r=await gravar(file,m.tipo==="vid",prog); blob=r.blob; poster=r.poster; data=await lerBlob(blob); url=URL.createObjectURL(blob) }
     const pv=m.tipo==="img"?`<img class="pv" src="${url}">`:m.tipo==="vid"?`<video class="pv" src="${url}" controls playsinline></video>`:`<audio src="${url}" controls style="width:100%;margin-top:8px"></audio>`;
-    ex.innerHTML=`<p class="nota2">Pronto (${(data.length*.75/1e6).toFixed(2)} MB). Confira e confirme. <b>Depois de salvar, este item só poderá ser trocado de novo daqui a 6 meses.</b></p>${pv}${m.tipo==="aud"&&m.titulo?`<label>Nome da música (aparece no site)</label><input class="tt" value="${(m.titulo()||"").replace(/"/g,"&quot;")}">`:""}<div class="er"></div><button class="bt ok2">Confirmar e salvar</button><button class="bt o can">Cancelar</button>`;
+    ex.innerHTML=`<p class="nota2">Pronto (${(data.length*.75/1e6).toFixed(2)} MB). Confira e confirme.</p>${pv}${m.tipo==="aud"&&m.titulo?`<label>Nome da música (aparece no site)</label><input class="tt" value="${(m.titulo()||"").replace(/"/g,"&quot;")}">`:""}<div class="er"></div><button class="bt ok2">Confirmar e salvar</button><button class="bt o can">Cancelar</button>`;
     $(".can",ex).onclick=()=>ex.innerHTML="";
     $(".ok2",ex).onclick=async ev=>{const b=ev.target,er=$(".er",ex);b.disabled=true;er.textContent="Enviando…";
       try{const o={v:data,ts:TS}; if(poster)o.p=poster; const tt=$(".tt",ex); if(tt&&tt.value.trim())o.t=tt.value.trim().slice(0,80);
         await dbPut("midia/"+PAGE.art+"/"+id,o); if(blob)mediaCache[id]={blob:blob,url:url,data:data};
         PAGE.aplicar(id,{url:url,poster:poster,t:o.t,data:data}); ST.midia[id]=Date.now(); desenharMidia()}
-      catch(x){er.textContent=x.status===401||x.status===403?"Não foi possível: este item foi trocado há menos de 6 meses (ou a sessão expirou).":"Erro ao enviar. Verifique a internet.";b.disabled=false}}
+      catch(x){er.textContent=x.status===401||x.status===403?"Não foi possível salvar (a sessão pode ter expirado). Feche o painel e entre de novo.":"Erro ao enviar. Verifique a internet.";b.disabled=false}}
   }catch(x){ex.innerHTML=`<div class="er">${x.message||"Não deu certo."}</div>`}}
 
 
