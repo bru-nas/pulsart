@@ -282,7 +282,7 @@ function patch(slug,obj){var q=Object.keys(obj).map(function(k){return 'updateMa
 function wk(path,body){return tok().then(function(t){body.idToken=t;return fetch(WK+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.mensagem||'erro');return j})})})}
 $('pkls').onclick=function(e){var b=e.target.closest('[data-a]');if(!b)return;var c=b.closest('.pkc'),slug=c.dataset.s,a=b.dataset.a,er=c.querySelector('.pke');er.textContent='';
  function fim(p){return p.then(lista).catch(function(x){er.textContent='Não deu certo: '+(x.message||'erro')})}
- if(a=='lib'){if(!confirm('Liberar #'+slug+' agora?'))return;fim(patch(slug,{ativo:true,bloq:false}))}
+ if(a=='lib'){if(!confirm('Liberar #'+slug+' agora?'))return;fim(patch(slug,{ativo:true,bloq:false}).then(function(){try{fetch('https://pulsart-share.miztella.workers.dev/publicar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug:slug})}).catch(function(){})}catch(e){}}))}
  else if(a=='blq'){if(!confirm('Bloquear #'+slug+'? A página sai do ar.'))return;fim(patch(slug,{bloq:true}))}
  else if(a=='desb'){fim(patch(slug,{bloq:false}))}
  else if(a=='sen'){var n=prompt('Nova senha para #'+slug+' (mínimo 6 caracteres):');if(!n)return;wk('/pocket/reset',{slug:slug,senha:n}).then(function(){er.style.color='#9fe0a8';er.textContent='Senha trocada. Avise o cantor.'}).catch(function(x){er.style.color='';er.textContent=x.message})}
