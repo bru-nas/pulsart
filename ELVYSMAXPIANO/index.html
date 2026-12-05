@@ -1106,7 +1106,7 @@ setTimeout(fim,5000);
    <label>Nome completo</label><input id="d-nome">
    <div class="g2"><div><label>CPF ou CNPJ</label><input id="d-cpf" inputmode="numeric" placeholder="CPF ou CNPJ"></div><div><label>Banco</label><input id="d-banco"></div></div>
    <label>Chave Pix</label><input id="d-pix">
-   <div class="g2"><div><label>Sinal (% no ato da contratação)</label><input id="d-sinal" type="number" min="0" max="100" value="50"></div><div><label>Cidade/UF do foro</label><input id="d-foro" value="Recife, Estado de Pernambuco"></div></div>
+   <div class="g2"><div><label>Sinal (% no ato da contratação)</label><input id="d-sinal" type="number" min="0" max="100" value="50"></div><div><label>Cidade/UF do foro</label><input id="d-foro" value="" placeholder="Ex.: Recife, Estado de Pernambuco"></div></div>
    <button class="bt o" id="d-salvar">Salvar meus dados</button><span id="d-ok" style="color:#9fd69f"></span>
   </div>
   <div class="box"><h3>Novo contrato</h3>
@@ -1263,7 +1263,7 @@ function view(n){views.forEach(v=>$("#"+v).style.display=(v===n?"block":"none"))
 $("#pnx").onclick=()=>{pn.classList.remove("on");document.body.style.overflow=""};
 $("#sair").onclick=()=>$("#pnx").onclick();
 function entrar(){ const s=load(), d=s.d||{};
-  $("#d-nome").value=d.nome||"";$("#d-cpf").value=d.cpf||"";$("#d-banco").value=d.banco||"";$("#d-pix").value=d.pix||"";$("#d-sinal").value=d.sinal??50;$("#d-foro").value=d.foro||"Recife, Estado de Pernambuco";
+  $("#d-nome").value=d.nome||"";$("#d-cpf").value=d.cpf||"";$("#d-banco").value=d.banco||"";$("#d-pix").value=d.pix||"";$("#d-sinal").value=d.sinal??50;$("#d-foro").value=d.foro||"";
   setVal(); view("v-app")}
 /*ADAPTER_BEGIN*/
 const PAGE_DATA={"precos": [{"id": "p0", "label": "Piano Solo (piano)", "i": 0}, {"id": "p1", "label": "Piano Duo (piano e sax)", "i": 1}, {"id": "p2", "label": "Piano Trio (piano, sax e voz)", "i": 2}, {"id": "p3", "label": "Piano Quarteto (voz, violão, sax e piano)", "i": 3}], "midia": [{"id": "hero", "tipo": "img", "label": "Foto principal (topo do site)", "grupo": "Fotos"}, {"id": "g1", "tipo": "img", "label": "Galeria — foto 1", "grupo": "Fotos"}, {"id": "g2", "tipo": "img", "label": "Galeria — foto 2", "grupo": "Fotos"}, {"id": "g3", "tipo": "img", "label": "Galeria — foto 3", "grupo": "Fotos"}]};
@@ -1829,12 +1829,12 @@ $("#c-gerar").onclick=()=>{
   const s=load(), d=s.d||{}, e=$("#c-e"); e.textContent="";
   const f=$("#c-fmt").value.split("|"), v=+$("#c-val").value, ext=+$("#c-ext").value||0, mot=$("#c-mot").value, comp=$("#c-comp").value.trim(), obs=($("#c-obs")?$("#c-obs").value.trim():""), hx=(mot==="Hora extra"&&ext>0), tot=hx?v:v+ext;
   const cn=$("#c-nome").value.trim(), cc=$("#c-cpf").value.trim(), loc=$("#c-local").value.trim(), dt=$("#c-data").value, hr=$("#c-hora").value, du=$("#c-dur").value;
-  if(!d.nome||!d.cpf||!d.pix){e.textContent="Preencha e salve primeiro 'Meus dados' (nome, CPF/CNPJ e Pix).";return}
+  if(!d.nome||!d.cpf||!d.pix||!d.foro){e.textContent="Preencha e salve primeiro 'Meus dados' (nome, CPF/CNPJ, Pix e cidade/estado do foro).";return}
   if(!cn||!cc||!loc||!dt||!hr||!du||!v){e.textContent="Preencha todos os campos do contrato.";return}
   const sp=d.sinal||0, sinal=Math.round(tot*sp)/100, hoje=new Date(), hj=`${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,"0")}-${String(hoje.getDate()).padStart(2,"0")}`;
   const pg=sp>0&&sp<100?`${sp}% (sinal) no ato da contratação, no valor de ${brl(sinal)} (${reaisExt(sinal)}), e o saldo restante de ${brl(tot-sinal)} (${reaisExt(tot-sinal)}) no dia da apresentação.`:(sp>=100?"integralmente no ato da contratação.":"integralmente no dia da apresentação.");
   const banco=d.banco?` — ${d.banco}`:"";
-  const cidade=(d.foro||"Recife, Estado de Pernambuco");
+  const cidade=(d.foro||"");
   const S=[
    ["CONTRATO DE PRESTAÇÃO DE SERVIÇOS ARTÍSTICOS MUSICAIS",null],
    ["I – DA IDENTIFICAÇÃO DAS PARTES CONTRATANTES",[
@@ -1856,7 +1856,7 @@ $("#c-gerar").onclick=()=>{
      "a.2) Zelar pela segurança dos equipamentos do CONTRATADO;",
      "a.3) Efetuar o pagamento nos termos acordados neste contrato;",
      "a.4) Responsabilizar-se pela alimentação e pelas bebidas não alcoólicas do CONTRATADO e de sua equipe durante o evento;",
-     "a.5) Arcar com as despesas de deslocamento do CONTRATADO e de sua equipe, ida e volta, quando o evento for realizado fora de Recife e região.",
+     `a.5) Arcar com as despesas de deslocamento do CONTRATADO e de sua equipe, ida e volta, quando o evento for realizado fora de ${(cidade.split(",")[0]||"sua cidade").trim()} e região.`,
      "b) São obrigações do Contratado:",
      "b.1) Comparecer ao local na data e horário combinados, em condições de realizar a apresentação contratada;",
      "b.2) Providenciar a sonorização necessária à realização do show."]],
