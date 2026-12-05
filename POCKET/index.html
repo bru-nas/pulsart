@@ -79,6 +79,13 @@ ol.st{padding-left:20px;margin:14px 0}ol.st li{margin:6px 0}
 .ov .chip{flex:1;padding:8px 2px;font-size:.8rem;border-radius:99px}
 .ov .oh .x{flex:0 0 auto;padding:8px 14px;border-color:var(--g);color:var(--g2)}
 .ov iframe{flex:1;width:100%;border:0;background:#111}
+.ov .pf{flex:1;display:flex;justify-content:center;padding:10px;min-height:0;background:#0b0b0b}
+.ov .pf iframe{flex:none;width:100%;max-width:390px;height:100%;border:8px solid #26221c;border-radius:30px;background:#111}
+.ov .ovn{padding:9px 14px;text-align:center;font-size:.82rem;line-height:1.4;color:var(--g2);background:#120e08;border-bottom:1px solid var(--ln)}
+.ov .ovn b{display:block;color:#f3e6c8;font-weight:400}
+@media(max-width:520px){.ov .pf{padding:0}.ov .pf iframe{max-width:none;border:0;border-radius:0}}
+.nh{margin:12px 0 0;padding:0}
+.nh.on{border:1px solid var(--g);border-radius:12px;padding:10px 14px;color:var(--g2);font-size:.9rem;background:#120e08}
 .pill{display:inline-block;border:1px solid var(--g);border-radius:99px;padding:5px 14px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--g2)}
 .demo{margin:10px 0 0;text-align:center;font-size:.72rem;color:#7d6f55}
 
@@ -102,10 +109,10 @@ ol.stp span{color:var(--mut);font-size:.95rem}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div class="brand">PULSART<i>ARTISTA</i></div><div class="r2"><button class="pvbtn" id="lo" style="display:none">Sair</button><button class="pvbtn" id="pvb" style="display:none">Prévia</button></div></div><div class="prog"><i id="pg"></i></div></header>
+<header class="top"><div class="wrap"><div class="brand">PULSART<i>ARTISTA</i></div><div class="r2"><button class="pvbtn" id="lo" style="display:none">Sair</button><button class="pvbtn" id="pvb" style="display:none">Ver prévia</button></div></div><div class="prog"><i id="pg"></i></div></header>
 <main class="wrap" id="app"></main>
 <div class="bar" id="bar" style="display:none"><div class="wrap"><button class="btn s" id="bk">Voltar</button><button class="btn p" id="nx">Continuar</button></div></div>
-<div class="ov" id="ov"><div class="oh"><div class="r" id="ovs"></div><div class="r"><div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px" id="ovp"></div><button class="chip x" id="ovx">Fechar</button></div></div><iframe id="ovf" title="Prévia da página"></iframe></div>
+<div class="ov" id="ov"><div class="oh"><div class="r" id="ovs"></div><div class="r"><div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px" id="ovp"></div><button class="chip x" id="ovx">Fechar</button></div></div><div class="ovn" id="ovn"></div><div class="pf"><iframe id="ovf" title="Prévia da página"></iframe></div></div>
 
 
 <div class="sv" id="sv"><div><div id="svt" style="color:#f3e6c8">Salvando a sua página...</div><div class="sb"><i id="svb"></i></div><p class="hint">Não feche esta tela.</p></div></div>
@@ -334,7 +341,7 @@ function tLink(){var lock=!!SS;
 function chipsHTML(){var c='';STY.forEach(function(x){c+='<button class="chip'+(D.estilo==x[0]?' on':'')+'" data-s="'+x[0]+'">'+x[1]+'</button>'});
  var p='';PAL[D.estilo].forEach(function(x,i){p+='<button class="chip'+(D.pal==i?' on':'')+'" data-p="'+i+'"><i style="background:linear-gradient(135deg,'+x[1]+' 50%,'+x[2]+' 50%)"></i>'+x[0]+'</button>'});return [c,p]}
 function tEstilo(){var c=chipsHTML();
- return head(8,'Escolha o estilo','Agora veja as suas fotos e textos em cada estilo. Toque nos estilos e nas cores e a sua página muda na hora.')+'<div class="chips" id="chs">'+c[0]+'</div><div class="pals" id="pls">'+c[1]+'</div><iframe class="frame" id="fr2" title="Prévia" style="height:600px"></iframe>'}
+ return head(8,'Escolha o estilo','Agora veja as suas fotos e textos em cada estilo. Toque nos estilos e nas cores e a sua página muda na hora.')+'<div class="chips" id="chs">'+c[0]+'</div><div class="pals" id="pls">'+c[1]+'</div><p class="nh" id="nh"></p><iframe class="frame" id="fr2" title="Prévia" style="height:600px"></iframe>'}
 function slot(id,t,sub,val,png,rem){return '<div class="slot'+(val?' done':'')+'" id="sl-'+id+'"><label style="display:flex;gap:14px;align-items:center;flex:1;cursor:pointer"><input type="file" accept="image/*" data-id="'+id+'"><div class="th" style="'+(val?"background-image:url('"+val+"');"+(png?'background-size:contain;background-color:#222':''):'')+'">'+(val?'':'+')+'</div><div><b>'+t+'</b><small>'+sub+'</small></div></label>'+(val&&rem?'<a class="rm" data-rm="'+id+'">Remover</a>':'')+'</div>'}
 function tFotos(){return head(2,'Suas fotos','A foto principal fica no topo, esfumada no fundo da página. As outras ficam dentro de molduras.')+
  slot('main','Foto principal (obrigatória)','Em pé, formato retrato. Quanto mais alta, melhor.',D.main)+
@@ -455,7 +462,9 @@ async function pagar(){
   b.disabled=false;b.textContent='Pagar R$ '+VALOR}
 
 /* ---- eventos ---- */
-function refreshChips(){var c=chipsHTML();$('chs').innerHTML=c[0];$('pls').innerHTML=c[1]}
+function noirHint(){return D.estilo=='noir'?'No estilo Noir as fotos ficam em preto e branco. Toque na foto para ela ficar colorida.':''}
+function showHint(){var n=$('nh');if(!n)return;var t=noirHint();n.textContent=t;n.className='nh'+(t?' on':'')}
+function refreshChips(){var c=chipsHTML();$('chs').innerHTML=c[0];$('pls').innerHTML=c[1];showHint()}
 function bind(){
   var s=step;
   if(s=='intro'){$('go1').onclick=$('go1b').onclick=function(){resetD();go('link')};$('go2').onclick=function(){go('login')}}
@@ -472,7 +481,7 @@ function bind(){
     $('f-nome').oninput=function(){D.nome=this.value;if(!SS&&!D.slugTouched){D.slug=slugify(this.value);$('f-slug').value=D.slug;$('slugh').innerHTML='www.pulsart.com.br/#<b style="color:var(--g2)">'+esc(D.slug||'seunome')+'</b>'}};
     $('f-slug').oninput=function(){D.slugTouched=true;D.slug=slugify(this.value);if(this.value!==D.slug)this.value=D.slug;$('slugh').innerHTML='www.pulsart.com.br/#<b style="color:var(--g2)">'+esc(D.slug||'seunome')+'</b>'};
     var sn=$('f-senha');if(sn)sn.oninput=function(){D.senha=this.value}}
-  if(s=='estilo'){mkFrame($('fr2'));
+  if(s=='estilo'){showHint();mkFrame($('fr2'));
     $('chs').onclick=function(e){var b=e.target.closest('[data-s]');if(!b)return;D.estilo=b.dataset.s;D.pal=0;refreshChips();liveStyle()};
     $('pls').onclick=function(e){var b=e.target.closest('[data-p]');if(!b)return;D.pal=+b.dataset.p;refreshChips();liveStyle()}}
   if(s=='fotos'||s=='dep'){
@@ -517,7 +526,8 @@ $('nx').onclick=async function(){
   go(ORDER[ORDER.indexOf(step)+1])};
 $('bk').onclick=function(){var i=ORDER.indexOf(step);if(i>0&&!(EDIT&&step=='fotos'))go(ORDER[i-1]);else if(EDIT&&step=='fotos')go('status')};
 $('lo').onclick=function(){SS=null;ssSave();resetD();go('intro')};
-function ovDraw(){var c=chipsHTML();$('ovs').innerHTML=c[0];var p='';PAL[D.estilo].forEach(function(x,i){p+='<button class="chip'+(D.pal==i?' on':'')+'" data-p="'+i+'">'+x[0]+'</button>'});$('ovp').innerHTML=p}
+function ovNote(){var live=DOC&&DOC.ativo===true,h='<b>'+(live?'Assim a sua página aparece no celular.':'Assim a sua página vai aparecer no celular.')+'</b>'+(live?'':'Ela ainda não está no ar: entra no ar depois do pagamento.');var t=noirHint();if(t)h+='<br>'+t;$('ovn').innerHTML=h}
+function ovDraw(){ovNote();var c=chipsHTML();$('ovs').innerHTML=c[0];var p='';PAL[D.estilo].forEach(function(x,i){p+='<button class="chip'+(D.pal==i?' on':'')+'" data-p="'+i+'">'+x[0]+'</button>'});$('ovp').innerHTML=p}
 $('pvb').onclick=function(){ovDraw();$('ovf').srcdoc=pageHTML(pd());$('ov').classList.add('on')};
 $('ovx').onclick=function(){$('ov').classList.remove('on');$('ovf').srcdoc=''};
 $('ov').onclick=function(e){var b=e.target.closest('[data-s],[data-p]');if(!b)return;if(b.dataset.s){D.estilo=b.dataset.s;D.pal=0}else D.pal=+b.dataset.p;ovDraw();liveStyle()};
