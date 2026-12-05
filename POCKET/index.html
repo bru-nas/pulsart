@@ -190,7 +190,7 @@ ol.stp span{color:var(--mut);font-size:.95rem}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div class="brand">PULSART<i>ARTISTA</i></div><div class="r2"><button class="pvbtn" id="lo" style="display:none">Sair</button><button class="pvbtn" id="pvb" style="display:none">Ver prévia</button></div></div><div class="prog"><i id="pg"></i></div></header>
+<header class="top"><div class="wrap"><div class="brand">PULSART<i>ARTISTA</i></div><div class="r2"><button class="pvbtn" id="lo" style="display:none">Sair</button><button class="pvbtn" id="pvb" style="display:none">Ver prévia</button></div><button class="pvbtn" id="enb" style="display:none">Já tenho página · Entrar</button></div><div class="prog"><i id="pg"></i></div></header>
 <main class="wrap" id="app"></main>
 <div class="bar" id="bar" style="display:none"><div class="wrap"><button class="btn s" id="bk">Voltar</button><button class="btn p" id="nx">Continuar</button></div></div>
 <div class="ov" id="ov"><div class="oh"><div class="r" id="ovs"></div><div class="r"><div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px" id="ovp"></div><button class="chip x" id="ovx">Fechar</button></div></div><div class="ovn" id="ovn"></div><button id="ovx2" aria-label="Fechar a prévia" title="Fechar">✕</button><div class="pf"><iframe id="ovf" title="Prévia da página"></iframe></div></div>
@@ -433,6 +433,7 @@ function draw(){
   var h='',n=NUM[step]||0;
   $('bar').style.display=n?'block':'none';
   $('pvb').style.display=(n>=2)?'block':'none';
+  $('enb').style.display=(step=='intro'||step=='link')?'block':'none';
   $('pg').style.width=n?Math.round(n/9*100)+'%':'0';
   var first=EDIT?'fotos':'link';
   $('bk').style.visibility=(n&&step!=first)?'visible':'hidden';
@@ -532,7 +533,7 @@ function tFinal(){return '<div class="kick">Passo 9 de 9</div><h2>Revisar e salv
 function myUrl(){return location.origin+'/#'+D.slug}
 function tStatus(){
   var st=DOC&&DOC.bloq===true?'bloq':(DOC&&DOC.ativo===true?'ar':(SAVED?'pag':'novo')),link='www.pulsart.com.br/#'+D.slug,h='';
-  if(st=='ar'){h='<div class="kick">Tudo certo</div><h2>Sua página está no ar</h2><p class="lead">Já pode divulgar o seu link.</p><div class="card"><span class="pill ok2">Página no ar</span><p style="margin:12px 0 0">Seu link:<br><b style="color:var(--g2);font-weight:400;font-size:1.1rem;word-break:break-all">'+esc(link)+'</b></p>'+
+  if(st=='ar'){h='<div class="kick">Tudo certo</div><h2>Sua página está no ar</h2><p class="lead">Já pode divulgar o seu link.</p><p class="hint" style="margin:-6px 0 14px">Para editar quando quiser: entre em <b style="color:var(--g2)">www.pulsart.com.br/#entrarpocket</b> com o seu link e a sua senha.</p><div class="card"><span class="pill ok2">Página no ar</span><p style="margin:12px 0 0">Seu link:<br><b style="color:var(--g2);font-weight:400;font-size:1.1rem;word-break:break-all">'+esc(link)+'</b></p>'+
    '<div class="row2" style="margin-top:14px"><button class="btn" id="cplink">Copiar link</button><a class="btn w" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Veja a minha página: https://www.pulsart.com.br/#'+D.slug)+'">Enviar</a></div><div style="height:10px"></div><a class="btn" target="_blank" rel="noopener" href="'+esc(myUrl())+'">Ver minha página</a></div>'}
   else if(st=='bloq'){h='<div class="kick">Atenção</div><h2>Sua página está bloqueada</h2><div class="card"><span class="pill er2">Bloqueada</span><p style="margin:12px 0 0">Fale com a PULSART para resolver.</p><div style="height:12px"></div><a class="btn w" target="_blank" rel="noopener" href="https://wa.me/'+ZAP_PULSART+'?text='+encodeURIComponent('Oi! Minha página #'+D.slug+' está bloqueada.')+'">Falar com a PULSART</a></div>'}
   else if(st=='pag'){h='<div class="kick">Quase lá</div><h2>Sua página está salva</h2><p class="lead">Ela entra no ar sozinha assim que o pagamento for confirmado.</p><div class="card"><span class="pill">Aguardando pagamento</span><p style="margin:12px 0 0">Seu link:<br><b style="color:var(--g2);font-weight:400;font-size:1.1rem;word-break:break-all">'+esc(link)+'</b></p></div>'+
@@ -704,6 +705,7 @@ $('bk').onclick=function(){var i=ORDER.indexOf(step);if(i>0&&!(EDIT&&step=='foto
 $('lo').onclick=function(){SS=null;ssSave();resetD();go('intro')};
 function ovNote(){var live=DOC&&DOC.ativo===true,h='<b>'+(live?'Assim a sua página aparece no celular.':'Assim a sua página vai aparecer no celular.')+'</b>'+(live?'':'Ela ainda não está no ar: entra no ar depois do pagamento.');var t=noirHint();if(t)h+='<br>'+t;$('ovn').innerHTML=h}
 function ovDraw(){ovNote();var c=chipsHTML();$('ovs').innerHTML=c[0];var p='';PAL[D.estilo].forEach(function(x,i){p+='<button class="chip'+(D.pal==i?' on':'')+'" data-p="'+i+'">'+x[0]+'</button>'});$('ovp').innerHTML=p}
+$('enb').onclick=function(){go('login')};
 $('pvb').onclick=function(){ovDraw();$('ovf').srcdoc=pageHTML(pd());$('ov').classList.add('on')};
 $('ovx').onclick=$('ovx2').onclick=function(){$('ov').classList.remove('on');$('ovf').srcdoc=''};
 $('ov').onclick=function(e){var b=e.target.closest('[data-s],[data-p]');if(!b)return;if(b.dataset.s){D.estilo=b.dataset.s;D.pal=0}else D.pal=+b.dataset.p;ovDraw();liveStyle()};
