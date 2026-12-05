@@ -697,6 +697,7 @@ async function boot(){
     try{await irStatus();return}catch(e){}}
   if(DEMO&&Q.get('passo')=='fotos'){resetD();D.nome='Artista Teste';D.slug='artistateste';D.senha='123456';try{await criarConta()}catch(e){}go('fotos');return}
   if(Q.has('entrar')&&step=='intro')step='login';
+  if(Q.has('direto')&&step=='intro')step='link';
   draw()}
 if(VIEW)viewer();else boot();
 
