@@ -427,7 +427,8 @@ var TMR=null;
 function startTimer(){var T=15*60*1000,end=0;try{end=+localStorage.getItem('pk_t')||0}catch(e){}if(!end||end<Date.now()-T){end=Date.now()+T;try{localStorage.setItem('pk_t',end)}catch(e){}}
   function tick(){var r=end-Date.now(),el=$('tmr');if(!el){clearInterval(TMR);return}if(r<=0){el.textContent='00:00';$('tml').textContent='Garanta a sua página agora';clearInterval(TMR);return}var m=Math.floor(r/60000),sx=Math.floor(r%60000/1000);el.textContent=(m<10?'0':'')+m+':'+(sx<10?'0':'')+sx}
   tick();TMR=setInterval(tick,1000)}
-function setErr(m){var e=$('err');if(!e)return;e.textContent=m||'';e.className='err'+(m?' on':'')}
+function setErr(m){var e=$('err');if(!e)return;e.textContent=m||'';e.className='err'+(m?' on':'');
+  if(m&&/Esse link já está em uso/.test(m)){e.textContent='Esse link já está em uso. Se a página é sua, é só entrar:';var b=document.createElement('button');b.type='button';b.className='btn p';b.style.cssText='width:100%;margin-top:12px';b.textContent='Entrar na minha página';b.onclick=function(){go('login')};e.appendChild(b)}}
 function stopPoll(){if(poll){clearInterval(poll);poll=null}}
 function draw(){
   if(TMR){clearInterval(TMR);TMR=null}
