@@ -377,14 +377,14 @@ function readImg(file,max,png){return new Promise(function(ok,no){var r=new File
   while(u.length>900000&&(k>.2)){k*=.8;q=Math.max(.6,q-.05);u=mk(k,q)}
   if(u.length>900000)return no(new Error('grande'));ok(u)};im.src=r.result};r.readAsDataURL(file)})}
 
-/* ---- vídeo: reduz no navegador (até 30 s, uns 4 MB) ---- */
+/* ---- vídeo: reduz no navegador (até 60 s, uns 5 MB); o som baixa nos últimos 2,5 s ---- */
 var VMAX=5.2*1048576,CH=480*1024;
 function compressVideo(file,prog){return new Promise(function(ok,no){
   var u=URL.createObjectURL(file),v=document.createElement('video');v.preload='auto';v.playsInline=true;v.setAttribute('playsinline','');
   v.onerror=function(){URL.revokeObjectURL(u);no(new Error('abrir'))};
   v.onloadedmetadata=function(){
     var dur=v.duration;
-    if(!isFinite(dur)||dur>30.6){URL.revokeObjectURL(u);var e=new Error('longo');e.dur=dur;return no(e)}
+    if(!isFinite(dur)||dur>60.6){URL.revokeObjectURL(u);var e=new Error('longo');e.dur=dur;return no(e)}
     var W=v.videoWidth,H=v.videoHeight,k=Math.min(1,960/Math.max(W,H),540/Math.min(W,H));
     var cw=Math.max(2,Math.round(W*k/2)*2),ch=Math.max(2,Math.round(H*k/2)*2);
     var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;var cx=cv.getContext('2d');
@@ -393,13 +393,13 @@ function compressVideo(file,prog){return new Promise(function(ok,no){
     if(!mime){ /* sem como reduzir: aceita o arquivo original se for pequeno */
       URL.revokeObjectURL(u);if(file.size<=VMAX&&/^video\/(mp4|webm)/.test(file.type))return ok({blob:file,mime:file.type,dur:dur});
       return no(new Error('semrec'))}
-    var stream=cv.captureStream(30),ac=null,hasAudio=false;
-    try{var AC=window.AudioContext||window.webkitAudioContext;ac=new AC();var src=ac.createMediaElementSource(v),dst=ac.createMediaStreamDestination();src.connect(dst);dst.stream.getAudioTracks().forEach(function(t){stream.addTrack(t);hasAudio=true})}catch(e){}
+    var stream=cv.captureStream(30),ac=null,hasAudio=false,gn=null,FADE=2.5;
+    try{var AC=window.AudioContext||window.webkitAudioContext;ac=new AC();var src=ac.createMediaElementSource(v),dst=ac.createMediaStreamDestination();gn=ac.createGain();src.connect(gn);gn.connect(dst);dst.stream.getAudioTracks().forEach(function(t){stream.addTrack(t);hasAudio=true})}catch(e){}
     var rec,chunks=[];
-    try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:1100000,audioBitsPerSecond:64000})}catch(e){try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e2){URL.revokeObjectURL(u);return no(new Error('semrec'))}}
+    try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.round(Math.max(380000,Math.min(1100000,VMAX*.88*8/dur-64000))),audioBitsPerSecond:64000})}catch(e){try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e2){URL.revokeObjectURL(u);return no(new Error('semrec'))}}
     rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
     var stopped=false,raf=0;
-    function draw(){cx.drawImage(v,0,0,cw,ch);if(prog)prog(Math.min(1,v.currentTime/dur));if(!stopped)raf=requestAnimationFrame(draw)}
+    function draw(){cx.drawImage(v,0,0,cw,ch);if(gn){var rest=dur-v.currentTime;gn.gain.value=rest<FADE?Math.max(0,rest/FADE):1}if(prog)prog(Math.min(1,v.currentTime/dur));if(!stopped)raf=requestAnimationFrame(draw)}
     function fim(){if(stopped)return;stopped=true;cancelAnimationFrame(raf);try{rec.stop()}catch(e){}}
     rec.onstop=function(){
       URL.revokeObjectURL(u);try{ac&&ac.close()}catch(e){}
@@ -466,7 +466,7 @@ function tIntro(){
  d+='<section class="sx cl"><h2 class="hh dk" style="font-size:1.6rem">Do material espalhado <em>para um link só</em>.</h2><div class="ba"><div class="bx"><h4>Hoje</h4><span>vídeos soltos</span><span>prints no WhatsApp</span><span>PDF que não abre</span><span>Instagram perdido</span><span>valor digitado toda vez</span></div><div class="ar">→</div><div class="bx on"><h4>Com a página</h4><b>www.pulsart.com.br/#seunome</b><span>fotos</span><span>vídeo</span><span>formatos e valores</span><span>botão de WhatsApp</span></div></div></section>';
  /* passos */
  d+='<section class="sx"><div class="kick" style="text-align:center;margin-top:0">— Em poucos minutos</div><h2 class="hh" style="font-size:1.6rem;text-align:center">Do zero ao <em>link no ar</em></h2><div class="tl">'+
-  [['Escolha o seu link','O nome que vai depois de pulsart.com.br/#'],['Suba fotos, vídeo e textos','Direto do celular. A foto principal, a logo e o seu vídeo de até 30 segundos.'],['Defina os formatos do show','Até 3, com botão de WhatsApp. Valor aparece só se você quiser.'],['Escolha o estilo','Veja as suas fotos em cada um e fique com o que combina com você.'],['Pague e publique','Pix, cartão em até 4x ou boleto. No ar assim que o pagamento cair.']].map(function(x,k){return '<div class="st"><i>'+(k+1)+'</i><div><h4>'+x[0]+'</h4><p>'+x[1]+'</p></div></div>'}).join('')+'</div>'+cta()+'</section>';
+  [['Escolha o seu link','O nome que vai depois de pulsart.com.br/#'],['Suba fotos, vídeo e textos','Direto do celular. A foto principal, a logo e o seu vídeo de até 1 minuto.'],['Defina os formatos do show','Até 3, com botão de WhatsApp. Valor aparece só se você quiser.'],['Escolha o estilo','Veja as suas fotos em cada um e fique com o que combina com você.'],['Pague e publique','Pix, cartão em até 4x ou boleto. No ar assim que o pagamento cair.']].map(function(x,k){return '<div class="st"><i>'+(k+1)+'</i><div><h4>'+x[0]+'</h4><p>'+x[1]+'</p></div></div>'}).join('')+'</div>'+cta()+'</section>';
  /* o que tem */
  d+='<div class="kick" style="text-align:center;margin-top:34px">— O que vem</div><h2 class="hh" style="text-align:center;font-size:1.5rem">Feita para <em>mostrar o show</em>, não só falar dele</h2><div class="tiles">'+
   [['Foto que vira capa','A principal fica esfumada no fundo. No Noir ela ganha cor ao toque.'],['4 estilos, 12 cores','Noir, Raiz, Pop e Neon, cada um com 3 paletas.'],['Fotos de palco','Até 3, em molduras.'],['Vídeo de 30 s','Roda dentro do link, sem pesar.'],['Formatos e valores','Até 3 opções, com ou sem preço.'],['Depoimentos','Até 3 prints de quem já contratou.'],['Seus links','WhatsApp, YouTube e Spotify em quadros próprios.'],['Edite quando quiser','Troque fotos, textos e valores com a sua senha.']].map(function(x){return '<div class="tl2"><h4>'+x[0]+'</h4><p>'+x[1]+'</p></div>'}).join('')+'</div>';
@@ -515,8 +515,8 @@ function fmtCard(f,i){return '<div class="card fmtc" data-i="'+i+'"><div class="
  '<label class="chk"><input type="checkbox" data-k="show"'+(f.show?' checked':'')+'> Mostrar o valor na página</label></div>'}
 function tFmt(){var c='';D.fmt.forEach(function(f,i){c+=fmtCard(f,i)});
  return head(4,'Formatos de show','Até 3 formatos. Cada um tem um botão que abre o seu WhatsApp. Você escolhe se mostra o valor ou não.')+'<div id="fl">'+c+'</div>'+(D.fmt.length<3?'<button class="btn add" id="addf">+ Adicionar formato</button>':'')}
-function tVideo(){var has=!!VF||(D.vidKeep&&!VDEL),info=VF?Math.round(VF.dur)+' s · '+(VF.blob.size/1048576).toFixed(1)+' MB':(has?'Vídeo atual mantido':'Até 30 segundos');
- return head(5,'Seu vídeo','Um vídeo de até 30 segundos. O melhor é gravar em pé, com o celular na vertical. Ele é reduzido aqui mesmo para ficar bonito e leve.')+
+function tVideo(){var has=!!VF||(D.vidKeep&&!VDEL),info=VF?Math.round(VF.dur)+' s · '+(VF.blob.size/1048576).toFixed(1)+' MB':(has?'Vídeo atual mantido':'Até 1 minuto');
+ return head(5,'Seu vídeo','Um vídeo de até 1 minuto. O melhor é gravar em pé, com o celular na vertical. Ele é reduzido aqui mesmo para ficar bonito e leve.')+
  '<label class="slot'+(has?' done':'')+'" id="sl-vid"><input type="file" accept="video/*" id="vf"><div class="th" style="font-size:1.2rem">'+(has?'▶':'+')+'</div><div><b id="vtt">'+(has?'Vídeo escolhido':'Escolher vídeo')+'</b><small id="vsub">'+info+'</small></div></label>'+
  '<div class="vbar" id="vbar"><i id="vbi"></i></div>'+(has?'<button class="btn add" id="rmv">Remover vídeo</button>':'')+'<div class="err" id="err"></div>'}
 function tDep(){return head(6,'Depoimentos','Opcional. Suba até 3 prints de elogios de clientes, de contratantes ou de mensagens. Eles aparecem na sua página, um embaixo do outro.')+
@@ -672,8 +672,8 @@ function bind(){
   if(s=='video'){
     $('vf').onchange=async function(){var f=this.files[0];if(!f)return;setErr('');var bar=$('vbar'),bi=$('vbi');bar.classList.add('on');$('vsub').textContent='Preparando o vídeo... deixe esta tela aberta';$('nx').disabled=true;$('bk').disabled=true;
       try{var r=await compressVideo(f,function(p){bi.style.width=Math.round(p*100)+'%'});if(VF)URL.revokeObjectURL(VF.url);r.url=URL.createObjectURL(r.blob);VF=r;VDEL=false;if(r.audio===false)r.semsom=true;$('nx').disabled=false;$('bk').disabled=false;draw()}
-      catch(e){$('nx').disabled=false;$('bk').disabled=false;bar.classList.remove('on');$('vsub').textContent='Até 30 segundos';
-        setErr(e.message=='longo'?'Esse vídeo tem '+Math.round(e.dur)+' segundos. O limite é 30 segundos. Corte o vídeo e escolha de novo.':e.message=='pesado'?'O vídeo ficou pesado demais. Use um vídeo mais curto.':e.message=='semrec'?'Este navegador não consegue preparar o vídeo. Tente pelo Chrome ou pelo Safari atualizado.':'Não consegui abrir esse vídeo. Tente outro arquivo.')}};
+      catch(e){$('nx').disabled=false;$('bk').disabled=false;bar.classList.remove('on');$('vsub').textContent='Até 1 minuto';
+        setErr(e.message=='longo'?'Esse vídeo tem '+Math.round(e.dur)+' segundos. O limite é 1 minuto (60 segundos). Corte o vídeo e escolha de novo.':e.message=='pesado'?'O vídeo ficou pesado demais. Use um vídeo mais curto.':e.message=='semrec'?'Este navegador não consegue preparar o vídeo. Tente pelo Chrome ou pelo Safari atualizado.':'Não consegui abrir esse vídeo. Tente outro arquivo.')}};
     var r=$('rmv');if(r)r.onclick=function(){if(VF){URL.revokeObjectURL(VF.url);VF=null}VDEL=true;draw()}}
   if(s=='links'){$('f-zap').oninput=function(){D.zap=this.value};$('f-ig').oninput=function(){D.ig=this.value};$('f-yt').oninput=function(){D.yt=this.value};$('f-sp').oninput=function(){D.sp=this.value}}
   if(s=='final')mkFrame($('fr9'));
