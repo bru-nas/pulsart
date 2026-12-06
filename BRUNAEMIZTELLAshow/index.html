@@ -548,7 +548,7 @@ footer{font-size:11.5px;color:var(--mut);margin-top:26px}
   <div class="wrap">
     <div class="eyebrow rv">Formatos de show</div>
     <h2 class="rv">Escolha a sua <em>opção</em></h2>
-    <p class="lead rv">Toque em “Quero esta opção”, diga seu nome e quantas pessoas vão ao evento. A gente responde no WhatsApp.</p>
+    <p class="lead rv">Toque em “Quero esta opção”, diga seu nome. A gente responde no WhatsApp.</p>
     <div class="opts" id="opts"></div>
     <div class="incl">
       <div class="rv"><i>⏱</i><span>Show de <b>2h30</b> de duração.</span></div>
@@ -596,7 +596,7 @@ footer{font-size:11.5px;color:var(--mut);margin-top:26px}
     <div class="sheet">
       <button class="close" id="mclose" aria-label="Fechar">✕</button>
       <h3 id="mt">Peça seu orçamento</h3>
-      <p class="sub">Dois dados e abrimos o WhatsApp já com a mensagem pronta.</p>
+      <p class="sub">Diga seu nome e abrimos o WhatsApp já com a mensagem pronta.</p>
       <form id="form" novalidate>
         <div class="field">
           <label>Formato do show</label>
@@ -607,11 +607,6 @@ footer{font-size:11.5px;color:var(--mut);margin-top:26px}
           <label for="nome">Seu nome</label>
           <input id="nome" autocomplete="name" placeholder="Como podemos te chamar?">
           <div class="err" id="e-nome">Digite seu nome.</div>
-        </div>
-        <div class="field">
-          <label for="pess">Quantidade de pessoas</label>
-          <input id="pess" type="number" inputmode="numeric" min="1" max="100000" placeholder="Ex.: 80">
-          <div class="err" id="e-pess">Digite quantas pessoas, aproximadamente.</div>
         </div>
         <button class="btn" type="submit">Enviar pelo WhatsApp</button>
         <p class="fine">Você confirma o envio dentro do WhatsApp.</p>
@@ -797,14 +792,14 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"){closeModal();$("#l
 $("#chips").addEventListener("click",e=>{const c=e.target.closest("[data-c]"); if(!c)return; escolhido=c.dataset.c; drawChips(); $("#e-fmt").style.display="none";});
 $("#form").addEventListener("submit",e=>{
   e.preventDefault();
-  const nome=$("#nome").value.trim().replace(/\s+/g," "), pess=parseInt($("#pess").value,10);
+  const nome=$("#nome").value.trim().replace(/\s+/g," ");
   let ok=true;
   $("#e-fmt").style.display=escolhido?"none":"block"; if(!escolhido) ok=false;
   $("#e-nome").style.display=nome.length>=2?"none":"block"; if(nome.length<2) ok=false;
-  $("#e-pess").style.display=(pess>=1)?"none":"block"; if(!(pess>=1)) ok=false;
+ 
   if(!ok) return;
   const p=PLANOS.find(x=>x.id===escolhido);
-  let msg=`Olá, Bruna e Miztella! Meu nome é ${nome} e quero contratar o show no formato *${p.nome} – ${p.resumo}*${p.preco?" ("+brl(p.preco)+")":""}.\n\nO evento terá cerca de *${pess} pessoas*.`;
+  let msg=`Olá, Bruna e Miztella! Meu nome é ${nome} e quero contratar o show no formato *${p.nome} – ${p.resumo}*${p.preco?" ("+brl(p.preco)+")":""}.`;
   msg+=`\n\nGostaria de combinar o estilo e o repertório do show.`;
   const url=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
   closeModal();
