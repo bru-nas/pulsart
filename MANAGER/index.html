@@ -266,13 +266,16 @@ var DATA=[];
 function lista(){show(false);$('pkls').innerHTML='<p style="color:var(--m)">Carregando...</p>';
  api(FS+"/pockets?pageSize=300").then(function(r){if(r.status==401||r.status==403){RT='';try{localStorage.removeItem('pm_fb')}catch(e){}show(true);$('pker').textContent='Essa conta não tem acesso. Use a conta de administradora.';return null}return r.json()}).then(function(j){if(!j)return;
   DATA=(j.documents||[]).map(function(d){var f=dec(d.fields);f.slug=d.name.split('/').pop();return f});
-  DATA.sort(function(a,b){return rank(a)-rank(b)||a.slug.localeCompare(b.slug)});desenha()}).catch(function(){if(!RT)show(true);else $('pkls').innerHTML='<p class="er">Não consegui carregar. Toque em Atualizar.</p>'})}
+  DATA.sort(function(a,b){return rank(a)-rank(b)||a.slug.localeCompare(b.slug)});
+  return Promise.all(DATA.map(function(p){return api(FS+"/pockets/"+p.slug+"/c/main").then(function(r){return r.ok?r.json():null}).then(function(d){try{var z=JSON.parse(d.fields.j.stringValue).zap||'';p.zap=String(z);p.salvo=1}catch(e){p.salvo=0}}).catch(function(){p.salvo=0})})).then(desenha)}).catch(function(){if(!RT)show(true);else $('pkls').innerHTML='<p class="er">Não consegui carregar. Toque em Atualizar.</p>'})}
+function zn(z){var d=String(z||'').replace(/\D/g,'');if(d.length<10)return '';if(d.length<=11)d='55'+d;return d}
 function rank(p){return p.bloq===true?2:(p.ativo===true?1:0)}
 function desenha(){var h='';
  if(!DATA.length)h='<p style="color:var(--m)">Nenhuma página pocket ainda.</p>';
+ else{var ns=0,nz=0,na=0;DATA.forEach(function(p){if(p.ativo===true)na++;if(p.salvo){ns++;if(zn(p.zap))nz++}});h='<p style="margin:0 0 14px;color:var(--m)">'+DATA.length+' páginas · '+na+' no ar · '+ns+' salvaram a página · <b style="color:#9fe0a8;font-weight:400">'+nz+' com WhatsApp</b> · '+(DATA.length-ns)+' sem conteúdo salvo (sem WhatsApp)</p>'}
  DATA.forEach(function(p){var st=p.bloq===true?'Bloqueada':(p.ativo===true?'No ar':'Aguardando pagamento'),cl=p.bloq===true?'#ff9a9a':(p.ativo===true?'#9fe0a8':'#f3d9a4');
   var pg=p.pago_em?' · pago '+new Date(p.pago_em).toLocaleDateString('pt-BR')+(p.forma?' ('+esc(p.forma)+')':''):'';
-  h+='<div class="card pkc" data-s="'+esc(p.slug)+'"><h2 style="letter-spacing:.1em;text-transform:none;font-size:1.05rem">#'+esc(p.slug)+'</h2><p style="margin:0 0 8px">'+esc(p.nome||'')+' · <b style="color:'+cl+';font-weight:400">'+st+'</b>'+pg+'</p><div class="row">';
+  h+='<div class="card pkc" data-s="'+esc(p.slug)+'"><h2 style="letter-spacing:.1em;text-transform:none;font-size:1.05rem">#'+esc(p.slug)+'</h2><p style="margin:0 0 8px">'+esc(p.nome||'')+' · <b style="color:'+cl+';font-weight:400">'+st+'</b>'+pg+'</p>'+(p.salvo?(zn(p.zap)?'<p style="margin:0 0 8px">WhatsApp: '+esc(p.zap)+' · <a target="_blank" rel="noopener" href="https://wa.me/'+zn(p.zap)+'" style="color:#9fe0a8">Chamar</a></p>':'<p style="margin:0 0 8px;color:var(--m)">Salvou a página, mas sem WhatsApp</p>'):'<p style="margin:0 0 8px;color:var(--m)">Ainda não salvou a página (sem WhatsApp)</p>')+'<div class="row">';
   if(p.ativo!==true)h+='<button class="ib" data-a="lib">Liberar</button>';
   if(p.bloq===true)h+='<button class="ib" data-a="desb">Desbloquear</button>';else if(p.ativo===true)h+='<button class="ib" data-a="blq">Bloquear</button>';
   h+='<a class="ib" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.pulsart.com.br/#'+esc(p.slug)+'">Ver página</a><button class="ib" data-a="sen">Trocar senha</button><button class="ib" data-a="exc" style="color:#ff9a9a">Excluir</button></div><div class="er pke"></div></div>'});
