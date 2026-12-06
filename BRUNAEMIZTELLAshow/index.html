@@ -552,8 +552,8 @@ footer{font-size:11.5px;color:var(--mut);margin-top:26px}
     <div class="opts" id="opts"></div>
     <div class="incl">
       <div class="rv"><i>⏱</i><span>Show de <b>2h30</b> de duração.</span></div>
-      <div class="rv"><i>🔊</i><span><b>Sonorização inclusa</b> para até 100 pessoas.</span></div>
-      <div class="rv"><i>📍</i><span>Acima de 100 pessoas, sonorização e logística <b>a combinar</b>.</span></div>
+      
+      <div class="rv"><i>📍</i><span>Acima de 100 pessoas, a logística é <b>a combinar</b>.</span></div>
     </div>
   </div>
 </section>
@@ -569,7 +569,6 @@ footer{font-size:11.5px;color:var(--mut);margin-top:26px}
     </div>
     <div class="faq">
       <details><summary>Quanto tempo dura o show?</summary><p>O show tem 2h30 de duração.</p></details>
-      <details><summary>O som está incluso?</summary><p>Sim, a sonorização está inclusa para eventos de até 100 pessoas. Acima disso, sonorização e logística são combinadas.</p></details>
       <details><summary>Dá para escolher as músicas?</summary><p>Dá. O show é montado de acordo com o que o seu evento precisa: estilo e músicas.</p></details>
       <details><summary>Como reservo a data?</summary><p>Com 50% do valor no momento da assinatura do contrato. O restante é pago no dia da apresentação.</p></details>
     </div>
@@ -615,7 +614,7 @@ footer{font-size:11.5px;color:var(--mut);margin-top:26px}
           <label for="pess">Quantidade de pessoas</label>
           <input id="pess" type="number" inputmode="numeric" min="1" max="100000" placeholder="Ex.: 80">
           <div class="err" id="e-pess">Digite quantas pessoas, aproximadamente.</div>
-          <div class="warn" id="warn">Acima de 100 pessoas, sonorização e logística são combinadas com a gente.</div>
+          <div class="warn" id="warn">Acima de 100 pessoas, a logística é combinada com a gente.</div>
         </div>
         <button class="btn" type="submit">Enviar pelo WhatsApp</button>
         <p class="fine">Você confirma o envio dentro do WhatsApp.</p>
@@ -687,7 +686,6 @@ function drawOpts(){$("#opts").innerHTML = PLANOS.map(p=>`
     <h3>${p.resumo}</h3>
     <div class="inst">${p.inst.map(i=>`<span>${i}</span>`).join("")}</div>
     <div class="price"${p.preco?"":' style="font-size:1.3rem;line-height:1.3"'}>${p.preco?brl(p.preco):"Valor sob consulta"} <small>show de 2h30</small></div>
-    <div class="note">Sonorização inclusa até 100 pessoas</div>
     <button class="btn" data-open="${p.id}">Quero esta opção</button>
     <a class="see" href="#videos" data-see="${p.id}">Ver vídeos deste formato</a>
   </article>`).join("");}
@@ -811,7 +809,7 @@ $("#form").addEventListener("submit",e=>{
   if(!ok) return;
   const p=PLANOS.find(x=>x.id===escolhido);
   let msg=`Olá, Bruna e Miztella! Meu nome é ${nome} e quero contratar o show no formato *${p.nome} – ${p.resumo}*${p.preco?" ("+brl(p.preco)+")":""}.\n\nO evento terá cerca de *${pess} pessoas*.`;
-  if(pess>100) msg+=`\n\nVi que acima de 100 pessoas a sonorização e a logística são combinadas.`;
+  if(pess>100) msg+=`\n\nVi que acima de 100 pessoas a logística é combinada.`;
   msg+=`\n\nGostaria de combinar o estilo e o repertório do show.`;
   const url=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
   closeModal();
