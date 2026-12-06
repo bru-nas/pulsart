@@ -550,9 +550,6 @@ footer{font-size:11.5px;color:var(--mut);margin-top:26px}
     <h2 class="rv">Escolha a sua <em>opção</em></h2>
     <p class="lead rv">Toque em “Quero esta opção”, diga seu nome. A gente responde no WhatsApp.</p>
     <div class="opts" id="opts"></div>
-    <div class="incl">
-      <div class="rv"><i>⏱</i><span>Show de <b>2h30</b> de duração.</span></div>
-    </div>
   </div>
 </section>
 
@@ -677,7 +674,7 @@ function drawOpts(){$("#opts").innerHTML = PLANOS.map(p=>`
     <span class="tag">${p.nome}</span>
     <h3>${p.resumo}</h3>
     <div class="inst">${p.inst.map(i=>`<span>${i}</span>`).join("")}</div>
-    <div class="price"${p.preco?"":' style="font-size:1.3rem;line-height:1.3"'}>${p.preco?brl(p.preco):"Valor sob consulta"} <small>show de 2h30</small></div>
+    <div class="price"${p.preco?"":' style="font-size:1.3rem;line-height:1.3"'}>${p.preco?brl(p.preco):"Valor sob consulta"}</div>
     <button class="btn" data-open="${p.id}">Quero esta opção</button>
     <a class="see" href="#videos" data-see="${p.id}">Ver vídeos deste formato</a>
   </article>`).join("");}

@@ -577,7 +577,7 @@ $("#pp-gerar").onclick=function(){
  if(!nome||!dt){e.textContent="Preencha o nome do cliente e a data do evento.";return}
  var sp=load().sinal;if(sp==null)sp=50;var hj=new Date(),hjs=hj.getFullYear()+"-"+String(hj.getMonth()+1).padStart(2,"0")+"-"+String(hj.getDate()).padStart(2,"0");
  var dtx=dext(dt),sem=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"][new Date(+dt.slice(0,4),+dt.slice(5,7)-1,+dt.slice(8,10)).getDay()];
- var sin=Math.round(val*sp)/100,cond=val?(sp>0&&sp<100?"Sinal de "+sp+"% no ato da contratação ("+brl(sin)+") e saldo de "+brl(val-sin)+" no dia do evento.":(sp>=100?"Pagamento integral no ato da contratação.":"Pagamento no dia do evento.")):"";
+ var sin=Math.round(val*sp)/100,cond=val?(sp>0&&sp<100?"Sinal de "+sp+"% no ato da contratação ("+brl(sin)+") e saldo de "+brl(val-sin)+" até 7 (sete) dias antes da data do evento.":(sp>=100?"Pagamento integral no ato da contratação.":"Pagamento integral até 7 (sete) dias antes da data do evento.")):"";
  var info=[["Data",sem+", "+dtx]].concat(hr?[["Horário",hext(hr)]]:[]).concat(loc?[["Local",esc(loc)]]:[]).concat([["Evento",esc(tipo)]]);
  $("#gdoc").innerHTML='<div class="pg pr"><aside class="ps"><img alt="Marsalla Stage" src="'+(LOGOR||LOGO)+'"></aside><div class="pb">'+
  '<div class="ptt"><small>Proposta de sonorização e iluminação</small><h1>'+esc(nome)+'</h1><p class="pev">'+esc(tipo)+' · '+dtx+'</p></div>'+
@@ -603,7 +603,7 @@ $("#c-gerar").onclick=function(){
  if(!d.nome||!d.cpf||!d.pix||!d.foro){e.textContent="Preencha e salve primeiro 'Meus dados' (nome, CPF/CNPJ, Pix e cidade do foro).";return}
  if(!cn||!cc||!loc||!dt||!hr||!du||!v){e.textContent="Preencha todos os campos do contrato.";return}
  var sp=d.sinal==null?50:d.sinal,sinal=Math.round(tot*sp)/100,h0=new Date(),hj=h0.getFullYear()+"-"+String(h0.getMonth()+1).padStart(2,"0")+"-"+String(h0.getDate()).padStart(2,"0");
- var pg=sp>0&&sp<100?sp+"% (sinal) no ato da contratação, no valor de "+brl(sinal)+" ("+rext(sinal)+"), e o saldo restante de "+brl(tot-sinal)+" ("+rext(tot-sinal)+") no dia do evento.":(sp>=100?"integralmente no ato da contratação.":"integralmente no dia do evento.");
+ var pg=sp>0&&sp<100?sp+"% (sinal) no ato da contratação, no valor de "+brl(sinal)+" ("+rext(sinal)+"), e o saldo restante de "+brl(tot-sinal)+" ("+rext(tot-sinal)+") até 7 (sete) dias antes da data do evento.":(sp>=100?"integralmente no ato da contratação.":"integralmente até 7 (sete) dias antes da data do evento.");
  var banco=d.banco?" — "+d.banco:"",cidade=d.foro,NA="MARSALLA STAGE";
  var vals=hx?["Valor total dos serviços: "+brl(v)+" ("+rext(v)+").","Hora extra (facultativa): "+brl(ext)+" ("+rext(ext)+")"+(comp?" — "+comp:"")+". Esse valor não está incluído no valor total dos serviços e só será devido se houver prorrogação do evento por solicitação do CONTRATANTE."]:ext>0?["Valor do serviço: "+brl(v)+" ("+rext(v)+").","Custo extra: "+brl(ext)+" ("+rext(ext)+"), referente a "+(mot==="Outro"?(comp||"despesas adicionais"):mot.toLowerCase()+(comp?" — "+comp:""))+".","Valor total dos serviços: "+brl(tot)+" ("+rext(tot)+")."]:["Valor total dos serviços: "+brl(v)+" ("+rext(v)+")."];
  var S=[["CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE SONORIZAÇÃO E ILUMINAÇÃO",null],
