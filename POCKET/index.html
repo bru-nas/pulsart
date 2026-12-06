@@ -566,7 +566,7 @@ async function carregar(){
     D.main=m.main||'';D.logo=m.logo||'';D.palco=[m.p0||'',m.p1||'',m.p2||''];D.dep=[m.t0||'',m.t1||'',m.t2||''];D.vidKeep=(J.vid&&J.vid.n)?J.vid:null;SAVED=true}
   DIRTY={};VF=null;VDEL=false}
 async function irStatus(){
-  try{await carregar()}catch(e){if(String(e.message)=='expirou'||String(e.message)=='sem sessão'){SS=null;ssSave();resetD();return go('intro')}
+  try{await carregar()}catch(e){if(String(e.message)=='expirou'||String(e.message)=='sem sessão'){SS=null;ssSave();resetD();return go('login')}
     DOC=DOC||{};}
   EDIT=true;go('status');
   if(!(DOC&&DOC.ativo===true))poll=setInterval(async function(){try{var p=await fsGet('pockets/'+D.slug);if(p&&(p.f.ativo===true||p.f.bloq===true)){DOC=p.f;if(step=='status')draw()}}catch(e){}},6000)}
@@ -650,7 +650,7 @@ function bind(){
   if(s=='intro'){vslBind();snapBind();[].forEach.call(app.querySelectorAll('.cta'),function(b){b.onclick=function(){resetD();go('link')}});var df=$('demof');if(df)df.srcdoc=demoPage();var dc=$('dch');if(dc)dc.onclick=function(e){var b=e.target.closest('[data-s]');if(!b)return;[].forEach.call(dc.children,function(x){x.className='chip'+(x==b?' on':'')});df.srcdoc=demoPage(b.dataset.s)};startTimer()}
   if(s=='login'){
     $('f-slug').oninput=function(){D.slug=slugify(this.value);if(this.value!==D.slug)this.value=D.slug};
-    $('dv').onclick=function(){go('intro')};
+    $('dv').onclick=function(){var L=Q.get('l')||'';if(/^[a-z0-9]{3,24}$/.test(L)){try{top.location.hash='#'+L}catch(e){location.href='https://www.pulsart.com.br/#'+L}}else{try{top.location.href='https://www.pulsart.com.br/'}catch(e){location.href='https://www.pulsart.com.br/'}}};
     var ent=async function(){var sl=slugify($('f-slug').value),se=$('f-senha').value;setErr('');
       if(sl.length<3||!se)return setErr('Digite o link e a senha.');
       var b=$('dl');b.disabled=true;b.textContent='Entrando...';
@@ -705,7 +705,7 @@ $('nx').onclick=async function(){
   if(step=='final')return salvar();
   go(ORDER[ORDER.indexOf(step)+1])};
 $('bk').onclick=function(){var i=ORDER.indexOf(step);if(i>0&&!(EDIT&&step=='fotos'))go(ORDER[i-1]);else if(EDIT&&step=='fotos')go('status')};
-$('lo').onclick=function(){SS=null;ssSave();resetD();go('intro')};
+$('lo').onclick=function(){SS=null;ssSave();resetD();go('login')};
 function ovNote(){var live=DOC&&DOC.ativo===true,h='<b>'+(live?'Assim a sua página aparece no celular.':'Assim a sua página vai aparecer no celular.')+'</b>'+(live?'':'Ela ainda não está no ar: entra no ar depois do pagamento.');var t=noirHint();if(t)h+='<br>'+t;$('ovn').innerHTML=h}
 function ovDraw(){ovNote();var c=chipsHTML();$('ovs').innerHTML=c[0];var p='';PAL[D.estilo].forEach(function(x,i){p+='<button class="chip'+(D.pal==i?' on':'')+'" data-p="'+i+'">'+x[0]+'</button>'});$('ovp').innerHTML=p}
 $('pvb').onclick=function(){ovDraw();$('ovf').srcdoc=pageHTML(pd());$('ov').classList.add('on')};
