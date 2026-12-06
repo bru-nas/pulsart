@@ -2057,7 +2057,7 @@ $("#c-gerar").onclick=()=>{
   if(!d.nome||!d.cpf||!d.pix||!d.foro){e.textContent="Preencha e salve primeiro 'Meus dados' (nome, CPF/CNPJ, Pix e cidade do foro).";return}
   if(!cn||!cc||!loc||!dt||!hr||!du||!v){e.textContent="Preencha todos os campos do contrato.";return}
   const sp=d.sinal||0, sinal=Math.round(tot*sp)/100, hoje=new Date(), hj=`${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,"0")}-${String(hoje.getDate()).padStart(2,"0")}`;
-  const pg=sp>0&&sp<100?`${sp}% (sinal) no ato da contratação, no valor de ${brl(sinal)} (${reaisExt(sinal)}), e o saldo restante de ${brl(tot-sinal)} (${reaisExt(tot-sinal)}) no dia da apresentação.`:(sp>=100?"integralmente no ato da contratação.":"integralmente no dia da apresentação.");
+  const pg=sp>0&&sp<100?`${sp}% (sinal) no ato da contratação, no valor de ${brl(sinal)} (${reaisExt(sinal)}), e o saldo restante de ${brl(tot-sinal)} (${reaisExt(tot-sinal)}) até 7 (sete) dias antes da data do evento.`:(sp>=100?"integralmente no ato da contratação.":"integralmente até 7 (sete) dias antes da data do evento.");
   const banco=d.banco?` — ${d.banco}`:"";
   const cidade=(d.foro||"");
   const S=[
@@ -2144,7 +2144,7 @@ $("#pp-gerar").onclick=()=>{
   const dtx=dataExt(dt),sem=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"][new Date(+dt.slice(0,4),+dt.slice(5,7)-1,+dt.slice(8,10)).getDay()];
   const FM=[];
   const fotos=["hero"].map(k=>{const el=document.querySelector('[data-m="'+k+'"]');return el&&el.src?el.src:""}).concat(["img/n3.jpg","img/n4.jpg","img/n5.jpg"].map(u=>new URL(u,location.href).href));
-  const cond=val?(sp>0&&sp<100?`Sinal de ${sp}% no ato da contratação (${brl(Math.round(val*sp)/100)}) e saldo de ${brl(val-Math.round(val*sp)/100)} no dia da apresentação.`:(sp>=100?"Pagamento integral no ato da contratação.":"Pagamento no dia da apresentação.")):"";
+  const cond=val?(sp>0&&sp<100?`Sinal de ${sp}% no ato da contratação (${brl(Math.round(val*sp)/100)}) e saldo de ${brl(val-Math.round(val*sp)/100)} até 7 (sete) dias antes da data do evento.`:(sp>=100?"Pagamento integral no ato da contratação.":"Pagamento integral até 7 (sete) dias antes da data do evento.")):"";
   logos((gold,wmk)=>{
    const info=[["Data",`${sem}, ${dtx}`],...(hr?[["Horário",hExt(hr)]]:[]),...(loc?[["Local",esc(loc)]]:[]),["Evento",tipo]];
    $("#prop").innerHTML=`<aside class="ps"><img alt="Marsalla Eventos Musicais" src="${gold}"></aside>
