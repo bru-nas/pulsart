@@ -524,7 +524,9 @@ var sx=0;L.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{p
 <label>Local</label><input id="pp-local">
 <div class="gr"><div><label>Serviço</label><select id="pp-fmt"><option>Sonorização</option><option>Iluminação</option><option selected>Sonorização e iluminação</option></select></div><div><label>Valor (R$)</label><input id="pp-val" type="number" min="0" step="0.01"></div></div>
 <label>Equipamentos / estrutura</label><textarea id="pp-form" placeholder="Ex.: Line array, mesa digital, 2 microfones sem fio, 8 moving heads, par LED"></textarea>
-<label>Observações</label><textarea id="pp-obs"></textarea>
+<label>Observações — sonorização e iluminação (Enter para pular de linha)</label><textarea id="pp-obs" style="min-height:220px" placeholder="Ex.:
+Sonorização: line array, mesa digital, 2 microfones sem fio
+Iluminação: 8 moving heads, par LED"></textarea>
 <button class="gb" id="pp-gerar">Gerar proposta</button><div class="ge" id="pp-e"></div></div>
 <div class="gv" id="gv-c">
 <div class="gr"><div><label>Contratante (nome)</label><input id="c-nome"></div><div><label>CPF / CNPJ</label><input id="c-cpf"></div></div>
@@ -534,7 +536,9 @@ var sx=0;L.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{p
 <div><label>Valor (R$)</label><input id="c-val" type="number" min="0" step="0.01"></div><div><label>Custo extra (R$)</label><input id="c-ext" type="number" min="0" step="0.01"></div>
 <div><label>Motivo do extra</label><select id="c-mot"><option>Deslocamento</option><option>Hora extra</option><option>Montagem especial</option><option>Outro</option></select></div><div><label>Detalhe do extra</label><input id="c-comp"></div></div>
 <label>Equipamentos / estrutura</label><textarea id="c-form"></textarea>
-<label>Informações adicionais</label><textarea id="c-obs"></textarea>
+<label>Informações adicionais — sonorização e iluminação (Enter para pular de linha)</label><textarea id="c-obs" style="min-height:220px" placeholder="Ex.:
+Sonorização: line array, mesa digital, 2 microfones sem fio
+Iluminação: 8 moving heads, par LED"></textarea>
 <button class="gb" id="c-gerar">Gerar contrato</button><div class="ge" id="c-e"></div></div>
 <div id="gres" style="display:none"><button class="gb g2" id="r-voltar">Voltar</button><button class="gb" id="r-pdf">Baixar PDF</button><button class="gb g2" id="r-copy">Copiar texto</button><button class="gb g2" id="r-zap">WhatsApp</button><div class="ge" id="r-e"></div><div id="gw"><div id="gdoc"></div></div></div>
 </div></div>
@@ -586,11 +590,11 @@ $("#pp-gerar").onclick=function(){
  '<div><h2>O seu evento</h2><dl>'+info.map(function(x){return"<dt>"+x[0]+"</dt><dd>"+x[1]+"</dd>"}).join("")+'</dl></div></div>'+
  '<hr class="ph">'+
  '<div class="pfm"><h2>Serviço proposto</h2><div class="pfx"><div class="pit"><b>'+esc(f)+'</b><span>'+esc(fi)+'</span></div></div></div>'+
+ (obs?'<div class="pobs"><h2>Observações</h2>'+obs.split(/\n+/).map(function(x){return"<p>"+esc(x)+"</p>"}).join("")+'</div>':"")+
  '<hr class="ph">'+
  '<div class="pnote"><p>Montagem, teste de som e ajuste de luz antes do evento, e um técnico responsável durante toda a operação.</p></div>'+
  (val?'<hr class="ph"><div class="pinv"><small>INVESTIMENTO</small><div class="pvl">'+brl(val)+'</div><p>'+rext(val)+'</p>'+(cond?'<p class="pcd">'+esc(cond)+'</p>':"")+'</div>':"")+
- (obs?'<div><h2>Observações</h2>'+obs.split(/\n+/).map(function(x){return"<p>"+esc(x)+"</p>"}).join("")+'</div>':"")+
- '<div><h2>Próximos passos</h2><ol><li><i>01</i><b>Confirmação</b>Você aprova a proposta e reservamos a data.</li><li><i>02</i><b>Contrato</b>Formalizamos o combinado por escrito.</li><li><i>03</i><b>O evento</b>Nossa equipe monta e opera toda a estrutura.</li></ol></div>'+
+  '<div><h2>Próximos passos</h2><ol><li><i>01</i><b>Confirmação</b>Você aprova a proposta e reservamos a data.</li><li><i>02</i><b>Contrato</b>Formalizamos o combinado por escrito.</li><li><i>03</i><b>O evento</b>Nossa equipe monta e opera toda a estrutura.</li></ol></div>'+
  '<hr class="ph">'+
  '<div class="pft"><p class="pct">'+zapFmt()+'</p><p class="pem">Proposta emitida em '+dext(hjs)+'</p></div></div></div>';
  TXT="PROPOSTA — MARSALLA STAGE\n\n"+tipo+": "+nome+"\nData: "+sem+", "+dtx+(hr?"\nHorário: "+hext(hr):"")+(loc?"\nLocal: "+loc:"")+"\nServiço: "+f+(fi?" · "+fi:"")+(val?"\nInvestimento: "+brl(val)+" ("+rext(val)+")"+(cond?"\n"+cond:""):"")+(obs?"\n\n"+obs:"")+"\n\n"+zapFmt();
