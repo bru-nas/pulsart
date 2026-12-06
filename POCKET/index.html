@@ -270,7 +270,7 @@ function dec(f){var o={};for(var k in (f||{})){var v=f[k];o[k]='stringValue' in 
 function enc(o){var f={};for(var k in o){var v=o[k];f[k]=typeof v==='boolean'?{booleanValue:v}:{stringValue:String(v)}}return f}
 async function fsGet(path,tok){
   if(DEMO){return MEM[path]?{f:MEM[path]}:null}
-  var r=await fetch(FSB+'/'+path,{headers:tok?{Authorization:'Bearer '+tok}:{}});
+  var r=await fetch(FSB+'/'+path,{cache:'no-store',headers:tok?{Authorization:'Bearer '+tok}:{}});
   if(r.status==404)return null;if(!r.ok){var e=new Error('fs');e.st=r.status;throw e}
   var j=await r.json();return {f:dec(j.fields)}}
 async function fsSet(path,obj,tok,opt){
