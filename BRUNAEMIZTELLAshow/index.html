@@ -552,8 +552,6 @@ footer{font-size:11.5px;color:var(--mut);margin-top:26px}
     <div class="opts" id="opts"></div>
     <div class="incl">
       <div class="rv"><i>⏱</i><span>Show de <b>2h30</b> de duração.</span></div>
-      
-      <div class="rv"><i>📍</i><span>Acima de 100 pessoas, a logística é <b>a combinar</b>.</span></div>
     </div>
   </div>
 </section>
@@ -614,7 +612,6 @@ footer{font-size:11.5px;color:var(--mut);margin-top:26px}
           <label for="pess">Quantidade de pessoas</label>
           <input id="pess" type="number" inputmode="numeric" min="1" max="100000" placeholder="Ex.: 80">
           <div class="err" id="e-pess">Digite quantas pessoas, aproximadamente.</div>
-          <div class="warn" id="warn">Acima de 100 pessoas, a logística é combinada com a gente.</div>
         </div>
         <button class="btn" type="submit">Enviar pelo WhatsApp</button>
         <p class="fine">Você confirma o envio dentro do WhatsApp.</p>
@@ -798,7 +795,6 @@ $("#mclose").addEventListener("click",closeModal);
 modal.addEventListener("click",e=>{ if(e.target===modal) closeModal(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){closeModal();$("#lb").classList.remove("on")} });
 $("#chips").addEventListener("click",e=>{const c=e.target.closest("[data-c]"); if(!c)return; escolhido=c.dataset.c; drawChips(); $("#e-fmt").style.display="none";});
-$("#pess").addEventListener("input",()=>{ $("#warn").style.display = (+$("#pess").value>100)?"block":"none"; });
 $("#form").addEventListener("submit",e=>{
   e.preventDefault();
   const nome=$("#nome").value.trim().replace(/\s+/g," "), pess=parseInt($("#pess").value,10);
@@ -809,7 +805,6 @@ $("#form").addEventListener("submit",e=>{
   if(!ok) return;
   const p=PLANOS.find(x=>x.id===escolhido);
   let msg=`Olá, Bruna e Miztella! Meu nome é ${nome} e quero contratar o show no formato *${p.nome} – ${p.resumo}*${p.preco?" ("+brl(p.preco)+")":""}.\n\nO evento terá cerca de *${pess} pessoas*.`;
-  if(pess>100) msg+=`\n\nVi que acima de 100 pessoas a logística é combinada.`;
   msg+=`\n\nGostaria de combinar o estilo e o repertório do show.`;
   const url=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
   closeModal();
