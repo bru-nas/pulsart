@@ -598,7 +598,7 @@ $("#pp-gerar").onclick=function(){
  '<hr class="ph">'+
  '<div class="pft"><p class="pct">'+zapFmt()+'</p><p class="pem">Proposta emitida em '+dext(hjs)+'</p></div></div></div>';
  TXT="PROPOSTA — MARSALLA STAGE\n\n"+tipo+": "+nome+"\nData: "+sem+", "+dtx+(hr?"\nHorário: "+hext(hr):"")+(loc?"\nLocal: "+loc:"")+"\nServiço: "+f+(fi?" · "+fi:"")+(val?"\nInvestimento: "+brl(val)+" ("+rext(val)+")"+(cond?"\n"+cond:""):"")+(obs?"\n\n"+obs:"")+"\n\n"+zapFmt();
- mostra()};
+ mostra();fitProp();fit()};
 /* CONTRATO */
 $("#c-gerar").onclick=function(){
  var d=load(),e=$("#c-e");e.textContent="";
@@ -629,6 +629,18 @@ $("#c-gerar").onclick=function(){
  h+='<p style="margin-top:16px">'+fim+'</p><p class="dt">'+esc(cidade.split(",")[0])+", "+dataC+'.</p><div class="sg"><div>Assinatura do Contratante<br>'+esc(cn)+'</div><div>Assinatura do Contratado<br>'+esc(d.nome)+'</div></div>';
  t+="\n"+fim+"\n\n"+cidade.split(",")[0]+", "+dataC+".\n\n______________________\nContratante: "+cn+"\n\n______________________\nContratado: "+d.nome;
  TXT=t;mostra();folhas(h);fit()};
+function fitProp(){
+ var d=$("#gdoc"),pg=d.querySelector(".pg.pr"),pb=pg.querySelector(".pb"),ob=pb.querySelector(".pobs");if(!ob)return;
+ function over(el){return el.scrollHeight>el.clientHeight+1}
+ function tam(o,fs){[].forEach.call(o.querySelectorAll("p"),function(x){x.style.fontSize=fs+"px";x.style.lineHeight="1.45";x.style.marginBottom=(fs*.4).toFixed(1)+"px"})}
+ var fs=12.5;while(over(pb)&&fs>9.6){fs-=.3;tam(ob,fs)}
+ if(!over(pb))return;
+ var ps=[].slice.call(ob.querySelectorAll("p")),img=pg.querySelector(".ps img").getAttribute("src");var nt=D.createElement("div");nt.className="pnote";nt.innerHTML="<p><i>As observações de sonorização e iluminação seguem na próxima página.</i></p>";pb.replaceChild(nt,ob);
+ var cur=null,pbc=null;
+ function nova(){var q=D.createElement("div");q.className="pg pr";q.innerHTML='<aside class="ps"><img alt="Marsalla Stage" src="'+img+'"></aside><div class="pb" style="justify-content:flex-start"><div class="pobs"><h2>Observações</h2></div></div>';d.appendChild(q);pbc=q.querySelector(".pb");cur=q.querySelector(".pobs")}
+ nova();
+ ps.forEach(function(x){x.style.fontSize="";x.style.lineHeight="";x.style.marginBottom="";cur.appendChild(x);if(over(pbc)&&cur.children.length>2){cur.removeChild(x);nova();cur.appendChild(x)}});
+}
 function folhas(h){
  var c=$("#gdoc"),tpl=D.createElement("div");tpl.innerHTML=h;var bl=[].slice.call(tpl.children);
  function monta(fs,lh,cg){c.innerHTML="";c.style.setProperty("--cfs",fs.toFixed(1)+"px");c.style.setProperty("--clh",lh.toFixed(2));c.style.setProperty("--cg",cg.toFixed(2));var n=0;
@@ -636,8 +648,8 @@ function folhas(h){
   var cb=nova();bl.forEach(function(b){var k=b.cloneNode(true);cb.appendChild(k);if(cb.scrollHeight>cb.clientHeight+1&&cb.children.length>1){cb.removeChild(k);cb=nova();cb.appendChild(k)}});
   var cbs=$$(".cb",c);cbs.forEach(function(x,i){var l=x.lastElementChild;if(l&&l.tagName==="H4"&&cbs[i+1])cbs[i+1].insertBefore(l,cbs[i+1].firstChild)});return n}
  var ok=false,fs0=15.6,lh0=1.7;
- for(var fs=15.6;fs>=10.2&&!ok;fs-=.3){for(var lh=1.7;lh>=1.28&&!ok;lh-=.04){if(monta(fs,lh,1)<=2){ok=true;fs0=fs;lh0=lh}}}
- if(ok){var g=1;for(var t=1.15;t<=4;t+=.15){if(monta(fs0,lh0,t)<=2)g=t;else break}monta(fs0,lh0,g)}
+ var mp=2;for(;mp<=6&&!ok;mp++){for(var fs=15.6;fs>=10.2&&!ok;fs-=.3){for(var lh=1.7;lh>=1.28&&!ok;lh-=.04){if(monta(fs,lh,1)<=mp){ok=true;fs0=fs;lh0=lh}}}}mp--;
+ if(ok){var g=1;for(var t=1.15;t<=4;t+=.15){if(monta(fs0,lh0,t)<=mp)g=t;else break}monta(fs0,lh0,g)}
  $$(".cpn",c).forEach(function(x,i,a){x.textContent="Página "+(i+1)+" de "+a.length})}
 $("#r-copy").onclick=function(){var b=$("#r-copy");(navigator.clipboard?navigator.clipboard.writeText(TXT):Promise.reject()).then(function(){b.textContent="Copiado ✓"},function(){b.textContent="Não foi possível copiar"});setTimeout(function(){b.textContent="Copiar texto"},2000)};
 $("#r-zap").onclick=function(){var a=D.createElement("a");a.href="https://wa.me/?text="+encodeURIComponent(TXT);a.target="_blank";a.rel="noopener";D.body.appendChild(a);a.click();a.remove()};
