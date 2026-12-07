@@ -203,6 +203,7 @@ ol.stp span{color:var(--mut);font-size:.95rem}
 var ZAP_PULSART="5562996690398", VALOR="57", VALOR_CARTAO="58,71";
 var KEY='AIzaSyCY-kjvz0zSg6sEwFI_6CqIxft3q0bsn4g',PROJ='kedu-ff626',DOM='@pocket.pulsart.com.br',WORKER='https://kedu-leitor.miztella.workers.dev';
 var FSB='https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents';
+function irKiw(r){var u=KIWIFY_URL;try{if(r)window.top.location.replace(u);else window.top.location.href=u}catch(e){try{window.open(u,'_top')}catch(e2){location.href=u}}}
 var KIWIFY_URL='https://pay.kiwify.com.br/4Ik4jTe';/* link do checkout da Kiwify: com ele preenchido, a pessoa paga ANTES de montar a página */
 var Q=new URLSearchParams(location.search),DEMO=Q.has('demo'),VIEW=(Q.get('s')||'').toLowerCase();
 var RESERVED=["admin", "ajuda", "api", "app", "bacurau", "balalaica", "biguinhovaqueiro", "blog", "briefing", "briefingartistas", "briefingempresas", "briefings", "brunaemiztella", "busquini", "caseirinho", "compasso", "contato", "criar", "criarpocket", "dws", "elvysmaxpiano", "entrar", "estilos", "estilosartistas", "estilosempresas", "grancircolar", "grupo6tom", "gruponaue", "home", "index", "inicio", "jeromix", "johnnybarreto", "jonatasviolinista", "kedu", "login", "loja", "luizacardoso", "mamede", "manager", "marcelinho", "marsalla", "marsallastage", "mateustavares", "ndcss", "ndgo", "ndh", "nossoromance", "novoclipe", "pagamento", "pagar", "painel", "pen", "pocket", "politica", "precisa", "privacidade", "processo", "produtos", "publico", "pulsart", "ravellirios", "rochadj", "sair", "senha", "shop", "shp", "sobre", "solucoes", "suporte", "termos", "test", "teste", "thiagodiniz", "tiazicca", "top", "trabalhos", "www", "entrarpocket"];
@@ -645,7 +646,7 @@ function vslBind(){var v=$('vsl'),tp=$('vtap'),rs=$('rest');if(!v||!rs)return;
   tp&&tp.addEventListener('click',function(){setTimeout(function(){if(!VSLDONE&&v.readyState<2)show()},12000)})}
 function bind(){
   var s=step;
-  if(s=='intro'){vslBind();snapBind();[].forEach.call(app.querySelectorAll('.cta'),function(b){b.onclick=function(){if(KIWIFY_URL){location.href=KIWIFY_URL;return}resetD();go('link')}});[].forEach.call(app.querySelectorAll('.ja'),function(b){b.onclick=function(){resetD();go('pago')}});var df=$('demof');if(df)df.srcdoc=demoPage();var dc=$('dch');if(dc)dc.onclick=function(e){var b=e.target.closest('[data-s]');if(!b)return;[].forEach.call(dc.children,function(x){x.className='chip'+(x==b?' on':'')});df.srcdoc=demoPage(b.dataset.s)};startTimer()}
+  if(s=='intro'){vslBind();snapBind();[].forEach.call(app.querySelectorAll('.cta'),function(b){b.onclick=function(){if(KIWIFY_URL){irKiw();return}resetD();go('link')}});[].forEach.call(app.querySelectorAll('.ja'),function(b){b.onclick=function(){resetD();go('pago')}});var df=$('demof');if(df)df.srcdoc=demoPage();var dc=$('dch');if(dc)dc.onclick=function(e){var b=e.target.closest('[data-s]');if(!b)return;[].forEach.call(dc.children,function(x){x.className='chip'+(x==b?' on':'')});df.srcdoc=demoPage(b.dataset.s)};startTimer()}
   if(s=='pago'){$('pgv').onclick=function(){go('intro')};
     $('pgok').onclick=async function(){var b=this,em=$('f-em').value.trim(),zp=$('f-zp').value.trim();D.pemail=em;D.pzap=zp;setErr('');b.disabled=true;b.textContent='Conferindo...';
       try{var r=await fetch(WORKER+'/pocket/conferir',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,zap:zp})}),j=await r.json().catch(function(){return{}});
@@ -728,7 +729,7 @@ async function boot(){
   if(DEMO&&Q.get('passo')=='fotos'){resetD();D.nome='Artista Teste';D.slug='artistateste';D.senha='123456';try{await criarConta()}catch(e){}go('fotos');return}
   if(/^[a-z0-9]{3,24}$/.test(Q.get('l')||''))D.slug=Q.get('l');
   if(Q.has('entrar')&&step=='intro')step='login';
-  if(Q.has('direto')&&step=='intro'&&KIWIFY_URL&&!Q.has('pago')){location.replace(KIWIFY_URL);return}
+  if(Q.has('direto')&&step=='intro'&&KIWIFY_URL&&!Q.has('pago')){irKiw(1);return}
   if(Q.has('direto')&&step=='intro')step=KIWIFY_URL?'pago':'link';
   if(Q.has('pago')&&step=='intro')step='pago';
   draw()}
