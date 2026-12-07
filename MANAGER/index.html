@@ -330,8 +330,11 @@ function cxCarrega(){var ls=g('cxls');ls.innerHTML='<p>Carregando...</p>';
       var row=document.createElement('div');row.className='row';
       [['ativa','Liberar'],['bloqueada','Bloquear']].forEach(function(x){var b=document.createElement('button');b.className='ib';b.textContent=x[1];b.disabled=(st===x[0]);
         b.onclick=function(){cxSet(id,x[0])};row.appendChild(b)});
+      var del=document.createElement('button');del.className='ib';del.textContent='Excluir';
+      del.onclick=function(){if(confirm('Excluir o casal '+nome+'? Essa ação não pode ser desfeita.'))cxDel(id)};row.appendChild(del);
       card.appendChild(row);ls.appendChild(card)})
   }).catch(function(x){ls.innerHTML='';var p=document.createElement('p');p.style.color='#c0392b';p.textContent='Não deu certo: '+x.message;ls.appendChild(p)})}
+function cxDel(id){cxFs('casais/'+id,{method:'DELETE'}).then(cxCarrega).catch(function(x){alert('Não deu certo: '+x.message)})}
 function cxSet(id,st){cxFs('casais/'+id+'?updateMask.fieldPaths=status',{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{status:{stringValue:st}}})}).then(cxCarrega).catch(function(x){alert('Não deu certo: '+x.message)})}
 var t4=g('t4');
 t4.onclick=function(){['pb','pa','pk'].forEach(function(i){g(i).classList.add('hide')});['t1','t2','t3'].forEach(function(i){g(i).classList.remove('on')});
