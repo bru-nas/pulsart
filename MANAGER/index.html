@@ -99,7 +99,7 @@ input:focus{border-color:var(--g2)}
 
  <!-- PAINEL -->
  <section id="mn" class="hide">
-  <div class="tb"><button class="tab on" id="t1" type="button">Briefings</button><button class="tab" id="t2" type="button">Atalhos</button><button class="tab" id="t3" type="button">Pockets</button><span class="sp"></span><button class="ib" id="rf" type="button">Atualizar</button><button class="ib" id="sr" type="button">Sair</button></div>
+  <div class="tb"><button class="tab on" id="t1" type="button">Briefings</button><button class="tab" id="t2" type="button">Atalhos</button><button class="tab" id="t3" type="button">Pockets</button><button class="tab" id="t4" type="button">Caixa Dois</button><span class="sp"></span><button class="ib" id="rf" type="button">Atualizar</button><button class="ib" id="sr" type="button">Sair</button></div>
 
   <div id="pb">
    <div class="card" id="av"><h2>Avisos</h2><p id="avs">...</p>
@@ -115,6 +115,10 @@ input:focus{border-color:var(--g2)}
     <div class="card hide" id="pkl"><h2>Entrar nos Pockets</h2><p>Use o e-mail e a senha da sua conta de administradora do K.Edu.</p><input id="pke" type="email" placeholder="E-mail" autocomplete="username"><input id="pks" type="password" placeholder="Senha" autocomplete="current-password" style="margin-top:8px"><div class="row" style="margin-top:10px"><button class="ib" id="pkgo" type="button">Entrar</button></div><div class="er" id="pker"></div></div>
     <div id="pkb" class="hide"><div class="row" style="margin-bottom:12px"><button class="ib" id="pkrf" type="button">Atualizar</button><button class="ib" id="pkso" type="button">Sair dos Pockets</button></div><div id="pkls"></div></div>
    </div>
+  <div id="cx" class="hide">
+    <div class="card" id="cxl"><h2>Caixa Dois</h2><p>Entre com a conta de administradora do Caixa Dois.</p><input id="cxe" type="email" placeholder="E-mail" autocomplete="username"><input id="cxs" type="password" placeholder="Senha" autocomplete="current-password" style="margin-top:8px"><div class="row" style="margin-top:10px"><button class="ib" id="cxgo" type="button">Entrar</button></div><div class="er" id="cxer"></div></div>
+    <div id="cxb" class="hide"><div class="row" style="margin-bottom:12px"><button class="ib" id="cxrf" type="button">Atualizar</button><button class="ib" id="cxso" type="button">Sair</button></div><div id="cxls"></div></div>
+  </div>
    <div class="ft">PULSART Manager</div>
  </section>
 </div>
@@ -156,7 +160,7 @@ function ub64(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%
 function tela(n){$('lg').classList.toggle('hide',n!=='lg');$('mn').classList.toggle('hide',n!=='mn')}
 
 /* abas */
-function aba(n){$('pb').classList.toggle('hide',n!==1);$('pa').classList.toggle('hide',n!==2);$('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);$('rf').classList.toggle('hide',n!==1)}
+function aba(n){$('pb').classList.toggle('hide',n!==1);$('pa').classList.toggle('hide',n!==2);$('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);$('rf').classList.toggle('hide',n!==1);window.cxHide&&window.cxHide()}
 $('t1').onclick=function(){aba(1)};$('t2').onclick=function(){aba(2);atalhos()};
 
 /* entrar / sair */
@@ -255,7 +259,7 @@ function tok(){if(ID&&EXP>Date.now()+60000)return Promise.resolve(ID);
  return fetch("https://securetoken.googleapis.com/v1/token?key="+KEY,{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(RT)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error('login');ID=j.id_token;RT=j.refresh_token||RT;EXP=Date.now()+(+j.expires_in||3600)*1000;try{localStorage.setItem('pm_fb',RT)}catch(e){}return ID})})}
 function api(path,opt){return tok().then(function(t){opt=opt||{};opt.headers=Object.assign({Authorization:"Bearer "+t},opt.headers||{});return fetch(path,opt)})}
 function show(l){$('pkl').classList.toggle('hide',!l);$('pkb').classList.toggle('hide',l)}
-function abrir(on){$('pk').classList.toggle('hide',!on);if(on){$('pb').classList.add('hide');$('pa').classList.add('hide');$('t1').classList.remove('on');$('t2').classList.remove('on');$('t3').classList.add('on');$('rf').classList.add('hide')}else $('t3').classList.remove('on')}
+function abrir(on){window.cxHide&&window.cxHide();$('pk').classList.toggle('hide',!on);if(on){$('pb').classList.add('hide');$('pa').classList.add('hide');$('t1').classList.remove('on');$('t2').classList.remove('on');$('t3').classList.add('on');$('rf').classList.add('hide')}else $('t3').classList.remove('on')}
 $('t1').addEventListener('click',function(){abrir(false)});$('t2').addEventListener('click',function(){abrir(false)});
 $('t3').onclick=function(){abrir(true);if(RT)lista();else show(true)};
 $('pkgo').onclick=function(){var b=this,e=$('pke').value.trim(),s=$('pks').value;$('pker').textContent='';if(!e||!s)return;b.disabled=true;
@@ -305,6 +309,39 @@ $('pkls').onclick=function(e){var tb=e.target.closest('[data-tb]');if(tb){var t=
  else if(a=='sen'){var n=prompt('Nova senha para #'+slug+' (mínimo 6 caracteres):');if(!n)return;wk('/pocket/reset',{slug:slug,senha:n}).then(function(){er.style.color='#9fe0a8';er.textContent='Senha trocada. Avise o cantor.'}).catch(function(x){er.style.color='';er.textContent=x.message})}
  else if(a=='exc'){if(!confirm('Excluir #'+slug+' de vez? Apaga a página, as fotos e o login. Não dá para desfazer.'))return;
   fim(apagar(slug))}};
+})();
+
+/* Caixa Dois: aba de liberação de casais */
+(function(){
+var CFG={key:'AIzaSyA-pHQALpVa025nHt2ruLxkgB1dXnp59VI',pid:'caixa-dois'};
+var CIDT='';
+function g(i){return document.getElementById(i)}
+function cxFs(path,opt){opt=opt||{};opt.headers=Object.assign({Authorization:'Bearer '+CIDT},opt.headers||{});
+  return fetch('https://firestore.googleapis.com/v1/projects/'+CFG.pid+'/databases/(default)/documents/'+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||'erro');return j})})}
+function cxLogin(e,s){return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+CFG.key,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:e,password:s,returnSecureToken:true})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error('E-mail ou senha inválidos');CIDT=j.idToken;return j})})}
+function cxShow(login){g('cxl').classList.toggle('hide',!login);g('cxb').classList.toggle('hide',login)}
+function cxCarrega(){var ls=g('cxls');ls.innerHTML='<p>Carregando...</p>';
+  cxFs('casais').then(function(j){ls.innerHTML='';var docs=j.documents||[];
+    if(!docs.length){ls.innerHTML='<p>Nenhum casal cadastrado ainda.</p>';return}
+    docs.forEach(function(d){var id=d.name.split('/').pop(),f=d.fields||{},st=(f.status&&f.status.stringValue)||'bloqueada',nome=(f.nome&&f.nome.stringValue)||id;
+      var card=document.createElement('div');card.className='card';
+      var h=document.createElement('h2');h.textContent=nome;card.appendChild(h);
+      var p=document.createElement('p');p.textContent='Status: '+st;card.appendChild(p);
+      var row=document.createElement('div');row.className='row';
+      [['ativa','Liberar'],['bloqueada','Bloquear']].forEach(function(x){var b=document.createElement('button');b.className='ib';b.textContent=x[1];b.disabled=(st===x[0]);
+        b.onclick=function(){cxSet(id,x[0])};row.appendChild(b)});
+      card.appendChild(row);ls.appendChild(card)})
+  }).catch(function(x){ls.innerHTML='';var p=document.createElement('p');p.style.color='#c0392b';p.textContent='Não deu certo: '+x.message;ls.appendChild(p)})}
+function cxSet(id,st){cxFs('casais/'+id+'?updateMask.fieldPaths=status',{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({fields:{status:{stringValue:st}}})}).then(cxCarrega).catch(function(x){alert('Não deu certo: '+x.message)})}
+var t4=g('t4');
+t4.onclick=function(){['pb','pa','pk'].forEach(function(i){g(i).classList.add('hide')});['t1','t2','t3'].forEach(function(i){g(i).classList.remove('on')});
+  g('rf').classList.add('hide');g('cx').classList.remove('hide');t4.classList.add('on');
+  if(CIDT){cxShow(false);cxCarrega()}else cxShow(true)};
+window.cxHide=function(){g('cx').classList.add('hide');t4.classList.remove('on')};
+g('cxgo').onclick=function(){var b=this,e=g('cxe').value.trim(),s=g('cxs').value,er=g('cxer');er.textContent='';if(!e||!s)return;b.disabled=true;
+  cxLogin(e,s).then(function(){g('cxs').value='';cxShow(false);cxCarrega()}).catch(function(x){er.textContent=x.message}).then(function(){b.disabled=false})};
+g('cxrf').onclick=function(){cxCarrega()};
+g('cxso').onclick=function(){CIDT='';g('cxls').innerHTML='';cxShow(true)};
 })();
 </script>
 </body></html>
