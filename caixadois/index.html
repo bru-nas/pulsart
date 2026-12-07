@@ -6,6 +6,15 @@
 <meta name="theme-color" content="#2E4F50">
 <title>Caixa Dois</title>
 <link rel="icon" href="logo.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Organize as contas, os gastos e as metas do casal, juntos.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Caixa Dois">
+<meta property="og:title" content="Caixa Dois">
+<meta property="og:description" content="Organize as contas, os gastos e as metas do casal, juntos.">
+<meta property="og:url" content="https://pulsart.com.br/caixadois/">
+<meta property="og:image" content="https://pulsart.com.br/caixadois/logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -85,6 +94,18 @@ body{font-family:Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;bac
 @keyframes pular{0%{transform:translateY(0) scaleX(1) scaleY(1)}18%{transform:translateY(8px) scaleX(1.08) scaleY(.88)}35%{transform:translateY(-80px) scaleX(.96) scaleY(1.05)}55%{transform:translateY(0) scaleX(1.06) scaleY(.94)}70%{transform:translateY(0) scaleX(1) scaleY(1)}100%{transform:translateY(0)}}
 @keyframes brilho{0%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(.8) translateY(-20px)}}
 #toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--teal);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:.85rem;z-index:20;display:none}
+@media (min-width:900px){
+  #app{max-width:1000px}
+  #s-app{padding-left:220px}
+  .wrap{max-width:900px}
+  .nav{position:fixed;top:0;bottom:0;left:0;transform:none;width:200px;max-width:none;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;padding:24px 14px;box-shadow:2px 0 14px rgba(46,79,80,.08)}
+  .nav button{flex-direction:row;justify-content:flex-start;gap:10px;font-size:.92rem;padding:12px 14px;border-radius:12px;min-width:0}
+  .nav button.on{background:var(--cream)}
+  .fab{left:auto;right:40px;bottom:40px;transform:none}
+  .sheet{align-items:center}
+  .sheet .box{max-width:560px;border-radius:22px;margin-bottom:40px}
+  #toast{bottom:40px}
+}
 </style>
 </head>
 <body>
@@ -167,6 +188,10 @@ const CORES=['#F7C6C0','#FFE0A3','#BFE5D3','#BDE0EF','#D9C9F0','#F9D5B0'];
 const CATS=['Gastos Fixos','Lazer','Educação','Saúde','Mercado','Transporte','Outros'];
 const CORES_GRAF=['#F77F6D','#6FA8DC','#BFE5D3','#F9D5B0','#D9C9F0','#FFE0A3','#BDE0EF'];
 const hoje=()=>new Date().toISOString().slice(0,10);
+const JA_INSTALADO=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+let INSTALA=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALA=e});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const mesAtual=()=>hoje().slice(0,7);
 const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -467,6 +492,7 @@ function renderPerfil(){
         <input class="input" id="pf-lim" inputmode="decimal" value="${CASA.limiteTrivial||''}" placeholder="Ex.: 300">
         <button class="btn block" data-act="limite" type="button">Salvar limite</button>
       </div>
+      ${JA_INSTALADO?'':`<div class="card"><h2>Instalar o app</h2><p class="muted" style="margin-bottom:10px">Abra o Caixa Dois como aplicativo, no celular ou no computador.</p><button class="btn block" data-act="instalar" type="button">Instalar</button><p class="muted" id="ins-ajuda" style="margin-top:8px"></p></div>`}
       <button class="btn line block" data-act="sair" type="button">Sair da conta</button>
     </div>`;
 }
@@ -584,6 +610,12 @@ document.addEventListener('click',async e=>{
       await db.collection('casais').doc(CID).update({limiteTrivial:v||null});return toast('Limite salvo ✓')
     }
     if(d.act==='copiar'){try{await navigator.clipboard.writeText(CID);toast('Código copiado ✓')}catch(_){toast(CID)}return}
+    if(d.act==='instalar'){
+      if(INSTALA){INSTALA.prompt();await INSTALA.userChoice;INSTALA=null;return}
+      const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
+      $('ins-ajuda').textContent=iOS?'No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início".':'No computador: use o ícone de instalar na barra de endereço (Chrome ou Edge), ou o menu do navegador, em "Instalar Caixa Dois".';
+      return
+    }
     if(d.act==='sair')return auth.signOut();
   }catch(err){toast('Não deu certo: '+(err.message||''))}
 });
