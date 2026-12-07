@@ -269,6 +269,7 @@ $('k-sair').onclick=()=>auth.signOut();
 function limpaDados(){unsubD.forEach(f=>f());unsubD=[];DADOS=false;LANC=[];CONTAS=[];METAS=[]}
 function limpaTudo(){unsubA.forEach(f=>f());unsubA=[];limpaDados();CASA=null;CID=null;MEMBROS={}}
 
+splash();
 auth.onAuthStateChanged(async u=>{
   limpaTudo();
   if(!u){U=null;UD=null;tela('s-auth');return}
