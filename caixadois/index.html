@@ -228,7 +228,7 @@ let LANC=[],CONTAS=[],METAS=[],MEMBROS={};
 let PAG='inicio',filtroGasto='todos',tipoSheet='gasto',catSel='',essSel=true,metaTipo='comum',modoAuth='log';
 
 function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>el.style.display='none',2200)}
-function CCOL(nome){return db.collection('casais').doc(CID).collection(nome)}
+function CCOL(nome){const c=CID||(UD&&UD.casalId);if(!c)throw new Error('Casal não carregado. Feche e abra o app.');return db.collection('casais').doc(c).collection(nome)}
 function tela(t){
   ['s-auth','s-casal','s-gate','s-app'].forEach(i=>$(i).classList.toggle('hide',i!==t));
   const app=t==='s-app';
