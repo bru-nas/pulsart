@@ -309,7 +309,9 @@ $('k-entrar').onclick=async()=>{
   if(!id){$('k-err').textContent='Digite o código do casal';return}
   b.disabled=true;$('k-err').textContent='';
   try{
-    await db.collection('casais').doc(id).update({membros:firebase.firestore.FieldValue.arrayUnion(U.uid)});
+    const cref=db.collection('casais').doc(id);
+    try{await cref.update({membros:firebase.firestore.FieldValue.arrayUnion(U.uid)})}
+    catch(e){const d=await cref.get().catch(()=>null);if(!d||!d.exists||!((d.data().membros)||[]).includes(U.uid))throw e}
     await db.collection('usuarios').doc(U.uid).set({casalId:id},{merge:true});
     UD.casalId=id;ouveCasal(id);
   }catch(e){$('k-err').textContent='Não deu certo: '+(e.code||'')+' '+(e.message||'')}
