@@ -588,7 +588,8 @@ async function criarConta(){
   if(ex){SS=null;ssSave();throw new Error(ocupado)}
   try{
     try{await fsSet('pockets/'+D.slug,{uid:SS.uid,nome:D.nome.trim(),ativo:false,zap:D.zap,passo:'link',ult:Date.now()},await tok(),{novo:true})}
-    catch(x0){if(x0&&x0.st==403)await fsSet('pockets/'+D.slug,{uid:SS.uid,nome:D.nome.trim(),ativo:false},await tok(),{novo:true});else throw x0}}
+    catch(x0){if(x0&&x0.st==403)await fsSet('pockets/'+D.slug,{uid:SS.uid,nome:D.nome.trim(),ativo:false},await tok(),{novo:true});else throw x0}
+    try{fetch(WORKER+'/pocket/novo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idToken:await tok()}),keepalive:true}).catch(function(){})}catch(x1){}}
   catch(x){SS=null;ssSave();throw new Error(x&&x.st==409?'Esse link não está disponível. Escolha outro.':'Não consegui reservar esse link agora (erro '+((x&&x.st)||'rede')+'). Tente de novo.')}}
 async function salvar(){
   if(DOC&&DOC.ativo===true&&(Object.keys(DIRTY).length||VF||VDEL)&&!confirm('Você trocou fotos ou vídeo.\n\nAo salvar, as imagens e o vídeo anteriores serão apagados de vez e não dá para recuperar.\n\nQuer salvar assim mesmo?'))return;
