@@ -299,7 +299,7 @@ $('k-criar').onclick=async()=>{
   try{
     const ref=db.collection('casais').doc();
     await comTempo(ref.set({nome,membros:[U.uid],status:'bloqueada',limiteTrivial:null,fotoCasal:'',criadoEm:ts()}));
-    await comTempo(db.collection('usuarios').doc(U.uid).update({casalId:ref.id}));
+    await comTempo(db.collection('usuarios').doc(U.uid).set({casalId:ref.id},{merge:true}));
     UD.casalId=ref.id;ouveCasal(ref.id);
   }catch(e){$('k-err').textContent='Não deu certo: '+e.message}
   finally{b.disabled=false}
@@ -310,9 +310,9 @@ $('k-entrar').onclick=async()=>{
   b.disabled=true;$('k-err').textContent='';
   try{
     await db.collection('casais').doc(id).update({membros:firebase.firestore.FieldValue.arrayUnion(U.uid)});
-    await db.collection('usuarios').doc(U.uid).update({casalId:id});
+    await db.collection('usuarios').doc(U.uid).set({casalId:id},{merge:true});
     UD.casalId=id;ouveCasal(id);
-  }catch(e){$('k-err').textContent='Código não encontrado ou casal já completo'}
+  }catch(e){$('k-err').textContent='Não deu certo: '+(e.code||'')+' '+(e.message||'')}
   finally{b.disabled=false}
 };
 
