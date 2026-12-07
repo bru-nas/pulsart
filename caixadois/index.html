@@ -201,7 +201,7 @@ const PALETAS=[
 {teal:'#4D3F73',coral:'#A88FDB',cream:'#F7F4FC',line:'#E3DCF0'},
 {teal:'#2E4F50',coral:'#F77F6D',cream:'#F8F3E7',line:'#EAE3D2'}
 ];
-function aplicaPaleta(cor){const i=CORES.indexOf(cor);const p=PALETAS[i<0?5:i];const r=document.documentElement.style;r.setProperty('--teal',p.teal);r.setProperty('--coral',p.coral);r.setProperty('--cream',p.cream);r.setProperty('--line',p.line)}
+function aplicaPaleta(cor,modo){const i=CORES.indexOf(cor);const p=modo==='original'?PALETAS[5]:PALETAS[i<0?5:i];const r=document.documentElement.style;r.setProperty('--teal',p.teal);r.setProperty('--coral',p.coral);r.setProperty('--cream',p.cream);r.setProperty('--line',p.line)}
 const CATS=['Gastos Fixos','Lazer','Educação','Saúde','Mercado','Transporte','Outros'];
 const CORES_GRAF=['#F77F6D','#6FA8DC','#BFE5D3','#F9D5B0','#D9C9F0','#FFE0A3','#BDE0EF'];
 const hoje=()=>new Date().toISOString().slice(0,10);
@@ -337,7 +337,7 @@ async function carregaMembros(){
   MEMBROS={};
   snaps.forEach((s,i)=>{if(s&&s.exists)MEMBROS[ids[i]]={id:ids[i],...s.data()}});
   if(U&&MEMBROS[U.uid])UD=MEMBROS[U.uid];
-  if(UD&&UD.cor)aplicaPaleta(UD.cor);
+  if(UD&&UD.cor)aplicaPaleta(UD.cor,UD.paleta);
 }
 
 /* ===== navegação ===== */
@@ -499,7 +499,7 @@ function renderPerfil(){
         <input class="input" id="pf-nome" value="${esc(me.nome||'')}" placeholder="Seu nome">
         <button class="btn block" data-act="nome" type="button">Salvar nome</button>
       </div>
-      <div class="card"><h2>Minha cor</h2><div class="cores">${cores}</div><p class="muted">Usada para marcar os seus lançamentos.</p></div>
+      <div class="card"><h2>Minha cor</h2><div class="cores">${cores}</div><p class="muted">Usada para marcar os seus lançamentos.</p><button class="btn line mini" data-paleta="${me.paleta==='original'?'cor':'original'}" type="button">${me.paleta==='original'?'Usar a paleta da minha cor':'Usar a paleta original'}</button></div>
       <div class="card"><h2>Casal</h2>
         <p class="muted" style="margin-bottom:8px">Código para a outra pessoa entrar:</p>
         <input class="input" value="${esc(CID)}" readonly>
@@ -593,7 +593,7 @@ function comprimir(file,max){
 }
 
 document.addEventListener('click',async e=>{
-  const el=e.target.closest('[data-go],[data-m],[data-filtro],[data-pagar],[data-guardar],[data-cor],[data-del],[data-sheet],[data-aba],[data-cat],[data-ess],[data-tipo],[data-act]');
+  const el=e.target.closest('[data-go],[data-m],[data-filtro],[data-pagar],[data-guardar],[data-cor],[data-paleta],[data-del],[data-sheet],[data-aba],[data-cat],[data-ess],[data-tipo],[data-act]');
   if(!el)return;
   const d=el.dataset;
   try{
@@ -614,7 +614,8 @@ document.addEventListener('click',async e=>{
       await CCOL('metas').doc(d.guardar).update({guardado:firebase.firestore.FieldValue.increment(v)});
       inp.value='';return toast('Guardado ✓');
     }
-    if(d.cor){await db.collection('usuarios').doc(U.uid).update({cor:d.cor});aplicaPaleta(d.cor);await carregaMembros();return render()}
+    if(d.cor){await db.collection('usuarios').doc(U.uid).update({cor:d.cor});aplicaPaleta(d.cor,UD.paleta);await carregaMembros();aplicaPaleta(UD.cor,UD.paleta);return render()}
+    if(d.paleta){await db.collection('usuarios').doc(U.uid).update({paleta:d.paleta});await carregaMembros();aplicaPaleta(UD.cor,UD.paleta);return render()}
     if(d.act==='salvar')return salvarSheet();
     if(d.act==='fechar')return fechaSheet();
     if(d.act==='foto')return $('pf-foto').click();
