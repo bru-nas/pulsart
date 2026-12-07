@@ -482,7 +482,7 @@ function tIntro(){
  /* ingresso */
  d+='<section class="sx"><div class="tk"><div class="tk1"><small>Seu ingresso para ser contratado</small><h3>Página do artista</h3><ul class="ck">'+
   ['Link só seu, no ar assim que pagar','Estilo, fotos, vídeo, formatos e depoimentos','Edite quando quiser, com a sua senha','Sem mensalidade. A página é sua'].map(function(x){return li('ok',x)}).join('')+'</ul></div><div class="tkd"></div><div class="tk2"><div class="pr1">R$'+VALOR+'<small>à vista no Pix</small></div><div class="pr2">ou <b>4x de R$ 14,68</b> no cartão</div>'+
-  cta('Quero minha página')+'<div class="seals"><span>Pagamento seguro pelo Asaas</span></div></div></div></section>';
+  cta('Quero minha página')+'<div class="seals"><span>Pagamento seguro pelo Mercado Pago</span></div></div></div></section>';
  /* perguntas */
  var fq=[['Quando a página entra no ar?','Assim que o pagamento é confirmado. Pix e cartão: na hora. Boleto: em até 3 dias úteis.'],['Preciso saber mexer em site?','Não. Você monta pelo celular, passo a passo.'],['Serve para dupla, banda e DJ?','Serve. Você coloca o nome, as fotos, o vídeo e os formatos do seu show.'],['Posso trocar as fotos depois?','Pode. Entre com o seu link e a senha que criou e troque fotos, textos e valores.'],['Posso parcelar?','No cartão, em até 4x. Também tem Pix e boleto.']];
  d+='<h2 class="hh" style="font-size:1.5rem;margin-top:10px">Dúvidas rápidas</h2><div class="faq dkf">'+fq.map(function(x){return '<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'}).join('')+'</div>';
@@ -549,7 +549,7 @@ function tStatus(){
    '<label class="l" for="p-nome">Nome completo</label><input type="text" id="p-nome" value="'+esc(D.pnome||D.nome||'')+'" autocomplete="name">'+
    '<label class="l" for="p-cpf">CPF</label><input type="text" id="p-cpf" inputmode="numeric" placeholder="000.000.000-00" value="'+esc(D.pcpf||'')+'" maxlength="18"><div class="hint">O CPF vai só para emitir a cobrança.</div>'+
    '<div class="opts" id="pf"><label><input type="radio" name="fm" value="pix" checked><span><b>Pix</b><small>R$ '+VALOR+',00 · libera na hora</small></span></label><label><input type="radio" name="fm" value="cartao"><span><b>Cartão de crédito</b><small>até 4x de R$ 14,68 (total R$ '+VALOR_CARTAO+') · libera na hora</small></span></label><label><input type="radio" name="fm" value="boleto"><span><b>Boleto</b><small>R$ '+VALOR+',00 · libera em até 3 dias úteis</small></span></label></div>'+
-   '<div class="err" id="err"></div><div style="height:12px"></div><button class="btn p" id="pagar" style="width:100%">Pagar R$ '+VALOR+'</button><p class="hint" style="text-align:center">Você paga na página segura do Asaas.</p></div>'}
+   '<div class="err" id="err"></div><div style="height:12px"></div><button class="btn p" id="pagar" style="width:100%">Pagar R$ '+VALOR+'</button><p class="hint" style="text-align:center">Você paga na página segura do Mercado Pago.</p></div>'}
   else{h='<div class="kick">Falta pouco</div><h2>Termine a sua página</h2><p class="lead">O seu link já está reservado, mas a página ainda não foi salva.</p>'}
   h+='<div style="height:12px"></div><button class="btn" id="edt" style="width:100%">'+(st=='novo'?'Continuar montando':'Editar minha página')+'</button>';
   if(st!='bloq')h+='<p class="hint" style="text-align:center;margin-top:14px">Dúvida? Fale com a PULSART no <a style="color:var(--g2)" target="_blank" rel="noopener" href="https://wa.me/'+ZAP_PULSART+'">WhatsApp</a>.</p>';
