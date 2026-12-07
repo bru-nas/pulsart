@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2E4F50">
 <title>Caixa Dois</title>
-<link rel="icon" href="logo.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="Organize as contas, os gastos e as metas do casal, juntos.">
 <meta property="og:type" content="website">
@@ -13,9 +14,9 @@
 <meta property="og:title" content="Caixa Dois">
 <meta property="og:description" content="Organize as contas, os gastos e as metas do casal, juntos.">
 <meta property="og:url" content="https://pulsart.com.br/caixadois/">
-<meta property="og:image" content="https://pulsart.com.br/caixadois/logo.jpg">
+<meta property="og:image" content="https://pulsart.com.br/caixadois/icon-512.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -82,6 +83,7 @@ body{font-family:Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;bac
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;display:flex;justify-content:space-around;align-items:center;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(46,79,80,.08);z-index:5}
 .nav button{border:0;background:none;font:800 .68rem Nunito,sans-serif;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 6px;min-width:56px}
 .nav button.on{color:var(--teal)}
+.nav-logo{display:none}
 .nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fab{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;border:0;background:var(--coral);color:#fff;font:800 2rem Nunito,sans-serif;line-height:1;box-shadow:0 6px 16px rgba(247,127,109,.45);cursor:pointer;z-index:6}
 .sheet{position:fixed;inset:0;background:rgba(45,45,45,.35);display:flex;align-items:flex-end;justify-content:center;z-index:10}
@@ -101,6 +103,9 @@ body{font-family:Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;bac
   .nav{position:fixed;top:0;bottom:0;left:0;transform:none;width:200px;max-width:none;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;padding:24px 14px;box-shadow:2px 0 14px rgba(46,79,80,.08)}
   .nav button{flex-direction:row;justify-content:flex-start;gap:10px;font-size:.92rem;padding:12px 14px;border-radius:12px;min-width:0}
   .nav button.on{background:var(--cream)}
+  .nav-logo{display:block;text-align:center;margin-bottom:12px}
+  .nav-logo img{width:170px;max-width:100%}
+  .hero img{width:300px}
   .fab{left:auto;right:40px;bottom:40px;transform:none}
   .sheet{align-items:center}
   .sheet .box{max-width:560px;border-radius:22px;margin-bottom:40px}
@@ -161,6 +166,7 @@ body{font-family:Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;bac
 </div>
 
 <nav class="nav hide" id="nav">
+  <div class="nav-logo"><img src="logo.jpg" alt="Caixa Dois"></div>
   <button data-go="inicio" type="button"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
   <button data-go="gastos" type="button"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>Gastos</button>
   <button data-go="entradas" type="button"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Entradas</button>
