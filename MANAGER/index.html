@@ -287,7 +287,7 @@ function desenha(){var h='';
  var L=TAB=='ar'?AR:CO;
  if(!L.length)h+='<p style="color:var(--m)">'+(TAB=='ar'?'Nenhuma página no ar ainda.':'Nenhuma página em construção.')+'</p>';
  DATA=DATA;
- L.forEach(function(p){var st=p.bloq===true?'Bloqueada':(p.ativo===true?'No ar':'Aguardando pagamento'),cl=p.bloq===true?'#ff9a9a':(p.ativo===true?'#9fe0a8':'#f3d9a4');
+ L.forEach(function(p){var st=p.bloq===true?'Bloqueada':(p.ativo===true?'No ar':(p.pago_em?'Pago · montando a página':'Aguardando pagamento')),cl=p.bloq===true?'#ff9a9a':(p.ativo===true||p.pago_em?'#9fe0a8':'#f3d9a4');
   var pg=p.pago_em?' · pago '+new Date(p.pago_em).toLocaleDateString('pt-BR')+(p.forma?' ('+esc(p.forma)+')':''):'';
   h+='<div class="card pkc" data-s="'+esc(p.slug)+'"><h2 style="letter-spacing:.1em;text-transform:none;font-size:1.05rem">#'+esc(p.slug)+'</h2><p style="margin:0 0 8px">'+esc(p.nome||'')+' · <b style="color:'+cl+';font-weight:400">'+st+'</b>'+pg+'</p>'+(p.ativo!==true?'<p style="margin:0 0 8px">Etapa: <b style="font-weight:600">'+esc(plab(p))+'</b>'+(act(p)?' · último movimento '+atras(act(p)):'')+'</p>':'')+(zn(p.zap)?'<p style="margin:0 0 8px">WhatsApp: '+esc(p.zap)+' · <a target="_blank" rel="noopener" href="https://wa.me/'+zn(p.zap)+'?text='+encodeURIComponent('Oi, '+(p.nome||'')+'! Aqui é a Miztella, da PULSART. Vi que você começou a sua página de artista. Posso te ajudar a finalizar?')+'" style="color:#9fe0a8">Chamar no WhatsApp</a></p>':'<p style="margin:0 0 8px;color:var(--m)">Sem WhatsApp cadastrado</p>')+'<div class="row">';
   if(p.ativo!==true)h+='<button class="ib" data-a="lib">Liberar</button>';
