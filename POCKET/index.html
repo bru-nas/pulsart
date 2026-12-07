@@ -388,6 +388,7 @@ function compressVideo(file,prog){return new Promise(function(ok,no){
   v.onloadedmetadata=function(){
     var dur=v.duration;
     if(!isFinite(dur)||dur>60.6){URL.revokeObjectURL(u);var e=new Error('longo');e.dur=dur;return no(e)}
+    if(file.size<=VMAX&&/^video\/(mp4|webm)/.test(file.type)){URL.revokeObjectURL(u);return ok({blob:file,mime:file.type,dur:dur,audio:true})} /* já é leve: entra na hora, sem regravar */
     var W=v.videoWidth,H=v.videoHeight,k=Math.min(1,960/Math.max(W,H),540/Math.min(W,H));
     var cw=Math.max(2,Math.round(W*k/2)*2),ch=Math.max(2,Math.round(H*k/2)*2);
     var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;var cx=cv.getContext('2d');
@@ -401,13 +402,14 @@ function compressVideo(file,prog){return new Promise(function(ok,no){
     var rec,chunks=[];
     try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.round(Math.max(380000,Math.min(1100000,VMAX*.88*8/dur-64000))),audioBitsPerSecond:64000})}catch(e){try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e2){URL.revokeObjectURL(u);return no(new Error('semrec'))}}
     rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
-    var stopped=false,raf=0;
+    var stopped=false,raf=0,lt=-1,lc=Date.now(),wd=setInterval(function(){if(stopped){clearInterval(wd);return}if(Math.abs(v.currentTime-lt)>.05){lt=v.currentTime;lc=Date.now()}else if(Date.now()-lc>9000){clearInterval(wd);stopped=true;cancelAnimationFrame(raf);try{rec.ondataavailable=null;rec.onstop=null;rec.stop()}catch(e){}try{v.pause()}catch(e){}URL.revokeObjectURL(u);try{ac&&ac.close()}catch(e){}no(new Error('travou'))}},1000);
     function draw(){cx.drawImage(v,0,0,cw,ch);if(gn){var rest=dur-v.currentTime;gn.gain.value=rest<FADE?Math.max(0,rest/FADE):1}if(prog)prog(Math.min(1,v.currentTime/dur));if(!stopped)raf=requestAnimationFrame(draw)}
     function fim(){if(stopped)return;stopped=true;cancelAnimationFrame(raf);try{rec.stop()}catch(e){}}
     rec.onstop=function(){
-      URL.revokeObjectURL(u);try{ac&&ac.close()}catch(e){}
+      clearInterval(wd);URL.revokeObjectURL(u);try{ac&&ac.close()}catch(e){}
       var b=new Blob(chunks,{type:mime.split(';')[0]});
       if(b.size>VMAX){var e=new Error('pesado');return no(e)}
+      if(b.size<20000)return no(new Error('travou'))
       ok({blob:b,mime:b.type,dur:dur,audio:hasAudio})};
     v.onended=fim;
     v.muted=false;v.volume=1;
@@ -606,7 +608,9 @@ async function salvar(){
       vid={n:n,mime:VF.mime}}
     else if(VDEL&&D.vidKeep){for(var j2=0;j2<D.vidKeep.n;j2++)(function(j){jobs.push(function(){return fsDel(base+'v'+j,t)})})(j2)}
     else if(D.vidKeep)vid={n:D.vidKeep.n,mime:D.vidKeep.mime};
-    for(var q=0;q<jobs.length;q++){pr(q/(jobs.length+1),'Enviando '+(q+1)+' de '+jobs.length+'...');await jobs[q]()}
+    var dn=0,nx=0;pr(0,'Enviando 0 de '+jobs.length+'...');
+    async function work(){while(nx<jobs.length){var jb=jobs[nx++],tr=0;for(;;){try{await jb();break}catch(er){if(++tr>3||(er&&er.st&&er.st>=400&&er.st<500&&er.st!=429))throw er;await new Promise(function(r){setTimeout(r,700*tr)})}}dn++;pr(dn/(jobs.length+1),'Enviando '+dn+' de '+jobs.length+'...')}}
+    await Promise.all([work(),work(),work()]);
     pr(.96,'Finalizando...');
     var J={v:1,nome:D.nome.trim(),tag:D.tag,sobre:D.sobre,estilo:D.estilo,pal:D.pal,fmt:D.fmt.filter(function(f){return f.n.trim()}),zap:D.zap,ig:D.ig,yt:D.yt,sp:D.sp,sn:D.sn?1:0,m:ids,vid:vid};
     await fsSet('pockets/'+slug+'/c/main',{j:JSON.stringify(J)},t);
@@ -685,10 +689,11 @@ function bind(){
     $('fl').onclick=function(e){var a=e.target.closest('[data-del]');if(a){D.fmt.splice(+a.dataset.del,1);draw()}};
     var ad=$('addf');if(ad)ad.onclick=function(){D.fmt.push({n:'',d:'',p:'',show:true});draw()}}
   if(s=='video'){
-    $('vf').onchange=async function(){var f=this.files[0];if(!f)return;setErr('');var bar=$('vbar'),bi=$('vbi');bar.classList.add('on');$('vsub').textContent='Preparando o vídeo... deixe esta tela aberta';$('nx').disabled=true;$('bk').disabled=true;
-      try{var r=await compressVideo(f,function(p){bi.style.width=Math.round(p*100)+'%'});if(VF)URL.revokeObjectURL(VF.url);r.url=URL.createObjectURL(r.blob);VF=r;VDEL=false;if(r.audio===false)r.semsom=true;$('nx').disabled=false;$('bk').disabled=false;draw()}
-      catch(e){$('nx').disabled=false;$('bk').disabled=false;bar.classList.remove('on');$('vsub').textContent='Até 1 minuto';
-        setErr(e.message=='longo'?'Esse vídeo tem '+Math.round(e.dur)+' segundos. O limite é 1 minuto (60 segundos). Corte o vídeo e escolha de novo.':e.message=='pesado'?'O vídeo ficou pesado demais. Use um vídeo mais curto.':e.message=='semrec'?'Este navegador não consegue preparar o vídeo. Tente pelo Chrome ou pelo Safari atualizado.':'Não consegui abrir esse vídeo. Tente outro arquivo.')}};
+    $('vf').onchange=async function(){var f=this.files[0];if(!f)return;setErr('');var bar=$('vbar'),bi=$('vbi'),t0=Date.now(),wl=null;bar.classList.add('on');$('vsub').textContent='Preparando o vídeo... deixe esta tela aberta';$('nx').disabled=true;$('bk').disabled=true;
+      try{if(navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(x){}
+      try{var r=await compressVideo(f,function(p){bi.style.width=Math.round(p*100)+'%';var el=(Date.now()-t0)/1000;if(p>.04)$('vsub').textContent='Preparando o vídeo... faltam uns '+Math.max(1,Math.round(el/p-el))+' s. Não saia desta tela.'});try{wl&&wl.release()}catch(x){}if(VF)URL.revokeObjectURL(VF.url);r.url=URL.createObjectURL(r.blob);VF=r;VDEL=false;if(r.audio===false)r.semsom=true;$('nx').disabled=false;$('bk').disabled=false;draw()}
+      catch(e){try{wl&&wl.release()}catch(x){}$('nx').disabled=false;$('bk').disabled=false;bar.classList.remove('on');$('vsub').textContent='Até 1 minuto';
+        setErr(e.message=='longo'?'Esse vídeo tem '+Math.round(e.dur)+' segundos. O limite é 1 minuto (60 segundos). Corte o vídeo e escolha de novo.':e.message=='pesado'?'O vídeo ficou pesado demais. Use um vídeo mais curto.':e.message=='travou'?'O celular parou de preparar o vídeo. Deixe a tela ligada e tente de novo. Se repetir, escolha um vídeo menor que 5 MB: ele entra na hora.':e.message=='semrec'?'Este navegador não consegue preparar o vídeo. Tente pelo Chrome ou pelo Safari atualizado.':'Não consegui abrir esse vídeo. Tente outro arquivo.')}};
     var r=$('rmv');if(r)r.onclick=function(){if(VF){URL.revokeObjectURL(VF.url);VF=null}VDEL=true;draw()}}
   if(s=='links'){$('f-zap').oninput=function(){D.zap=this.value};$('f-ig').oninput=function(){D.ig=this.value};$('f-yt').oninput=function(){D.yt=this.value};$('f-sp').oninput=function(){D.sp=this.value}}
   if(s=='final')mkFrame($('fr9'));
