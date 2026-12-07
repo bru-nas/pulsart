@@ -275,7 +275,7 @@ function plab(p){var x=String(p.passo||'');if(!x)return p.ativo===true?'Pagou':'
 function atras(ms){ms=+ms;if(!ms)return '';var m=Math.round((Date.now()-ms)/60000);if(m<1)return 'agora';if(m<60)return 'há '+m+' min';var h=Math.round(m/60);if(h<24)return 'há '+h+' h';return 'há '+Math.round(h/24)+' dias'}
 var TAB='';
 function act(p){return Math.max(+p.ult||0,p._upd||0,p._cri||0)}
-function limite(p){return /^foi-ao-asaas/.test(String(p.passo||''))?72:24}
+function limite(p){var x=String(p.passo||'');return /^foi-ao-asaas-boleto/.test(x)?120:/^foi-ao-asaas/.test(x)?72:24}
 function parada(p){return p.ativo!==true&&p.bloq!==true&&(Date.now()-act(p))>limite(p)*36e5}
 function apagar(slug){var ids=['c/main','m/main','m/logo','m/p0','m/p1','m/p2','m/t0','m/t1','m/t2','m/t3','m/t4','m/t5'];for(var i=0;i<24;i++)ids.push('m/v'+i);
  return Promise.all(ids.map(function(i){return api(FS+"/pockets/"+slug+"/"+i,{method:"DELETE"})})).then(function(){return api(FS+"/pockets/"+slug,{method:"DELETE"})}).then(function(r){if(!r.ok)throw new Error('fs');return wk('/pocket/excluir',{slug:slug})})}
@@ -288,7 +288,7 @@ function desenha(){var h='';
  if(TAB=='cons'&&CO.length){var fn={};CO.forEach(function(p){var k=plab(p);fn[k]=(fn[k]||0)+1});var fh=Object.keys(fn).sort(function(a,b){return fn[b]-fn[a]}).map(function(k){return '<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>'+esc(k)+'</span><b>'+fn[k]+'</b></div>'}).join('');
   var vl=CO.filter(parada).length,nz=CO.filter(function(p){return zn(p.zap)}).length;
   h+='<div class="card" style="margin-bottom:14px"><h2 style="font-size:1rem">Onde estão parando</h2>'+fh+'<p style="margin:10px 0 0;color:var(--m)">'+nz+' com WhatsApp · '+(CO.length-nz)+' sem WhatsApp (contas antigas)</p></div>';
-  if(vl)h+='<div class="card" style="margin-bottom:14px"><h2 style="font-size:1rem">Paradas há mais de 24 h</h2><p style="margin:0 0 10px;color:var(--m)">'+vl+' página(s) sem andamento (quem foi à tela de pagamento tem 72 h). Apagar remove a página, as fotos e o login. Não dá para desfazer.</p><button class="ib" data-tb="limpar" style="color:#ff9a9a">Apagar as '+vl+' paradas</button><div class="er" id="pklm"></div></div>'}
+  if(vl)h+='<div class="card" style="margin-bottom:14px"><h2 style="font-size:1rem">Paradas há mais de 24 h</h2><p style="margin:0 0 10px;color:var(--m)">'+vl+' página(s) sem andamento (quem foi à tela de pagamento tem 72 h, e boleto 5 dias). Apagar remove a página, as fotos e o login. Não dá para desfazer.</p><button class="ib" data-tb="limpar" style="color:#ff9a9a">Apagar as '+vl+' paradas</button><div class="er" id="pklm"></div></div>'}
  if(!L.length)h+='<p style="color:var(--m)">'+(TAB=='ar'?'Nenhuma página no ar ainda.':'Nenhuma página em construção.')+'</p>';
  DATA=DATA;
  L.forEach(function(p){var st=p.bloq===true?'Bloqueada':(p.ativo===true?'No ar':'Aguardando pagamento'),cl=p.bloq===true?'#ff9a9a':(p.ativo===true?'#9fe0a8':'#f3d9a4');
