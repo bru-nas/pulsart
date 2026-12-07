@@ -235,7 +235,7 @@ function spEmb(u){try{var x=new URL(url(u));if(!/(^|\.)spotify\.com$/.test(x.hos
   var t=p[0],id=p[1];if(/^(track|album|playlist|artist|episode|show)$/.test(t)&&/^[A-Za-z0-9]{10,30}$/.test(id||''))return {u:'https://open.spotify.com/embed/'+t+'/'+id,h:(t=='track'||t=='episode')?152:352}}catch(e){}return null}
 function lk(t,k,i,b,s,h){return '<section class="sec"><h2>'+t+'</h2><div class="lk"><a class="c '+k+'" href="'+h+'"><div class="ic">'+IC[i]+'</div><div><b>'+b+'</b><span>'+s+'</span></div><div class="go">›</div></a></div></section>'}
 function vidScript(vl){return '<script>(function(){var VL='+JSON.stringify(vl)+',v=document.getElementById("vv"),busy=0;if(!v)return;v.onclick=function(){if(busy)return;busy=1;var b=v.querySelector("b");b.textContent="…";var nm=[];for(var i=0;i<VL.n;i++)nm.push("projects/'+PROJ+'/databases/(default)/documents/pockets/"+VL.slug+"/m/v"+i);'+
- 'fetch("'+FSB+':batchGet",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({documents:nm})}).then(function(r){return r.json()}).then(function(a){var m={};a.forEach(function(x){if(x.found)m[x.found.name.split("/").pop()]=x.found.fields.d.stringValue});var p=[];for(var i=0;i<VL.n;i++){var s=m["v"+i];if(!s)throw 0;var bin=atob(s),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);p.push(u)}var u2=URL.createObjectURL(new Blob(p,{type:VL.mime}));v.onclick=null;v.innerHTML=\'<video controls autoplay playsinline onloadedmetadata="LV(this)" src="\'+u2+\'" style="width:100%;height:100%;object-fit:contain"></video>\'}).catch(function(){busy=0;b.textContent="▶"})}})()<\/script>'}
+ 'var gs=[];for(var g=0;g<nm.length;g+=6)gs.push(nm.slice(g,g+6));Promise.all(gs.map(function(d){return fetch("'+FSB+':batchGet",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({documents:d})}).then(function(r){return r.json()})})).then(function(R){var a=[].concat.apply([],R),m={};a.forEach(function(x){if(x.found)m[x.found.name.split("/").pop()]=x.found.fields.d.stringValue});var p=[];for(var i=0;i<VL.n;i++){var s=m["v"+i];if(!s)throw 0;var bin=atob(s),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);p.push(u)}var u2=URL.createObjectURL(new Blob(p,{type:VL.mime}));v.onclick=null;v.innerHTML=\'<video controls autoplay playsinline onloadedmetadata="LV(this)" src="\'+u2+\'" style="width:100%;height:100%;object-fit:contain"></video>\'}).catch(function(){busy=0;b.textContent="▶"})}})()<\/script>'}
 function pageHTML(d){
   var hl=!!d.logo,o=[];
   o.push('<!doctype html><html lang="pt-BR" data-s="'+d.estilo+'" data-p="'+d.pal+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(d.nome||'Página')+'</title><base target="_blank">');
@@ -381,7 +381,7 @@ function readImg(file,max,png){return new Promise(function(ok,no){var r=new File
   if(u.length>900000)return no(new Error('grande'));ok(u)};im.src=r.result};r.readAsDataURL(file)})}
 
 /* ---- vídeo: reduz no navegador (até 60 s, uns 5 MB); o som baixa nos últimos 2,5 s ---- */
-var VMAX=8*1048576,VFAST=5.2*1048576,VBUD=3.2*1048576,CH=480*1024;
+var VMAX=20*1048576,VFAST=5.2*1048576,VBUD=3.2*1048576,CH=480*1024;
 function compressVideo(file,prog){return new Promise(function(ok,no){
   var u=URL.createObjectURL(file),v=document.createElement('video');v.preload='auto';v.playsInline=true;v.setAttribute('playsinline','');
   v.onerror=function(){URL.revokeObjectURL(u);no(new Error('abrir'))};
@@ -408,6 +408,7 @@ function compressVideo(file,prog){return new Promise(function(ok,no){
     rec.onstop=function(){
       clearInterval(wd);URL.revokeObjectURL(u);try{ac&&ac.close()}catch(e){}
       var b=new Blob(chunks,{type:mime.split(';')[0]});
+      if(b.size>VFAST&&file.size<b.size&&file.size<=VMAX&&/^video\//.test(file.type))return ok({blob:file,mime:file.type,dur:dur,audio:true});
       if(b.size>VMAX){var e=new Error('pesado');return no(e)}
       if(b.size<20000)return no(new Error('travou'))
       ok({blob:b,mime:b.type,dur:dur,audio:hasAudio})};
@@ -693,7 +694,9 @@ function bind(){
     $('vf').onchange=async function(){var f=this.files[0];if(!f)return;setErr('');var bar=$('vbar'),bi=$('vbi'),t0=Date.now(),wl=null;bar.classList.add('on');$('vsub').textContent='Preparando o vídeo... deixe esta tela aberta';$('nx').disabled=true;$('bk').disabled=true;
       try{if(navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(x){}
       try{var r=await compressVideo(f,function(p){bi.style.width=Math.round(p*100)+'%';var el=(Date.now()-t0)/1000;if(p>.04)$('vsub').textContent='Preparando o vídeo... faltam uns '+Math.max(1,Math.round(el/p-el))+' s. Não saia desta tela.'});try{wl&&wl.release()}catch(x){}if(VF)URL.revokeObjectURL(VF.url);r.url=URL.createObjectURL(r.blob);VF=r;VDEL=false;if(r.audio===false)r.semsom=true;$('nx').disabled=false;$('bk').disabled=false;draw()}
-      catch(e){try{wl&&wl.release()}catch(x){}$('nx').disabled=false;$('bk').disabled=false;bar.classList.remove('on');$('vsub').textContent='Até 1 minuto';
+      catch(e){try{wl&&wl.release()}catch(x){}
+        if(e.message!='longo'&&f.size<=VMAX&&(/^video\//.test(f.type)||/\.(mp4|mov|webm|m4v)$/i.test(f.name))){if(VF)URL.revokeObjectURL(VF.url);var r2={blob:f,mime:(/^video\//.test(f.type)&&f.type)||'video/mp4',dur:0,audio:true};r2.url=URL.createObjectURL(f);VF=r2;VDEL=false;$('nx').disabled=false;$('bk').disabled=false;draw();return}
+        $('nx').disabled=false;$('bk').disabled=false;bar.classList.remove('on');$('vsub').textContent='Até 1 minuto';
         setErr(e.message=='longo'?'Esse vídeo tem '+Math.round(e.dur)+' segundos. O limite é 1 minuto (60 segundos). Corte o vídeo e escolha de novo.':e.message=='pesado'?'O vídeo ficou pesado demais. Use um vídeo mais curto.':e.message=='travou'?'O celular parou de preparar o vídeo. Deixe a tela ligada e tente de novo. Se repetir, escolha um vídeo menor que 5 MB: ele entra na hora.':e.message=='semrec'?'Este navegador não consegue preparar o vídeo. Tente pelo Chrome ou pelo Safari atualizado.':'Não consegui abrir esse vídeo. Tente outro arquivo.');if(e.message!='longo')$('err').textContent+=' (código: '+e.message+', '+(f.type||'?')+', '+(f.size/1048576).toFixed(1)+' MB)'}};
     var r=$('rmv');if(r)r.onclick=function(){if(VF){URL.revokeObjectURL(VF.url);VF=null}VDEL=true;draw()}}
   if(s=='links'){$('f-zap').oninput=function(){D.zap=this.value};$('f-ig').oninput=function(){D.ig=this.value};$('f-yt').oninput=function(){D.yt=this.value};$('f-sp').oninput=function(){D.sp=this.value}}
