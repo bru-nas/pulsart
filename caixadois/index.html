@@ -318,6 +318,7 @@ function ouveCasal(id){
   unsubA.push(db.collection('casais').doc(id).onSnapshot(async d=>{
     if(!d.exists){tela('s-casal');return}
     CASA={id:d.id,...d.data()};
+    if(!SPLASH){SPLASH=true;splash()}
     if(CASA.status!=='ativa'){limpaDados();tela('s-gate');return}
     if(!DADOS)ouveDados(id);
     await carregaMembros();
