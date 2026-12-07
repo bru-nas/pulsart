@@ -381,15 +381,15 @@ function readImg(file,max,png){return new Promise(function(ok,no){var r=new File
   if(u.length>900000)return no(new Error('grande'));ok(u)};im.src=r.result};r.readAsDataURL(file)})}
 
 /* ---- vídeo: reduz no navegador (até 60 s, uns 5 MB); o som baixa nos últimos 2,5 s ---- */
-var VMAX=5.2*1048576,CH=480*1024;
+var VMAX=8*1048576,VFAST=5.2*1048576,VBUD=4.2*1048576,CH=480*1024;
 function compressVideo(file,prog){return new Promise(function(ok,no){
   var u=URL.createObjectURL(file),v=document.createElement('video');v.preload='auto';v.playsInline=true;v.setAttribute('playsinline','');
   v.onerror=function(){URL.revokeObjectURL(u);no(new Error('abrir'))};
   v.onloadedmetadata=function(){
     var dur=v.duration;
     if(!isFinite(dur)||dur>60.6){URL.revokeObjectURL(u);var e=new Error('longo');e.dur=dur;return no(e)}
-    if(file.size<=VMAX&&/^video\/(mp4|webm)/.test(file.type)){URL.revokeObjectURL(u);return ok({blob:file,mime:file.type,dur:dur,audio:true})} /* já é leve: entra na hora, sem regravar */
-    var W=v.videoWidth,H=v.videoHeight,k=Math.min(1,960/Math.max(W,H),540/Math.min(W,H));
+    if(file.size<=VFAST&&/^video\/(mp4|webm)/.test(file.type)){URL.revokeObjectURL(u);return ok({blob:file,mime:file.type,dur:dur,audio:true})} /* já é leve: entra na hora, sem regravar */
+    var W=v.videoWidth,H=v.videoHeight,k=Math.min(1,854/Math.max(W,H),480/Math.min(W,H));
     var cw=Math.max(2,Math.round(W*k/2)*2),ch=Math.max(2,Math.round(H*k/2)*2);
     var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;var cx=cv.getContext('2d');
     var types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'],mime='';
@@ -400,7 +400,7 @@ function compressVideo(file,prog){return new Promise(function(ok,no){
     var stream=cv.captureStream(30),ac=null,hasAudio=false,gn=null,FADE=2.5;
     try{var AC=window.AudioContext||window.webkitAudioContext;ac=new AC();var src=ac.createMediaElementSource(v),dst=ac.createMediaStreamDestination();gn=ac.createGain();src.connect(gn);gn.connect(dst);dst.stream.getAudioTracks().forEach(function(t){stream.addTrack(t);hasAudio=true})}catch(e){}
     var rec,chunks=[];
-    try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.round(Math.max(380000,Math.min(1100000,VMAX*.88*8/dur-64000))),audioBitsPerSecond:64000})}catch(e){try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e2){URL.revokeObjectURL(u);return no(new Error('semrec'))}}
+    try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.round(Math.max(300000,Math.min(900000,VBUD*8/dur-64000))),audioBitsPerSecond:64000})}catch(e){try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e2){URL.revokeObjectURL(u);return no(new Error('semrec'))}}
     rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
     var stopped=false,raf=0,lt=-1,lc=Date.now(),wd=setInterval(function(){if(stopped){clearInterval(wd);return}if(Math.abs(v.currentTime-lt)>.05){lt=v.currentTime;lc=Date.now()}else if(Date.now()-lc>9000){clearInterval(wd);stopped=true;cancelAnimationFrame(raf);try{rec.ondataavailable=null;rec.onstop=null;rec.stop()}catch(e){}try{v.pause()}catch(e){}URL.revokeObjectURL(u);try{ac&&ac.close()}catch(e){}no(new Error('travou'))}},1000);
     function draw(){cx.drawImage(v,0,0,cw,ch);if(gn){var rest=dur-v.currentTime;gn.gain.value=rest<FADE?Math.max(0,rest/FADE):1}if(prog)prog(Math.min(1,v.currentTime/dur));if(!stopped)raf=requestAnimationFrame(draw)}
@@ -591,6 +591,7 @@ async function criarConta(){
   try{
     try{await fsSet('pockets/'+D.slug,{uid:SS.uid,nome:D.nome.trim(),ativo:false,zap:D.zap,passo:'link',ult:Date.now()},await tok(),{novo:true})}
     catch(x0){if(x0&&x0.st==403)await fsSet('pockets/'+D.slug,{uid:SS.uid,nome:D.nome.trim(),ativo:false},await tok(),{novo:true});else throw x0}
+    try{fetch('https://pulsart-briefing.miztella.workers.dev/api/pk/aviso',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug:D.slug,ev:'novo'}),keepalive:true}).catch(function(){})}catch(x2){}
     try{fetch(WORKER+'/pocket/novo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idToken:await tok()}),keepalive:true}).catch(function(){})}catch(x1){}}
   catch(x){SS=null;ssSave();throw new Error(x&&x.st==409?'Esse link não está disponível. Escolha outro.':'Não consegui reservar esse link agora (erro '+((x&&x.st)||'rede')+'). Tente de novo.')}}
 async function salvar(){
