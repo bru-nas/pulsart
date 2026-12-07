@@ -381,7 +381,7 @@ function readImg(file,max,png){return new Promise(function(ok,no){var r=new File
   if(u.length>900000)return no(new Error('grande'));ok(u)};im.src=r.result};r.readAsDataURL(file)})}
 
 /* ---- vídeo: reduz no navegador (até 60 s, uns 5 MB); o som baixa nos últimos 2,5 s ---- */
-var VMAX=8*1048576,VFAST=5.2*1048576,VBUD=4.2*1048576,CH=480*1024;
+var VMAX=8*1048576,VFAST=5.2*1048576,VBUD=3.2*1048576,CH=480*1024;
 function compressVideo(file,prog){return new Promise(function(ok,no){
   var u=URL.createObjectURL(file),v=document.createElement('video');v.preload='auto';v.playsInline=true;v.setAttribute('playsinline','');
   v.onerror=function(){URL.revokeObjectURL(u);no(new Error('abrir'))};
@@ -620,7 +620,7 @@ async function salvar(){
     var p=await fsGet('pockets/'+slug);DOC=p?p.f:DOC;
     ov.classList.remove('on');EDIT=true;go('status');
     if(!(DOC&&DOC.ativo===true))poll=setInterval(async function(){try{var p2=await fsGet('pockets/'+D.slug);if(p2&&(p2.f.ativo===true||p2.f.bloq===true)){DOC=p2.f;if(step=='status')draw()}}catch(e){}},6000)
-  }catch(e){ov.classList.remove('on');setErr('Não consegui salvar agora ('+(e.st||'rede')+'). Tente de novo.')}
+  }catch(e){ov.classList.remove('on');setErr('Não consegui salvar agora ('+(e.st||'rede')+(e.message&&e.message!='fs'?' '+e.message:'')+'). Tente de novo.')}
 }
 async function pagar(){
   var nome=$('p-nome').value.trim(),cpf=$('p-cpf').value,forma=(document.querySelector('input[name=fm]:checked')||{}).value;
@@ -694,7 +694,7 @@ function bind(){
       try{if(navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(x){}
       try{var r=await compressVideo(f,function(p){bi.style.width=Math.round(p*100)+'%';var el=(Date.now()-t0)/1000;if(p>.04)$('vsub').textContent='Preparando o vídeo... faltam uns '+Math.max(1,Math.round(el/p-el))+' s. Não saia desta tela.'});try{wl&&wl.release()}catch(x){}if(VF)URL.revokeObjectURL(VF.url);r.url=URL.createObjectURL(r.blob);VF=r;VDEL=false;if(r.audio===false)r.semsom=true;$('nx').disabled=false;$('bk').disabled=false;draw()}
       catch(e){try{wl&&wl.release()}catch(x){}$('nx').disabled=false;$('bk').disabled=false;bar.classList.remove('on');$('vsub').textContent='Até 1 minuto';
-        setErr(e.message=='longo'?'Esse vídeo tem '+Math.round(e.dur)+' segundos. O limite é 1 minuto (60 segundos). Corte o vídeo e escolha de novo.':e.message=='pesado'?'O vídeo ficou pesado demais. Use um vídeo mais curto.':e.message=='travou'?'O celular parou de preparar o vídeo. Deixe a tela ligada e tente de novo. Se repetir, escolha um vídeo menor que 5 MB: ele entra na hora.':e.message=='semrec'?'Este navegador não consegue preparar o vídeo. Tente pelo Chrome ou pelo Safari atualizado.':'Não consegui abrir esse vídeo. Tente outro arquivo.')}};
+        setErr(e.message=='longo'?'Esse vídeo tem '+Math.round(e.dur)+' segundos. O limite é 1 minuto (60 segundos). Corte o vídeo e escolha de novo.':e.message=='pesado'?'O vídeo ficou pesado demais. Use um vídeo mais curto.':e.message=='travou'?'O celular parou de preparar o vídeo. Deixe a tela ligada e tente de novo. Se repetir, escolha um vídeo menor que 5 MB: ele entra na hora.':e.message=='semrec'?'Este navegador não consegue preparar o vídeo. Tente pelo Chrome ou pelo Safari atualizado.':'Não consegui abrir esse vídeo. Tente outro arquivo.');if(e.message!='longo')$('err').textContent+=' (código: '+e.message+', '+(f.type||'?')+', '+(f.size/1048576).toFixed(1)+' MB)'}};
     var r=$('rmv');if(r)r.onclick=function(){if(VF){URL.revokeObjectURL(VF.url);VF=null}VDEL=true;draw()}}
   if(s=='links'){$('f-zap').oninput=function(){D.zap=this.value};$('f-ig').oninput=function(){D.ig=this.value};$('f-yt').oninput=function(){D.yt=this.value};$('f-sp').oninput=function(){D.sp=this.value}}
   if(s=='final')mkFrame($('fr9'));
