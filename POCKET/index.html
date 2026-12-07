@@ -728,6 +728,7 @@ async function boot(){
   if(DEMO&&Q.get('passo')=='fotos'){resetD();D.nome='Artista Teste';D.slug='artistateste';D.senha='123456';try{await criarConta()}catch(e){}go('fotos');return}
   if(/^[a-z0-9]{3,24}$/.test(Q.get('l')||''))D.slug=Q.get('l');
   if(Q.has('entrar')&&step=='intro')step='login';
+  if(Q.has('direto')&&step=='intro'&&KIWIFY_URL&&!Q.has('pago')){location.replace(KIWIFY_URL);return}
   if(Q.has('direto')&&step=='intro')step=KIWIFY_URL?'pago':'link';
   if(Q.has('pago')&&step=='intro')step='pago';
   draw()}
