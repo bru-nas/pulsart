@@ -193,6 +193,15 @@ const comTempo=(p,s=15)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new
 
 const $=id=>document.getElementById(id);
 const CORES=['#F7C6C0','#FFE0A3','#BFE5D3','#BDE0EF','#D9C9F0','#F9D5B0'];
+const PALETAS=[
+{teal:'#7A3E4F',coral:'#E08FA0',cream:'#FBF1F3',line:'#F0DCE1'},
+{teal:'#6B4F1D',coral:'#E8B458',cream:'#FDF8EC',line:'#F2E5C6'},
+{teal:'#2F5F55',coral:'#7CC6A4',cream:'#F1F9F5',line:'#D9EDE3'},
+{teal:'#2E4F6E',coral:'#8DBDE3',cream:'#F2F8FC',line:'#D8E8F3'},
+{teal:'#4D3F73',coral:'#A88FDB',cream:'#F7F4FC',line:'#E3DCF0'},
+{teal:'#2E4F50',coral:'#F77F6D',cream:'#F8F3E7',line:'#EAE3D2'}
+];
+function aplicaPaleta(cor){const i=CORES.indexOf(cor);const p=PALETAS[i<0?5:i];const r=document.documentElement.style;r.setProperty('--teal',p.teal);r.setProperty('--coral',p.coral);r.setProperty('--cream',p.cream);r.setProperty('--line',p.line)}
 const CATS=['Gastos Fixos','Lazer','Educação','Saúde','Mercado','Transporte','Outros'];
 const CORES_GRAF=['#F77F6D','#6FA8DC','#BFE5D3','#F9D5B0','#D9C9F0','#FFE0A3','#BDE0EF'];
 const hoje=()=>new Date().toISOString().slice(0,10);
@@ -328,6 +337,7 @@ async function carregaMembros(){
   MEMBROS={};
   snaps.forEach((s,i)=>{if(s&&s.exists)MEMBROS[ids[i]]={id:ids[i],...s.data()}});
   if(U&&MEMBROS[U.uid])UD=MEMBROS[U.uid];
+  if(UD&&UD.cor)aplicaPaleta(UD.cor);
 }
 
 /* ===== navegação ===== */
@@ -604,7 +614,7 @@ document.addEventListener('click',async e=>{
       await CCOL('metas').doc(d.guardar).update({guardado:firebase.firestore.FieldValue.increment(v)});
       inp.value='';return toast('Guardado ✓');
     }
-    if(d.cor){await db.collection('usuarios').doc(U.uid).update({cor:d.cor});await carregaMembros();return render()}
+    if(d.cor){await db.collection('usuarios').doc(U.uid).update({cor:d.cor});aplicaPaleta(d.cor);await carregaMembros();return render()}
     if(d.act==='salvar')return salvarSheet();
     if(d.act==='fechar')return fechaSheet();
     if(d.act==='foto')return $('pf-foto').click();
