@@ -236,7 +236,8 @@ function tela(t){
   $('fab').classList.toggle('hide',!app||PAG==='perfil'||PAG==='contas');
 }
 function splash(){
-  if(localStorage.getItem('cd_splash')===hoje())return;
+  const celular=window.matchMedia('(max-width:899px)').matches;
+  if(!celular&&localStorage.getItem('cd_splash')===hoje())return;
   localStorage.setItem('cd_splash',hoje());
   const s=$('sp');s.classList.remove('out');s.style.display='flex';
   setTimeout(()=>{s.classList.add('out');setTimeout(()=>s.style.display='none',450)},2600);
