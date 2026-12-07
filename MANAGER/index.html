@@ -265,22 +265,35 @@ $('pkrf').onclick=function(){lista()};
 var DATA=[];
 function lista(){show(false);$('pkls').innerHTML='<p style="color:var(--m)">Carregando...</p>';
  api(FS+"/pockets?pageSize=300").then(function(r){if(r.status==401||r.status==403){RT='';try{localStorage.removeItem('pm_fb')}catch(e){}show(true);$('pker').textContent='Essa conta não tem acesso. Use a conta de administradora.';return null}return r.json()}).then(function(j){if(!j)return;
-  DATA=(j.documents||[]).map(function(d){var f=dec(d.fields);f.slug=d.name.split('/').pop();return f});
-  DATA.sort(function(a,b){return rank(a)-rank(b)||a.slug.localeCompare(b.slug)});
+  DATA=(j.documents||[]).map(function(d){var f=dec(d.fields);f.slug=d.name.split('/').pop();f._upd=Date.parse(d.updateTime)||0;f._cri=Date.parse(d.createTime)||0;return f});
+  DATA.sort(function(a,b){return rank(a)-rank(b)||act(b)-act(a)||a.slug.localeCompare(b.slug)});
   return Promise.all(DATA.map(function(p){return api(FS+"/pockets/"+p.slug+"/c/main").then(function(r){return r.ok?r.json():null}).then(function(d){try{var z=JSON.parse(d.fields.j.stringValue).zap||'';if(z)p.zap=String(z);p.salvo=1}catch(e){p.salvo=0}}).catch(function(){p.salvo=0})})).then(desenha).then(autoPub)}).catch(function(){if(!RT)show(true);else $('pkls').innerHTML='<p class="er">Não consegui carregar. Toque em Atualizar.</p>'})}
 var PUBALL=false;function autoPub(){if(PUBALL)return;PUBALL=true;var fila=DATA.filter(function(p){return p.ativo===true&&p.bloq!==true}).map(function(p){return p.slug});(function nx(){var sl=fila.shift();if(!sl)return;fetch('https://pulsart-share.miztella.workers.dev/publicar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug:sl})}).catch(function(){}).then(nx)})()}
 function zn(z){var d=String(z||'').replace(/\D/g,'');if(d.length<10)return '';if(d.length<=11)d='55'+d;return d}
 var PL={link:'Criou o link e parou nas fotos',fotos:'Parou nas fotos',sobre:'Parou no texto "Sobre"',formatos:'Parou nos formatos de show',video:'Parou no vídeo',dep:'Parou nos depoimentos',links:'Parou nos contatos',estilo:'Parou na escolha do estilo',final:'Parou na revisão (não salvou)',status:'Voltou, mas ainda não salvou',pagar:'Salvou a página e parou ANTES de pagar','erro-pagamento':'Deu erro ao abrir o pagamento'};
 function plab(p){var x=String(p.passo||'');if(!x)return p.ativo===true?'Pagou':'Sem registro (conta antiga)';if(p.ativo===true)return 'Pagou';var m=x.match(/^(pagando|foi-ao-asaas)-(.*)$/);if(m)return m[1]=='pagando'?'Clicou em pagar ('+m[2]+') e não seguiu':'Foi para a tela do Asaas ('+m[2]+') e NÃO pagou';return PL[x]||x}
 function atras(ms){ms=+ms;if(!ms)return '';var m=Math.round((Date.now()-ms)/60000);if(m<1)return 'agora';if(m<60)return 'há '+m+' min';var h=Math.round(m/60);if(h<24)return 'há '+h+' h';return 'há '+Math.round(h/24)+' dias'}
+var TAB='';
+function act(p){return Math.max(+p.ult||0,p._upd||0,p._cri||0)}
+function limite(p){return /^foi-ao-asaas/.test(String(p.passo||''))?72:24}
+function parada(p){return p.ativo!==true&&p.bloq!==true&&(Date.now()-act(p))>limite(p)*36e5}
+function apagar(slug){var ids=['c/main','m/main','m/logo','m/p0','m/p1','m/p2','m/t0','m/t1','m/t2','m/t3','m/t4','m/t5'];for(var i=0;i<24;i++)ids.push('m/v'+i);
+ return Promise.all(ids.map(function(i){return api(FS+"/pockets/"+slug+"/"+i,{method:"DELETE"})})).then(function(){return api(FS+"/pockets/"+slug,{method:"DELETE"})}).then(function(r){if(!r.ok)throw new Error('fs');return wk('/pocket/excluir',{slug:slug})})}
 function rank(p){return p.bloq===true?2:(p.ativo===true?1:0)}
 function desenha(){var h='';
- if(!DATA.length)h='<p style="color:var(--m)">Nenhuma página pocket ainda.</p>';
- else{var ns=0,nz=0,na=0;DATA.forEach(function(p){if(p.ativo===true)na++;if(p.salvo)ns++;if(zn(p.zap))nz++});var fn={};DATA.forEach(function(p){if(p.ativo!==true){var k=plab(p);fn[k]=(fn[k]||0)+1}});var fh=Object.keys(fn).sort(function(a,b){return fn[b]-fn[a]}).map(function(k){return '<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>'+esc(k)+'</span><b>'+fn[k]+'</b></div>'}).join('');
-  h='<div class="card" style="margin-bottom:14px"><h2 style="font-size:1rem">Onde estão parando (quem ainda não pagou)</h2>'+(fh||'<p style="color:var(--m)">Todos pagaram.</p>')+'</div><p style="margin:0 0 14px;color:var(--m)">'+DATA.length+' páginas · '+na+' no ar · '+ns+' salvaram a página · <b style="color:#9fe0a8;font-weight:400">'+nz+' com WhatsApp</b> · '+(DATA.length-nz)+' sem WhatsApp (contas antigas)</p>'}
- DATA.forEach(function(p){var st=p.bloq===true?'Bloqueada':(p.ativo===true?'No ar':'Aguardando pagamento'),cl=p.bloq===true?'#ff9a9a':(p.ativo===true?'#9fe0a8':'#f3d9a4');
+ var AR=DATA.filter(function(p){return p.ativo===true||p.bloq===true}),CO=DATA.filter(function(p){return p.ativo!==true&&p.bloq!==true});
+ if(!TAB)TAB=CO.length||!AR.length?'cons':'ar';
+ h='<div class="row" style="margin-bottom:14px"><button class="ib" data-tb="cons"'+(TAB=='cons'?' style="border-color:#9fe0a8;color:#9fe0a8"':'')+'>Em construção ('+CO.length+')</button><button class="ib" data-tb="ar"'+(TAB=='ar'?' style="border-color:#9fe0a8;color:#9fe0a8"':'')+'>No ar ('+AR.length+')</button></div>';
+ var L=TAB=='ar'?AR:CO;
+ if(TAB=='cons'&&CO.length){var fn={};CO.forEach(function(p){var k=plab(p);fn[k]=(fn[k]||0)+1});var fh=Object.keys(fn).sort(function(a,b){return fn[b]-fn[a]}).map(function(k){return '<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>'+esc(k)+'</span><b>'+fn[k]+'</b></div>'}).join('');
+  var vl=CO.filter(parada).length,nz=CO.filter(function(p){return zn(p.zap)}).length;
+  h+='<div class="card" style="margin-bottom:14px"><h2 style="font-size:1rem">Onde estão parando</h2>'+fh+'<p style="margin:10px 0 0;color:var(--m)">'+nz+' com WhatsApp · '+(CO.length-nz)+' sem WhatsApp (contas antigas)</p></div>';
+  if(vl)h+='<div class="card" style="margin-bottom:14px"><h2 style="font-size:1rem">Paradas há mais de 24 h</h2><p style="margin:0 0 10px;color:var(--m)">'+vl+' página(s) sem andamento (quem foi à tela de pagamento tem 72 h). Apagar remove a página, as fotos e o login. Não dá para desfazer.</p><button class="ib" data-tb="limpar" style="color:#ff9a9a">Apagar as '+vl+' paradas</button><div class="er" id="pklm"></div></div>'}
+ if(!L.length)h+='<p style="color:var(--m)">'+(TAB=='ar'?'Nenhuma página no ar ainda.':'Nenhuma página em construção.')+'</p>';
+ DATA=DATA;
+ L.forEach(function(p){var st=p.bloq===true?'Bloqueada':(p.ativo===true?'No ar':'Aguardando pagamento'),cl=p.bloq===true?'#ff9a9a':(p.ativo===true?'#9fe0a8':'#f3d9a4');
   var pg=p.pago_em?' · pago '+new Date(p.pago_em).toLocaleDateString('pt-BR')+(p.forma?' ('+esc(p.forma)+')':''):'';
-  h+='<div class="card pkc" data-s="'+esc(p.slug)+'"><h2 style="letter-spacing:.1em;text-transform:none;font-size:1.05rem">#'+esc(p.slug)+'</h2><p style="margin:0 0 8px">'+esc(p.nome||'')+' · <b style="color:'+cl+';font-weight:400">'+st+'</b>'+pg+'</p>'+(p.ativo!==true?'<p style="margin:0 0 8px">Etapa: <b style="font-weight:600">'+esc(plab(p))+'</b>'+(p.ult?' · '+atras(p.ult):'')+'</p>':'')+(zn(p.zap)?'<p style="margin:0 0 8px">WhatsApp: '+esc(p.zap)+' · <a target="_blank" rel="noopener" href="https://wa.me/'+zn(p.zap)+'?text='+encodeURIComponent('Oi, '+(p.nome||'')+'! Aqui é a Miztella, da PULSART. Vi que você começou a sua página de artista. Posso te ajudar a finalizar?')+'" style="color:#9fe0a8">Chamar no WhatsApp</a></p>':'<p style="margin:0 0 8px;color:var(--m)">Sem WhatsApp cadastrado</p>')+'<div class="row">';
+  h+='<div class="card pkc" data-s="'+esc(p.slug)+'"><h2 style="letter-spacing:.1em;text-transform:none;font-size:1.05rem">#'+esc(p.slug)+'</h2><p style="margin:0 0 8px">'+esc(p.nome||'')+' · <b style="color:'+cl+';font-weight:400">'+st+'</b>'+pg+'</p>'+(p.ativo!==true?'<p style="margin:0 0 8px">Etapa: <b style="font-weight:600">'+esc(plab(p))+'</b>'+(act(p)?' · último movimento '+atras(act(p)):'')+'</p>':'')+(zn(p.zap)?'<p style="margin:0 0 8px">WhatsApp: '+esc(p.zap)+' · <a target="_blank" rel="noopener" href="https://wa.me/'+zn(p.zap)+'?text='+encodeURIComponent('Oi, '+(p.nome||'')+'! Aqui é a Miztella, da PULSART. Vi que você começou a sua página de artista. Posso te ajudar a finalizar?')+'" style="color:#9fe0a8">Chamar no WhatsApp</a></p>':'<p style="margin:0 0 8px;color:var(--m)">Sem WhatsApp cadastrado</p>')+'<div class="row">';
   if(p.ativo!==true)h+='<button class="ib" data-a="lib">Liberar</button>';
   if(p.bloq===true)h+='<button class="ib" data-a="desb">Desbloquear</button>';else if(p.ativo===true)h+='<button class="ib" data-a="blq">Bloquear</button>';
   h+='<a class="ib" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.pulsart.com.br/'+esc(p.slug)+'/">Ver página</a><button class="ib" data-a="sen">Trocar senha</button><button class="ib" data-a="exc" style="color:#ff9a9a">Excluir</button></div><div class="er pke"></div></div>'});
@@ -288,15 +301,14 @@ function desenha(){var h='';
 function patch(slug,obj){var q=Object.keys(obj).map(function(k){return 'updateMask.fieldPaths='+k}).join('&'),f={};for(var k in obj)f[k]={booleanValue:obj[k]};
  return api(FS+"/pockets/"+slug+"?"+q,{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({fields:f})}).then(function(r){if(!r.ok)throw new Error('fs')})}
 function wk(path,body){return tok().then(function(t){body.idToken=t;return fetch(WK+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.mensagem||'erro');return j})})})}
-$('pkls').onclick=function(e){var b=e.target.closest('[data-a]');if(!b)return;var c=b.closest('.pkc'),slug=c.dataset.s,a=b.dataset.a,er=c.querySelector('.pke');er.textContent='';
+$('pkls').onclick=function(e){var tb=e.target.closest('[data-tb]');if(tb){var t=tb.dataset.tb;if(t=='limpar'){var v=DATA.filter(parada);if(!v.length)return;if(!confirm('Apagar de vez '+v.length+' página(s) paradas ('+v.map(function(p){return '#'+p.slug}).join(', ')+')? Apaga a página, as fotos e o login. Não dá para desfazer.'))return;var m=$('pklm');m.style.color='';m.textContent='Apagando...';var falhas=0;(function nx(){var p=v.shift();if(!p){m.textContent=falhas?falhas+' não foi possível apagar.':'';return lista()}apagar(p.slug).catch(function(){falhas++}).then(nx)})();return}TAB=t;desenha();return}var b=e.target.closest('[data-a]');if(!b)return;var c=b.closest('.pkc'),slug=c.dataset.s,a=b.dataset.a,er=c.querySelector('.pke');er.textContent='';
  function fim(p){return p.then(lista).catch(function(x){er.textContent='Não deu certo: '+(x.message||'erro')})}
  if(a=='lib'){if(!confirm('Liberar #'+slug+' agora?'))return;fim(patch(slug,{ativo:true,bloq:false}).then(function(){try{fetch('https://pulsart-share.miztella.workers.dev/publicar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug:slug})}).catch(function(){})}catch(e){}}))}
  else if(a=='blq'){if(!confirm('Bloquear #'+slug+'? A página sai do ar.'))return;fim(patch(slug,{bloq:true}))}
  else if(a=='desb'){fim(patch(slug,{bloq:false}))}
  else if(a=='sen'){var n=prompt('Nova senha para #'+slug+' (mínimo 6 caracteres):');if(!n)return;wk('/pocket/reset',{slug:slug,senha:n}).then(function(){er.style.color='#9fe0a8';er.textContent='Senha trocada. Avise o cantor.'}).catch(function(x){er.style.color='';er.textContent=x.message})}
  else if(a=='exc'){if(!confirm('Excluir #'+slug+' de vez? Apaga a página, as fotos e o login. Não dá para desfazer.'))return;
-  var ids=['c/main','m/main','m/logo','m/p0','m/p1','m/p2'];for(var i=0;i<24;i++)ids.push('m/v'+i);
-  fim(Promise.all(ids.map(function(i){return api(FS+"/pockets/"+slug+"/"+i,{method:"DELETE"})})).then(function(){return api(FS+"/pockets/"+slug,{method:"DELETE"})}).then(function(r){if(!r.ok)throw new Error('fs');return wk('/pocket/excluir',{slug:slug})}))}};
+  fim(apagar(slug))}};
 })();
 </script>
 </body></html>
