@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2E4F50">
+<title>Caixa Dois</title>
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#2E4F50;--coral:#F77F6D;--blue:#6FA8DC;--red:#E07A7A;--cream:#F8F3E7;--text:#2D2D2D;--muted:#7A7A72;--line:#EAE3D2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--cream);color:var(--text);-webkit-font-smoothing:antialiased;min-height:100vh}
+.hide{display:none!important}
+#app{max-width:430px;margin:0 auto;padding-bottom:110px}
+.top{background:var(--teal);color:#fff;padding:18px 20px 16px;border-radius:0 0 22px 22px}
+.top h1{font-size:1.15rem;font-weight:800}
+.top .muted{color:#D5E0DC}
+.wrap{padding:16px}
+.hero{display:flex;justify-content:center;padding:28px 20px 8px}
+.hero img{width:200px;max-width:70%}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(46,79,80,.06);margin-bottom:14px}
+.card h2{font-size:1rem;font-weight:800;color:var(--teal);margin-bottom:8px}
+.muted{color:var(--muted);font-size:.85rem}
+.aviso{background:#FBE3E0;color:#7A2E27}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 20px;font:800 .95rem Nunito,sans-serif;cursor:pointer;background:var(--coral);color:#fff}
+.btn:active{filter:brightness(.9)}
+.btn:disabled{background:#C4C4C4;cursor:not-allowed}
+.btn.sec{background:var(--teal)}
+.btn.line{background:#fff;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.btn.block{display:block;width:100%;margin-top:4px}
+.btn.mini{padding:8px 14px;font-size:.82rem}
+.input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:600 .95rem Nunito,sans-serif;background:#fff;margin-bottom:10px;color:var(--text)}
+.input:focus{outline:2px solid var(--teal);border-color:transparent}
+.err{color:#B3413A;font-size:.85rem;min-height:1.2em;margin:4px 0}
+.seg{display:flex;background:#fff;border-radius:999px;padding:4px;margin-bottom:12px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:9px;font:800 .85rem Nunito,sans-serif;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--teal);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:800 .82rem Nunito,sans-serif;cursor:pointer;color:var(--text)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.item{display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border-radius:14px;margin-bottom:10px;border-left:6px solid var(--red);cursor:pointer}
+.item.in{border-left-color:var(--blue)}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .v{font-weight:800;white-space:nowrap}
+.v.out,.out{color:var(--red)}
+.v.inn,.inn{color:var(--blue)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.tag{font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px;background:#F1ECDD;color:var(--teal);white-space:nowrap}
+.tag.ok{background:#D8F0E3}
+.tag.atraso{background:#FBE3E0;color:#8A3028}
+.bar{height:10px;background:#EFE7D6;border-radius:999px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--coral);border-radius:999px}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--teal);object-fit:cover;flex:none}
+.pessoas{display:flex;justify-content:space-around;gap:10px;margin:6px 0 4px}
+.pessoa{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:.85rem}
+.banner{width:100%;height:120px;object-fit:cover;border-radius:14px;margin-bottom:10px}
+.pz{display:flex;gap:14px;align-items:center}
+.pz svg{width:120px;height:120px;flex:none}
+.leg{font-size:.82rem;display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.leg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.mes{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:999px;padding:6px;margin-bottom:14px;font-weight:800}
+.mes button{border:0;background:var(--cream);width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;color:var(--teal)}
+.linha{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.92rem}
+.pagar{background:#fff;border:2px solid var(--teal);color:var(--teal);border-radius:999px;padding:7px 12px;font:800 .8rem Nunito,sans-serif;cursor:pointer}
+.pagar.feito{background:var(--teal);color:#fff}
+.cores{display:flex;gap:10px;margin-bottom:10px}
+.cores button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.cores button.on{box-shadow:0 0 0 3px var(--teal)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;display:flex;justify-content:space-around;align-items:center;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(46,79,80,.08);z-index:5}
+.nav button{border:0;background:none;font:800 .68rem Nunito,sans-serif;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 6px;min-width:56px}
+.nav button.on{color:var(--teal)}
+.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fab{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;border:0;background:var(--coral);color:#fff;font:800 2rem Nunito,sans-serif;line-height:1;box-shadow:0 6px 16px rgba(247,127,109,.45);cursor:pointer;z-index:6}
+.sheet{position:fixed;inset:0;background:rgba(45,45,45,.35);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet .box{background:var(--cream);width:100%;max-width:430px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+#sp{position:fixed;inset:0;background:var(--cream);display:none;align-items:center;justify-content:center;z-index:50;transition:opacity .4s;overflow:hidden}
+#sp.out{opacity:0;pointer-events:none}
+#sp .lg{width:200px;max-width:70%;animation:piscar .45s 0s 2 linear,pular 1.5s .9s ease-out forwards;transform-origin:50% 100%}
+#sp .est{position:absolute;font-size:28px;color:var(--coral);opacity:0;animation:brilho 1.2s 1.3s ease-out forwards}
+@keyframes piscar{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes pular{0%{transform:translateY(0) scaleX(1) scaleY(1)}18%{transform:translateY(8px) scaleX(1.08) scaleY(.88)}35%{transform:translateY(-80px) scaleX(.96) scaleY(1.05)}55%{transform:translateY(0) scaleX(1.06) scaleY(.94)}70%{transform:translateY(0) scaleX(1) scaleY(1)}100%{transform:translateY(0)}}
+@keyframes brilho{0%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(.8) translateY(-20px)}}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--teal);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:.85rem;z-index:20;display:none}
+</style>
+</head>
+<body>
+
+<div id="sp"><img class="lg" src="logo.jpg" alt="Caixa Dois"><span class="est" style="top:28%;right:30%">✦</span></div>
+<div id="toast"></div>
+
+<div id="app">
+
+  <!-- ENTRAR / CRIAR CONTA -->
+  <section id="s-auth" class="hide">
+    <div class="hero"><img src="logo.jpg" alt="Caixa Dois"></div>
+    <div class="wrap">
+      <div class="seg"><button id="a-log" class="on" type="button">Entrar</button><button id="a-cad" type="button">Criar conta</button></div>
+      <div id="f-cad" class="hide"><input class="input" id="c-nome" placeholder="Seu nome"></div>
+      <input class="input" id="c-mail" type="email" placeholder="E-mail" autocomplete="username">
+      <input class="input" id="c-senha" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password">
+      <button class="btn block" id="c-ok" type="button">Entrar</button>
+      <div class="err" id="c-err"></div>
+    </div>
+  </section>
+
+  <!-- CRIAR OU ENTRAR EM CASAL -->
+  <section id="s-casal" class="hide">
+    <div class="top"><h1>Vamos começar</h1><p class="muted">Crie o casal ou entre no que já existe</p></div>
+    <div class="wrap">
+      <div class="card"><h2>Criar um casal novo</h2><input class="input" id="k-nome" placeholder="Nome do casal"><button class="btn block" id="k-criar" type="button">Criar</button></div>
+      <div class="card"><h2>Entrar em um casal</h2><p class="muted" style="margin-bottom:10px">Peça à outra pessoa o código que aparece no perfil dela.</p><input class="input" id="k-cod" placeholder="Código do casal"><button class="btn sec block" id="k-entrar" type="button">Entrar</button></div>
+      <div class="err" id="k-err"></div>
+      <button class="btn line block" id="k-sair" type="button">Sair</button>
+    </div>
+  </section>
+
+  <!-- AGUARDANDO LIBERAÇÃO -->
+  <section id="s-gate" class="hide">
+    <div class="wrap" style="text-align:center;padding-top:36px">
+      <img src="ampulheta.jpg" alt="" style="width:240px;max-width:80%">
+      <h2 style="color:var(--teal);margin-top:12px">Aguardando liberação</h2>
+      <p class="muted" style="margin:8px 0 24px">Sua conta foi criada. Assim que a liberação for feita, o app abre sozinho.</p>
+      <button class="btn line" id="g-sair" type="button">Sair</button>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div id="s-app" class="hide">
+    <div class="pg hide" id="pg-inicio"></div>
+    <div class="pg hide" id="pg-gastos"></div>
+    <div class="pg hide" id="pg-entradas"></div>
+    <div class="pg hide" id="pg-contas"></div>
+    <div class="pg hide" id="pg-metas"></div>
+    <div class="pg hide" id="pg-perfil"></div>
+  </div>
+</div>
+
+<nav class="nav hide" id="nav">
+  <button data-go="inicio" type="button"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-go="gastos" type="button"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>Gastos</button>
+  <button data-go="entradas" type="button"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Entradas</button>
+  <button data-go="metas" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Metas</button>
+  <button data-go="perfil" type="button"><svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>Perfil</button>
+</nav>
+<button class="fab hide" id="fab" type="button" data-sheet="gasto">+</button>
+
+<div id="sheet" class="sheet hide"><div class="box" id="sheet-box"></div></div>
+
+<input type="file" id="pf-foto" accept="image/*" class="hide">
+<input type="file" id="pf-casal" accept="image/*" class="hide">
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const CFG={apiKey:"AIzaSyA-pHQALpVa025nHt2ruLxkgB1dXnp59VI",authDomain:"caixa-dois.firebaseapp.com",projectId:"caixa-dois",storageBucket:"caixa-dois.firebasestorage.app",messagingSenderId:"815618294127",appId:"1:815618294127:web:cad7ea408556370bb5689a"};
+firebase.initializeApp(CFG);
+const auth=firebase.auth(), db=firebase.firestore();
+db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+
+const $=id=>document.getElementById(id);
+const CORES=['#F7C6C0','#FFE0A3','#BFE5D3','#BDE0EF','#D9C9F0','#F9D5B0'];
+const CATS=['Gastos Fixos','Lazer','Educação','Saúde','Mercado','Transporte','Outros'];
+const CORES_GRAF=['#F77F6D','#6FA8DC','#BFE5D3','#F9D5B0','#D9C9F0','#FFE0A3','#BDE0EF'];
+const hoje=()=>new Date().toISOString().slice(0,10);
+const mesAtual=()=>hoje().slice(0,7);
+const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parseMoeda=s=>{s=String(s||'').trim();if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Number(s)||0};
+const ts=()=>firebase.firestore.FieldValue.serverTimestamp();
+const dataBR=d=>d.split('-').reverse().join('/');
+const mesNome=m=>{const [y,mm]=m.split('-');return ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'][mm-1]+' de '+y};
+function addMes(m,n){const [y,mm]=m.split('-').map(Number);const d=new Date(y,mm-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+
+let U=null,UD=null,CID=null,CASA=null,MES=mesAtual(),DADOS=false,SPLASH=false;
+let unsubA=[],unsubD=[];
+let LANC=[],CONTAS=[],METAS=[],MEMBROS={};
+let PAG='inicio',filtroGasto='todos',tipoSheet='gasto',catSel='',essSel=true,metaTipo='comum',modoAuth='log';
+
+function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>el.style.display='none',2200)}
+function CCOL(nome){return db.collection('casais').doc(CID).collection(nome)}
+function tela(t){
+  ['s-auth','s-casal','s-gate','s-app'].forEach(i=>$(i).classList.toggle('hide',i!==t));
+  const app=t==='s-app';
+  $('nav').classList.toggle('hide',!app);
+  $('fab').classList.toggle('hide',!app||PAG==='perfil'||PAG==='contas');
+}
+function splash(){
+  if(localStorage.getItem('cd_splash')===hoje())return;
+  localStorage.setItem('cd_splash',hoje());
+  const s=$('sp');s.classList.remove('out');s.style.display='flex';
+  setTimeout(()=>{s.classList.add('out');setTimeout(()=>s.style.display='none',450)},2600);
+}
+
+/* ===== entrar / criar conta ===== */
+function traduz(e){
+  const m={'auth/invalid-email':'E-mail inválido','auth/missing-password':'Digite a senha','auth/weak-password':'A senha precisa ter pelo menos 6 caracteres','auth/email-already-in-use':'Esse e-mail já tem conta','auth/invalid-credential':'E-mail ou senha incorretos','auth/wrong-password':'E-mail ou senha incorretos','auth/user-not-found':'E-mail ou senha incorretos','auth/too-many-requests':'Muitas tentativas. Espere um pouco'};
+  return m[e&&e.code]||(e&&e.message)||'Não deu certo'
+}
+function setModo(m){modoAuth=m;$('a-log').classList.toggle('on',m==='log');$('a-cad').classList.toggle('on',m==='cad');$('f-cad').classList.toggle('hide',m!=='cad');$('c-ok').textContent=m==='log'?'Entrar':'Criar conta';$('c-err').textContent=''}
+$('a-log').onclick=()=>setModo('log');
+$('a-cad').onclick=()=>setModo('cad');
+$('c-ok').onclick=async()=>{
+  const b=$('c-ok'),mail=$('c-mail').value.trim(),senha=$('c-senha').value;
+  $('c-err').textContent='';b.disabled=true;
+  try{
+    if(modoAuth==='log'){await auth.signInWithEmailAndPassword(mail,senha)}
+    else{
+      const nome=$('c-nome').value.trim();
+      if(!nome)throw new Error('Digite seu nome');
+      localStorage.setItem('cd_nome_p',nome);
+      const cred=await auth.createUserWithEmailAndPassword(mail,senha);
+      await db.collection('usuarios').doc(cred.user.uid).set({nome,email:mail,casalId:null,cor:CORES[0],foto:''},{merge:true});
+    }
+  }catch(e){$('c-err').textContent=traduz(e)}
+  finally{b.disabled=false}
+};
+$('g-sair').onclick=()=>auth.signOut();
+$('k-sair').onclick=()=>auth.signOut();
+
+/* ===== estado de sessão ===== */
+function limpaDados(){unsubD.forEach(f=>f());unsubD=[];DADOS=false;LANC=[];CONTAS=[];METAS=[]}
+function limpaTudo(){unsubA.forEach(f=>f());unsubA=[];limpaDados();CASA=null;CID=null;MEMBROS={}}
+
+auth.onAuthStateChanged(async u=>{
+  limpaTudo();
+  if(!u){U=null;UD=null;tela('s-auth');return}
+  U=u;
+  try{
+    const ref=db.collection('usuarios').doc(u.uid);
+    let s=await ref.get();
+    if(!s.exists){
+      await ref.set({nome:localStorage.getItem('cd_nome_p')||'',email:u.email,casalId:null,cor:CORES[0],foto:''});
+      localStorage.removeItem('cd_nome_p');
+      s=await ref.get();
+    }
+    UD=s.data();
+    if(!UD.casalId){tela('s-casal');return}
+    ouveCasal(UD.casalId);
+  }catch(e){toast('Erro ao carregar: '+(e.message||''))}
+});
+
+/* ===== criar ou entrar em casal ===== */
+$('k-criar').onclick=async()=>{
+  const nome=$('k-nome').value.trim(),b=$('k-criar');
+  if(!nome){$('k-err').textContent='Digite o nome do casal';return}
+  b.disabled=true;$('k-err').textContent='';
+  try{
+    const ref=db.collection('casais').doc();
+    await ref.set({nome,membros:[U.uid],status:'bloqueada',limiteTrivial:null,fotoCasal:'',criadoEm:ts()});
+    await db.collection('usuarios').doc(U.uid).update({casalId:ref.id});
+    UD.casalId=ref.id;ouveCasal(ref.id);
+  }catch(e){$('k-err').textContent='Não deu certo: '+e.message}
+  finally{b.disabled=false}
+};
+$('k-entrar').onclick=async()=>{
+  const id=$('k-cod').value.trim(),b=$('k-entrar');
+  if(!id){$('k-err').textContent='Digite o código do casal';return}
+  b.disabled=true;$('k-err').textContent='';
+  try{
+    await db.collection('casais').doc(id).update({membros:firebase.firestore.FieldValue.arrayUnion(U.uid)});
+    await db.collection('usuarios').doc(U.uid).update({casalId:id});
+    UD.casalId=id;ouveCasal(id);
+  }catch(e){$('k-err').textContent='Código não encontrado ou casal já completo'}
+  finally{b.disabled=false}
+};
+
+/* ===== casal, dados e membros ===== */
+function ouveCasal(id){
+  unsubA.forEach(f=>f());unsubA=[];CID=id;
+  unsubA.push(db.collection('casais').doc(id).onSnapshot(async d=>{
+    if(!d.exists){tela('s-casal');return}
+    CASA={id:d.id,...d.data()};
+    if(CASA.status!=='ativa'){limpaDados();tela('s-gate');return}
+    if(!DADOS)ouveDados(id);
+    await carregaMembros();
+    if(!SPLASH){SPLASH=true;splash()}
+    tela('s-app');go(PAG);
+  },e=>toast('Erro: '+e.message)));
+}
+function ouveDados(id){
+  DADOS=true;
+  const c=db.collection('casais').doc(id);
+  unsubD.push(c.collection('lancamentos').onSnapshot(s=>{LANC=s.docs.map(x=>({id:x.id,...x.data()}));render()},()=>{}));
+  unsubD.push(c.collection('contas').onSnapshot(s=>{CONTAS=s.docs.map(x=>({id:x.id,...x.data()}));render()},()=>{}));
+  unsubD.push(c.collection('metas').onSnapshot(s=>{METAS=s.docs.map(x=>({id:x.id,...x.data()}));render()},()=>{}));
+}
+async function carregaMembros(){
+  const ids=CASA.membros||[];
+  const snaps=await Promise.all(ids.map(i=>db.collection('usuarios').doc(i).get().catch(()=>null)));
+  MEMBROS={};
+  snaps.forEach((s,i)=>{if(s&&s.exists)MEMBROS[ids[i]]={id:ids[i],...s.data()}});
+  if(U&&MEMBROS[U.uid])UD=MEMBROS[U.uid];
+}
+
+/* ===== navegação ===== */
+function go(p){
+  PAG=p;
+  ['inicio','gastos','entradas','contas','metas','perfil'].forEach(x=>$('pg-'+x).classList.toggle('hide',x!==p));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===p||(p==='contas'&&b.dataset.go==='inicio')));
+  $('fab').classList.toggle('hide',p==='perfil'||p==='contas');
+  render();
+}
+
+/* ===== helpers de dados ===== */
+const soma=(arr)=>arr.reduce((a,x)=>a+Number(x.valor||0),0);
+const doMes=(arr)=>arr.filter(x=>x.data&&x.data.slice(0,7)===MES);
+function catsAll(){const s=new Set(CATS);LANC.forEach(x=>{if(x.tipo==='gasto'&&x.categoria)s.add(x.categoria)});return [...s]}
+function avatar(uid,t){
+  const m=MEMBROS[uid]||{},st=`width:${t}px;height:${t}px;font-size:${Math.round(t*.4)}px;background:${m.cor||'#F7C6C0'}`;
+  return m.foto?`<img class="av" style="${st}" src="${m.foto}" alt="">`:`<div class="av" style="${st}">${esc(((m.nome||'?')[0]||'?').toUpperCase())}</div>`
+}
+function pizza(dados){
+  const tot=dados.reduce((a,d)=>a+d[1],0);
+  if(!tot)return '<p class="muted">Ainda não há gastos neste mês.</p>';
+  let ang=-Math.PI/2,paths='',leg='';
+  if(dados.length===1){paths=`<circle cx="60" cy="60" r="50" fill="${CORES_GRAF[0]}"/>`}
+  else dados.forEach((d,i)=>{
+    const a=d[1]/tot*2*Math.PI;
+    const x1=60+50*Math.cos(ang),y1=60+50*Math.sin(ang);
+    ang+=a;
+    const x2=60+50*Math.cos(ang),y2=60+50*Math.sin(ang);
+    const c=CORES_GRAF[i%CORES_GRAF.length];
+    paths+=`<path d="M60,60 L${x1.toFixed(2)},${y1.toFixed(2)} A50,50 0 ${a>Math.PI?1:0} 1 ${x2.toFixed(2)},${y2.toFixed(2)} Z" fill="${c}"/>`;
+  });
+  dados.forEach((d,i)=>{leg+=`<div class="leg"><i style="background:${CORES_GRAF[i%CORES_GRAF.length]}"></i>${esc(d[0])} <b>${Math.round(d[1]/tot*100)}%</b></div>`});
+  return `<div class="pz"><svg viewBox="0 0 120 120">${paths}<circle cx="60" cy="60" r="26" fill="#fff"/></svg><div>${leg}</div></div>`
+}
+function itemLanc(x){
+  const m=MEMBROS[x.uid]||{},entrada=x.tipo==='entrada';
+  const sub=`${esc(m.nome||'')} · ${dataBR(x.data)}${!entrada&&x.essencial===false?' · trivial':''}`;
+  return `<div class="item ${entrada?'in':''}" data-del="${x.id}"><span class="dot" style="background:${m.cor||'#ccc'}"></span><div class="t"><b>${esc(x.descricao||x.categoria||'Sem descrição')}</b><span class="muted">${sub}</span></div><div class="v ${entrada?'inn':'out'}">${entrada?'+':'−'} ${brl(x.valor)}</div></div>`
+}
+
+/* ===== render ===== */
+function render(){
+  if(!CASA||!CID)return;
+  const fn={inicio:renderInicio,gastos:renderGastos,entradas:renderEntradas,contas:renderContas,metas:renderMetas,perfil:renderPerfil}[PAG];
+  if(fn)fn();
+}
+function mesNav(){return `<div class="mes"><button data-m="-1" type="button">‹</button><span>${mesNome(MES)}</span><button data-m="1" type="button">›</button></div>`}
+
+function renderInicio(){
+  const L=doMes(LANC);
+  const ent=soma(L.filter(x=>x.tipo==='entrada'));
+  const gasL=L.filter(x=>x.tipo==='gasto');
+  const gas=soma(gasL);
+  const contasPagas=soma(CONTAS.filter(c=>c.ultimaPagaMes===MES));
+  const saldo=ent-gas-contasPagas;
+  const cats={};gasL.forEach(x=>{cats[x.categoria]=(cats[x.categoria]||0)+Number(x.valor)});
+  const trivial=soma(gasL.filter(x=>x.essencial===false));
+  const lim=CASA.limiteTrivial;
+  let aviso='';
+  if(lim&&trivial>=lim)aviso=`<div class="card aviso"><b>Atenção:</b> os gastos triviais do mês somam ${brl(trivial)}, acima do limite de ${brl(lim)}. Isso atrasa a meta em comum.</div>`;
+  else if(!lim)aviso=`<div class="card muted">Defina um limite de gastos triviais no Perfil para receber avisos.</div>`;
+  const meses=[1,2,3].map(n=>addMes(MES,-n));
+  const medias=meses.map(m=>soma(LANC.filter(x=>x.tipo==='gasto'&&x.essencial===false&&x.data.slice(0,7)===m)));
+  const media=medias.reduce((a,b)=>a+b,0)/3;
+  const sugestao=media>0?`<div class="card muted">Pela média dos últimos 3 meses, os triviais ficam em torno de ${brl(media)}. Sugestão de limite: ${brl(Math.round(media*0.8))} (20% abaixo da média).</div>`:'';
+  const pessoas=(CASA.membros||[]).map(u=>`<div class="pessoa">${avatar(u,64)}<span>${esc((MEMBROS[u]||{}).nome||'')}</span></div>`).join('');
+  const metasComuns=METAS.filter(m=>m.tipo==='comum').map(m=>{const p=Math.min(100,Math.round(m.guardado/m.alvo*100))||0;return `<div class="linha"><b>${esc(m.nome)}</b><span>${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div>`}).join('')||'<p class="muted">Nenhuma meta em comum ainda.</p>';
+  $('pg-inicio').innerHTML=`
+    <div class="top"><h1>${esc(CASA.nome)}</h1><p class="muted">Painel do casal</p></div>
+    <div class="wrap">
+      ${mesNav()}
+      <div class="card">
+        ${CASA.fotoCasal?`<img class="banner" src="${CASA.fotoCasal}" alt="">`:''}
+        <h2>Resumo do casal</h2>
+        <div class="pessoas">${pessoas}</div>
+      </div>
+      <div class="card" style="text-align:center"><p class="muted">Saldo do mês</p><div style="font-size:1.8rem;font-weight:800;color:${saldo>=0?'var(--teal)':'var(--red)'}">${brl(saldo)}</div>
+        <div class="linha" style="margin-top:8px"><span>Entradas</span><b class="inn">${brl(ent)}</b></div>
+        <div class="linha"><span>Gastos</span><b class="out">${brl(gas)}</b></div>
+        <div class="linha"><span>Contas pagas</span><b>${brl(contasPagas)}</b></div>
+      </div>
+      ${aviso}
+      <div class="card"><h2>Gastos por categoria</h2>${pizza(Object.entries(cats))}</div>
+      ${sugestao}
+      <div class="card"><h2>Metas em comum</h2>${metasComuns}<button class="btn line mini" data-go="metas" type="button">Ver metas</button></div>
+      <div class="card"><h2>Contas fixas</h2><p class="muted" style="margin-bottom:10px">Compromisso mensal: ${brl(soma(CONTAS.filter(c=>!(c.totalParcelas&&c.pagas>=c.totalParcelas))))}</p><button class="btn line mini" data-go="contas" type="button">Ver contas</button></div>
+    </div>`;
+}
+
+function renderGastos(){
+  let L=doMes(LANC).filter(x=>x.tipo==='gasto').sort((a,b)=>b.data.localeCompare(a.data));
+  if(filtroGasto==='essencial')L=L.filter(x=>x.essencial!==false);
+  if(filtroGasto==='trivial')L=L.filter(x=>x.essencial===false);
+  const tot=soma(L);
+  $('pg-gastos').innerHTML=`
+    <div class="top"><h1>Gastos</h1><p class="muted">${brl(tot)} neste filtro</p></div>
+    <div class="wrap">
+      ${mesNav()}
+      <div class="chips">
+        <button class="chip ${filtroGasto==='todos'?'on':''}" data-filtro="todos" type="button">Todos</button>
+        <button class="chip ${filtroGasto==='essencial'?'on':''}" data-filtro="essencial" type="button">Essencial</button>
+        <button class="chip ${filtroGasto==='trivial'?'on':''}" data-filtro="trivial" type="button">Trivial</button>
+      </div>
+      ${L.map(itemLanc).join('')||'<p class="muted">Nenhum gasto neste mês.</p>'}
+    </div>`;
+}
+
+function renderEntradas(){
+  const L=doMes(LANC).filter(x=>x.tipo==='entrada').sort((a,b)=>b.data.localeCompare(a.data));
+  const porPessoa=(CASA.membros||[]).map(u=>`<div class="linha"><span>${esc((MEMBROS[u]||{}).nome||'')}</span><b class="inn">${brl(soma(L.filter(x=>x.uid===u)))}</b></div>`).join('');
+  $('pg-entradas').innerHTML=`
+    <div class="top"><h1>Entradas</h1><p class="muted">${brl(soma(L))} neste mês</p></div>
+    <div class="wrap">
+      ${mesNav()}
+      <div class="card"><h2>Por pessoa</h2>${porPessoa}</div>
+      ${L.map(itemLanc).join('')||'<p class="muted">Nenhuma entrada neste mês.</p>'}
+    </div>`;
+}
+
+function renderContas(){
+  const ativas=CONTAS.filter(c=>!(c.totalParcelas&&c.pagas>=c.totalParcelas)).sort((a,b)=>a.dia-b.dia);
+  const hojeDia=new Date().getDate(),ehMesAtual=MES===mesAtual();
+  const lista=ativas.map(c=>{
+    const pago=c.ultimaPagaMes===MES;
+    let tag=pago?'<span class="tag ok">Paga</span>':(ehMesAtual&&c.dia<hojeDia?'<span class="tag atraso">Atrasada</span>':`<span class="tag">Vence dia ${c.dia}</span>`);
+    const parc=c.totalParcelas?` · ${c.pagas}/${c.totalParcelas} pagas`:'';
+    return `<div class="card"><div class="linha"><div><b>${esc(c.nome)}</b><div class="muted">${brl(c.valor)}${parc}</div></div>${tag}</div>
+      <button class="pagar ${pago?'feito':''}" data-pagar="${c.id}" type="button">${pago?'Desmarcar pagamento':'Marcar como paga'}</button></div>`
+  }).join('');
+  $('pg-contas').innerHTML=`
+    <div class="top"><h1>Contas fixas</h1><p class="muted">Compromisso mensal: ${brl(soma(ativas))}</p></div>
+    <div class="wrap">
+      <button class="btn line mini" data-go="inicio" type="button" style="margin-bottom:12px">‹ Voltar</button>
+      ${mesNav()}
+      ${lista||'<p class="muted">Nenhuma conta cadastrada. Use o botão + para adicionar.</p>'}
+    </div>`;
+}
+
+function renderMetas(){
+  const visiveis=METAS.filter(m=>m.tipo==='comum'||m.tipo===U.uid);
+  const bloco=m=>{const p=m.alvo?Math.min(100,Math.round(m.guardado/m.alvo*100)):0;return `<div class="card"><div class="linha"><b>${esc(m.nome)}</b><span class="tag">${m.tipo==='comum'?'Em comum':'Minha'}</span></div>
+    <div class="muted">${brl(m.guardado)} de ${brl(m.alvo)}</div><div class="bar"><i style="width:${p}%"></i></div>
+    <div class="chips" style="margin:8px 0 0;flex-wrap:nowrap"><input class="input" style="margin:0" inputmode="decimal" data-valor="${m.id}" placeholder="Quanto guardou?"><button class="btn mini" data-guardar="${m.id}" type="button">Guardar</button></div></div>`};
+  $('pg-metas').innerHTML=`
+    <div class="top"><h1>Metas</h1><p class="muted">Em comum e individuais</p></div>
+    <div class="wrap">${visiveis.map(bloco).join('')||'<p class="muted">Nenhuma meta ainda. Use o botão + para criar.</p>'}</div>`;
+}
+
+function renderPerfil(){
+  const me=MEMBROS[U.uid]||UD||{};
+  const cores=CORES.map(c=>`<button data-cor="${c}" class="${me.cor===c?'on':''}" style="background:${c}" type="button"></button>`).join('');
+  $('pg-perfil').innerHTML=`
+    <div class="top"><h1>Perfil</h1><p class="muted">${esc(CASA.nome)}</p></div>
+    <div class="wrap">
+      <div class="card" style="text-align:center">
+        ${avatar(U.uid,96)}
+        <div style="margin:10px 0"><button class="btn line mini" data-act="foto" type="button">Trocar minha foto</button></div>
+        <input class="input" id="pf-nome" value="${esc(me.nome||'')}" placeholder="Seu nome">
+        <button class="btn block" data-act="nome" type="button">Salvar nome</button>
+      </div>
+      <div class="card"><h2>Minha cor</h2><div class="cores">${cores}</div><p class="muted">Usada para marcar os seus lançamentos.</p></div>
+      <div class="card"><h2>Casal</h2>
+        <p class="muted" style="margin-bottom:8px">Código para a outra pessoa entrar:</p>
+        <input class="input" value="${esc(CID)}" readonly>
+        <button class="btn line block" data-act="copiar" type="button">Copiar código</button>
+        <div style="margin-top:12px"><button class="btn line mini" data-act="casal-foto" type="button">Trocar foto do casal</button></div>
+      </div>
+      <div class="card"><h2>Limite de gastos triviais</h2>
+        <input class="input" id="pf-lim" inputmode="decimal" value="${CASA.limiteTrivial||''}" placeholder="Ex.: 300">
+        <button class="btn block" data-act="limite" type="button">Salvar limite</button>
+      </div>
+      <button class="btn line block" data-act="sair" type="button">Sair da conta</button>
+    </div>`;
+}
+
+/* ===== formulário de lançamento (+) ===== */
+function abreSheet(tipo){tipoSheet=tipo||'gasto';renderSheet();$('sheet').classList.remove('hide')}
+function fechaSheet(){$('sheet').classList.add('hide')}
+function renderSheet(){
+  const t=tipoSheet;
+  const abas=[['gasto','Gasto'],['entrada','Entrada'],['conta','Conta fixa'],['meta','Meta']];
+  let f=`<div class="seg">${abas.map(a=>`<button data-aba="${a[0]}" class="${t===a[0]?'on':''}" type="button">${a[1]}</button>`).join('')}</div>`;
+  if(t==='gasto'||t==='entrada'){
+    f+=`<input class="input" id="f-valor" inputmode="decimal" placeholder="Valor, ex.: 25,90">`;
+    f+=`<input class="input" id="f-desc" placeholder="${t==='gasto'?'O que foi comprado?':'De onde veio?'}">`;
+    f+=`<input class="input" id="f-data" type="date" value="${hoje()}">`;
+    if(t==='gasto'){
+      f+=`<p class="muted" style="margin-bottom:6px">Categoria</p><div class="chips">${catsAll().map(c=>`<button class="chip ${c===catSel?'on':''}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`).join('')}</div>`;
+      f+=`<input class="input" id="f-nova" placeholder="Outra categoria (opcional)">`;
+      f+=`<div class="seg"><button data-ess="1" class="${essSel?'on':''}" type="button">Essencial</button><button data-ess="0" class="${!essSel?'on':''}" type="button">Trivial</button></div>`;
+    }
+  }else if(t==='conta'){
+    f+=`<input class="input" id="f-nome" placeholder="Nome, ex.: Aluguel">`;
+    f+=`<input class="input" id="f-valor" inputmode="decimal" placeholder="Valor mensal">`;
+    f+=`<input class="input" id="f-dia" inputmode="numeric" placeholder="Dia do vencimento (1 a 31)">`;
+    f+=`<input class="input" id="f-total" inputmode="numeric" placeholder="Número de parcelas (0 se não for parcelada)">`;
+  }else{
+    f+=`<input class="input" id="f-nome" placeholder="Nome da meta, ex.: Reserva de emergência">`;
+    f+=`<input class="input" id="f-alvo" inputmode="decimal" placeholder="Valor da meta">`;
+    f+=`<div class="seg"><button data-tipo="comum" class="${metaTipo==='comum'?'on':''}" type="button">Em comum</button><button data-tipo="eu" class="${metaTipo==='eu'?'on':''}" type="button">Só minha</button></div>`;
+  }
+  f+=`<div class="err" id="sh-msg"></div><button class="btn block" data-act="salvar" type="button">Salvar</button><button class="btn line block" data-act="fechar" type="button" style="margin-top:8px">Cancelar</button>`;
+  $('sheet-box').innerHTML=f;
+}
+async function salvarSheet(){
+  const t=tipoSheet,msg=$('sh-msg');msg.textContent='';
+  try{
+    if(t==='gasto'||t==='entrada'){
+      const valor=parseMoeda($('f-valor').value);
+      if(!valor)throw new Error('Digite um valor');
+      const nova=($('f-nova')?$('f-nova').value:'').trim();
+      const cat=t==='gasto'?(nova||catSel):'Entrada';
+      if(t==='gasto'&&!cat)throw new Error('Escolha ou crie uma categoria');
+      await CCOL('lancamentos').add({tipo:t,valor,descricao:$('f-desc').value.trim(),categoria:cat,essencial:t==='gasto'?essSel:true,data:$('f-data').value||hoje(),uid:U.uid,criadoEm:ts()});
+    }else if(t==='conta'){
+      const nome=$('f-nome').value.trim(),valor=parseMoeda($('f-valor').value);
+      const dia=Math.min(31,Math.max(1,Number($('f-dia').value)||1));
+      const total=Math.max(0,Number($('f-total').value)||0);
+      if(!nome||!valor)throw new Error('Preencha o nome e o valor');
+      await CCOL('contas').add({nome,valor,dia,totalParcelas:total,pagas:0,ultimaPagaMes:'',uid:U.uid,criadoEm:ts()});
+    }else{
+      const nome=$('f-nome').value.trim(),alvo=parseMoeda($('f-alvo').value);
+      if(!nome||!alvo)throw new Error('Preencha o nome e o valor da meta');
+      await CCOL('metas').add({nome,alvo,guardado:0,tipo:metaTipo==='comum'?'comum':U.uid,criadoEm:ts()});
+    }
+    fechaSheet();toast('Salvo ✓');
+  }catch(e){msg.textContent=e.message}
+}
+
+/* ===== ações ===== */
+async function togglePago(c){
+  const ref=CCOL('contas').doc(c.id);
+  if(c.ultimaPagaMes===MES){
+    await ref.update({ultimaPagaMes:'',pagas:Math.max(0,(c.pagas||0)-(c.totalParcelas?1:0))});
+  }else{
+    await ref.update({ultimaPagaMes:MES,pagas:(c.pagas||0)+(c.totalParcelas?1:0)});
+  }
+}
+function comprimir(file,max){
+  return new Promise((res,rej)=>{
+    const img=new Image();
+    img.onload=()=>{
+      const r=Math.min(max/img.width,max/img.height,1);
+      const c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      res(c.toDataURL('image/jpeg',0.8));
+    };
+    img.onerror=()=>rej(new Error('Imagem inválida'));
+    img.src=URL.createObjectURL(file);
+  });
+}
+
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-go],[data-m],[data-filtro],[data-pagar],[data-guardar],[data-cor],[data-del],[data-sheet],[data-aba],[data-cat],[data-ess],[data-tipo],[data-act]');
+  if(!el)return;
+  const d=el.dataset;
+  try{
+    if(d.go)return go(d.go);
+    if(d.m){MES=addMes(MES,Number(d.m));return render()}
+    if(d.filtro){filtroGasto=d.filtro;return render()}
+    if(d.sheet)return abreSheet(d.sheet);
+    if(d.aba){tipoSheet=d.aba;return renderSheet()}
+    if(d.cat){catSel=d.cat;document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('on',b.dataset.cat===catSel));return}
+    if(d.ess){essSel=d.ess==='1';document.querySelectorAll('[data-ess]').forEach(b=>b.classList.toggle('on',b.dataset.ess===d.ess));return}
+    if(d.tipo){metaTipo=d.tipo==='comum'?'comum':'eu';document.querySelectorAll('[data-tipo]').forEach(b=>b.classList.toggle('on',b.dataset.tipo===d.tipo));return}
+    if(d.del){if(confirm('Apagar este lançamento?'))await CCOL('lancamentos').doc(d.del).delete();return}
+    if(d.pagar){const c=CONTAS.find(x=>x.id===d.pagar);if(c)await togglePago(c);return}
+    if(d.guardar){
+      const inp=document.querySelector(`[data-valor="${d.guardar}"]`);
+      const v=parseMoeda(inp&&inp.value);
+      if(!v)return toast('Digite um valor');
+      await CCOL('metas').doc(d.guardar).update({guardado:firebase.firestore.FieldValue.increment(v)});
+      inp.value='';return toast('Guardado ✓');
+    }
+    if(d.cor){await db.collection('usuarios').doc(U.uid).update({cor:d.cor});await carregaMembros();return render()}
+    if(d.act==='salvar')return salvarSheet();
+    if(d.act==='fechar')return fechaSheet();
+    if(d.act==='foto')return $('pf-foto').click();
+    if(d.act==='casal-foto')return $('pf-casal').click();
+    if(d.act==='nome'){
+      const nome=$('pf-nome').value.trim();if(!nome)return toast('Digite seu nome');
+      await db.collection('usuarios').doc(U.uid).update({nome});await carregaMembros();return toast('Nome salvo ✓')
+    }
+    if(d.act==='limite'){
+      const v=parseMoeda($('pf-lim').value);
+      await db.collection('casais').doc(CID).update({limiteTrivial:v||null});return toast('Limite salvo ✓')
+    }
+    if(d.act==='copiar'){try{await navigator.clipboard.writeText(CID);toast('Código copiado ✓')}catch(_){toast(CID)}return}
+    if(d.act==='sair')return auth.signOut();
+  }catch(err){toast('Não deu certo: '+(err.message||''))}
+});
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')fechaSheet()});
+
+document.addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  try{
+    if(e.target.id==='pf-foto'){const foto=await comprimir(f,160);await db.collection('usuarios').doc(U.uid).update({foto});await carregaMembros();render();toast('Foto salva ✓')}
+    if(e.target.id==='pf-casal'){const fotoCasal=await comprimir(f,600);await db.collection('casais').doc(CID).update({fotoCasal});toast('Foto do casal salva ✓')}
+  }catch(err){toast('Não deu certo: '+err.message)}
+  finally{e.target.value=''}
+});
+</script>
+</body>
+</html>
