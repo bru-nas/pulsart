@@ -424,7 +424,9 @@ function b64(buf){var s='',a=new Uint8Array(buf),n=0x8000;for(var i=0;i<a.length
 var app=$('app'),step='intro';
 var NUM={link:1,fotos:2,sobre:3,formatos:4,video:5,dep:6,links:7,estilo:8,final:9};
 var ORDER=['link','fotos','sobre','formatos','video','dep','links','estilo','final'];
-function go(s){step=s;stopPoll();draw();window.scrollTo(0,0)}
+function track(p){try{if(DEMO||!SS||!D.slug||(DOC&&DOC.ativo===true))return Promise.resolve();return tok().then(function(t){return fsSet('pockets/'+D.slug,{passo:p,ult:Date.now()},t,{mask:true})}).catch(function(){})}catch(e){return Promise.resolve()}}
+function trackW(p){return Promise.race([track(p),new Promise(function(r){setTimeout(r,1200)})])}
+function go(s){step=s;stopPoll();draw();window.scrollTo(0,0);if(s!='intro'&&s!='login')track(s=='status'?(SAVED?'pagar':'status'):s)}
 var TMR=null;
 function startTimer(){var T=15*60*1000,end=0;try{end=+localStorage.getItem('pk_t')||0}catch(e){}if(!end||end<Date.now()-T){end=Date.now()+T;try{localStorage.setItem('pk_t',end)}catch(e){}}
   function tick(){var r=end-Date.now(),el=$('tmr');if(!el){clearInterval(TMR);return}if(r<=0){el.textContent='00:00';$('tml').textContent='Garanta a sua página agora';clearInterval(TMR);return}var m=Math.floor(r/60000),sx=Math.floor(r%60000/1000);el.textContent=(m<10?'0':'')+m+':'+(sx<10?'0':'')+sx}
@@ -496,6 +498,7 @@ function tLink(){var lock=!!SS;
  return head(1,'Seu link e senha','O nome vira o endereço da sua página. A senha é para você voltar e editar depois.')+
  '<div class="kick" style="margin:2px 0 8px">Os 4 estilos · deslize para o lado</div><div class="sc" id="sc">'+STY.map(function(x){return '<div class="sci"><div class="ph3"><iframe data-st="'+x[0]+'" title="Estilo '+x[1]+'" tabindex="-1"></iframe></div><b>'+x[1]+'</b></div>'}).join('')+'</div><p class="hint" style="margin:6px 0 14px">No final você escolhe o seu estilo e a cor, com as suas fotos e o seu vídeo.</p>'+
  '<label class="l" for="f-nome">Nome do artista</label><input type="text" id="f-nome" value="'+esc(D.nome)+'" placeholder="Ex.: João Silva" autocomplete="off" maxlength="40">'+
+ '<label class="l" for="f-zap1">Seu WhatsApp (com DDD)</label><input type="tel" id="f-zap1" inputmode="tel" value="'+esc(D.zap)+'" placeholder="(62) 99999-9999" autocomplete="tel"><div class="hint">Obrigatório. É por ele que a PULSART te ajuda a finalizar a página, e é para ele que vão os pedidos de show.</div>'+
  '<label class="l" for="f-slug">Seu link</label><input type="text" id="f-slug" value="'+esc(D.slug)+'" placeholder="joaosilva" autocomplete="off" autocapitalize="off" spellcheck="false"'+(lock?' disabled':'')+'>'+
  '<div class="hint" id="slugh">www.pulsart.com.br/<b style="color:var(--g2)">'+esc(D.slug||'seunome')+'</b>'+(lock?' · link reservado para você':'')+'</div>'+
  (lock?'':'<label class="l" for="f-senha">Senha (mínimo 6 caracteres)</label><input type="password" id="f-senha" value="'+esc(D.senha)+'" autocomplete="new-password">')+
@@ -583,7 +586,9 @@ async function criarConta(){
   }
   var ex=null;try{ex=await fsGet('pockets/'+D.slug)}catch(z){}
   if(ex){SS=null;ssSave();throw new Error(ocupado)}
-  try{await fsSet('pockets/'+D.slug,{uid:SS.uid,nome:D.nome.trim(),ativo:false},await tok(),{novo:true})}
+  try{
+    try{await fsSet('pockets/'+D.slug,{uid:SS.uid,nome:D.nome.trim(),ativo:false,zap:D.zap,passo:'link',ult:Date.now()},await tok(),{novo:true})}
+    catch(x0){if(x0&&x0.st==403)await fsSet('pockets/'+D.slug,{uid:SS.uid,nome:D.nome.trim(),ativo:false},await tok(),{novo:true});else throw x0}}
   catch(x){SS=null;ssSave();throw new Error(x&&x.st==409?'Esse link não está disponível. Escolha outro.':'Não consegui reservar esse link agora (erro '+((x&&x.st)||'rede')+'). Tente de novo.')}}
 async function salvar(){
   if(DOC&&DOC.ativo===true&&(Object.keys(DIRTY).length||VF||VDEL)&&!confirm('Você trocou fotos ou vídeo.\n\nAo salvar, as imagens e o vídeo anteriores serão apagados de vez e não dá para recuperar.\n\nQuer salvar assim mesmo?'))return;
@@ -619,10 +624,11 @@ async function pagar(){
   var b=$('pagar');b.disabled=true;b.textContent='Abrindo o pagamento...';
   try{
     if(DEMO){await new Promise(function(r){setTimeout(r,1400)});DOC=Object.assign({},DOC,{ativo:true});MEM['pockets/'+D.slug]=Object.assign(MEM['pockets/'+D.slug]||{},{ativo:true});return draw()}
+    await trackW('pagando-'+forma);
     var r=await fetch(WORKER+'/pocket/criar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idToken:await tok(),nome:nome,cpf:digits(cpf),forma:forma})});
     var j=await r.json().catch(function(){return {}});
-    if(r.ok&&j.url){try{window.top.location.href=j.url}catch(e){window.location.href=j.url}return}
-    setErr(j.mensagem||'Não consegui abrir o pagamento. Tente de novo.')
+    if(r.ok&&j.url){await trackW('foi-ao-asaas-'+forma);try{window.top.location.href=j.url}catch(e){window.location.href=j.url}return}
+    track('erro-pagamento');setErr(j.mensagem||'Não consegui abrir o pagamento. Tente de novo.')
   }catch(e){setErr('Sem conexão. Tente de novo.')}
   b.disabled=false;b.textContent='Pagar R$ '+VALOR}
 
@@ -660,6 +666,7 @@ function bind(){
       catch(e){setErr(msgAuth(e));b.disabled=false;b.textContent='Entrar'}};
     $('dl').onclick=ent;$('f-senha').onkeydown=function(e){if(e.key=='Enter')ent()}}
   if(s=='link'){[].forEach.call(app.querySelectorAll('#sc iframe'),function(f){f.srcdoc=demoPage(f.dataset.st)});
+    $('f-zap1').oninput=function(){D.zap=this.value};
     $('f-nome').oninput=function(){D.nome=this.value;if(!SS&&!D.slugTouched){D.slug=slugify(this.value);$('f-slug').value=D.slug;$('slugh').innerHTML='www.pulsart.com.br/<b style="color:var(--g2)">'+esc(D.slug||'seunome')+'</b>'}};
     $('f-slug').oninput=function(){D.slugTouched=true;D.slug=slugify(this.value);if(this.value!==D.slug)this.value=D.slug;$('slugh').innerHTML='www.pulsart.com.br/<b style="color:var(--g2)">'+esc(D.slug||'seunome')+'</b>'};
     var sn=$('f-senha');if(sn)sn.oninput=function(){D.senha=this.value}}
@@ -694,6 +701,7 @@ function bind(){
 function validate(){
   if(step=='link'){D.slug=slugify(D.slug||D.nome);
     if(D.nome.trim().length<2)return 'Escreva o nome do artista.';
+    if(digits(D.zap).length<10)return 'Digite o seu WhatsApp com DDD, por exemplo (62) 99999-9999.';
     if(D.slug.length<3)return 'O link precisa ter pelo menos 3 letras ou números.';
     if(RESERVED.indexOf(D.slug)>-1)return 'Esse nome já é usado pelo site. Escolha outro para o seu link.';
     if(!SS&&(D.senha||'').length<6)return 'A senha precisa ter pelo menos 6 caracteres.'}
