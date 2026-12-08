@@ -224,7 +224,9 @@ function addMes(m,n){const [y,mm]=m.split('-').map(Number);const d=new Date(y,mm
 
 let U=null,UD=null,CID=null,CASA=null,MES=mesAtual(),DADOS=false,SPLASH=false;
 let unsubA=[],unsubD=[];
-let LANC=[],CONTAS=[],METAS=[],MEMBROS={};
+let LANC=[],LA=[],LB=[],CONTAS=[],METAS=[],MEMBROS={},privSel=false;
+const eGrupo=()=>CASA&&(CASA.limite||2)>1;
+const comum=()=>LANC.filter(x=>!x.privado);
 let PAG='inicio',filtroGasto='todos',tipoSheet='gasto',catSel='',essSel=true,metaTipo='comum',modoAuth='log';
 
 function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>el.style.display='none',2200)}
@@ -270,7 +272,7 @@ $('g-sair').onclick=()=>auth.signOut();
 $('k-sair').onclick=()=>auth.signOut();
 
 /* ===== estado de sessão ===== */
-function limpaDados(){unsubD.forEach(f=>f());unsubD=[];DADOS=false;LANC=[];CONTAS=[];METAS=[]}
+function limpaDados(){unsubD.forEach(f=>f());unsubD=[];DADOS=false;LANC=[];LA=[];LB=[];CONTAS=[];METAS=[]}
 function limpaTudo(){unsubA.forEach(f=>f());unsubA=[];limpaDados();CASA=null;CID=null;MEMBROS={}}
 
 splash();
@@ -345,7 +347,10 @@ function ouveCasal(id){
 function ouveDados(id){
   DADOS=true;
   const c=db.collection('casais').doc(id);
-  unsubD.push(c.collection('lancamentos').onSnapshot(s=>{LANC=s.docs.map(x=>({id:x.id,...x.data()}));render()},()=>{}));
+  const junta=()=>{const m=new Map();[...LA,...LB].forEach(x=>m.set(x.id,x));LANC=[...m.values()];render()};
+  const lc=c.collection('lancamentos');
+  unsubD.push(lc.where('privado','==',false).onSnapshot(s=>{LA=s.docs.map(x=>({id:x.id,...x.data()}));junta()},()=>{}));
+  unsubD.push(lc.where('uid','==',U.uid).onSnapshot(s=>{LB=s.docs.map(x=>({id:x.id,...x.data()}));junta()},()=>{}));
   unsubD.push(c.collection('contas').onSnapshot(s=>{CONTAS=s.docs.map(x=>({id:x.id,...x.data()}));render()},()=>{}));
   unsubD.push(c.collection('metas').onSnapshot(s=>{METAS=s.docs.map(x=>({id:x.id,...x.data()}));render()},()=>{}));
 }
@@ -393,7 +398,7 @@ function pizza(dados){
 }
 function itemLanc(x){
   const m=MEMBROS[x.uid]||{},entrada=x.tipo==='entrada';
-  const sub=`${esc(m.nome||'')} · ${dataBR(x.data)}${!entrada&&x.essencial===false?' · trivial':''}`;
+  const sub=`${esc(m.nome||'')} · ${dataBR(x.data)}${!entrada&&x.essencial===false?' · trivial':''}${x.privado?' · 🔒 privado':''}`;
   return `<div class="item ${entrada?'in':''}" data-del="${x.id}"><span class="dot" style="background:${m.cor||'#ccc'}"></span><div class="t"><b>${esc(x.descricao||x.categoria||'Sem descrição')}</b><span class="muted">${sub}</span></div><div class="v ${entrada?'inn':'out'}">${entrada?'+':'−'} ${brl(x.valor)}</div></div>`
 }
 
@@ -406,7 +411,7 @@ function render(){
 function mesNav(){return `<div class="mes"><button data-m="-1" type="button">‹</button><span>${mesNome(MES)}</span><button data-m="1" type="button">›</button></div>`}
 
 function renderInicio(){
-  const L=doMes(LANC);
+  const L=doMes(comum());
   const ent=soma(L.filter(x=>x.tipo==='entrada'));
   const gasL=L.filter(x=>x.tipo==='gasto');
   const gas=soma(gasL);
@@ -419,7 +424,7 @@ function renderInicio(){
   if(lim&&trivial>=lim)aviso=`<div class="card aviso"><b>Atenção:</b> os gastos triviais do mês somam ${brl(trivial)}, acima do limite de ${brl(lim)}. Isso atrasa a meta em comum.</div>`;
   else if(!lim)aviso=`<div class="card muted">Defina um limite de gastos triviais no Perfil para receber avisos.</div>`;
   const meses=[1,2,3].map(n=>addMes(MES,-n));
-  const medias=meses.map(m=>soma(LANC.filter(x=>x.tipo==='gasto'&&x.essencial===false&&x.data.slice(0,7)===m)));
+  const medias=meses.map(m=>soma(comum().filter(x=>x.tipo==='gasto'&&x.essencial===false&&x.data.slice(0,7)===m)));
   const media=medias.reduce((a,b)=>a+b,0)/3;
   const sugestao=media>0?`<div class="card muted">Pela média dos últimos 3 meses, os triviais ficam em torno de ${brl(media)}. Sugestão de limite: ${brl(Math.round(media*0.8))} (20% abaixo da média).</div>`:'';
   const pessoas=(CASA.membros||[]).map(u=>`<div class="pessoa">${avatar(u,64)}<span>${esc((MEMBROS[u]||{}).nome||'')}</span></div>`).join('');
@@ -450,9 +455,9 @@ function renderGastos(){
   let L=doMes(LANC).filter(x=>x.tipo==='gasto').sort((a,b)=>b.data.localeCompare(a.data));
   if(filtroGasto==='essencial')L=L.filter(x=>x.essencial!==false);
   if(filtroGasto==='trivial')L=L.filter(x=>x.essencial===false);
-  const tot=soma(L);
+  const tot=soma(L.filter(x=>!x.privado)),totP=soma(L.filter(x=>x.privado));
   $('pg-gastos').innerHTML=`
-    <div class="top"><h1>Gastos</h1><p class="muted">${brl(tot)} neste filtro</p></div>
+    <div class="top"><h1>Gastos</h1><p class="muted">${brl(tot)} neste filtro${totP?` · + ${brl(totP)} privados seus`:''}</p></div>
     <div class="wrap">
       ${mesNav()}
       <div class="chips">
@@ -466,9 +471,10 @@ function renderGastos(){
 
 function renderEntradas(){
   const L=doMes(LANC).filter(x=>x.tipo==='entrada').sort((a,b)=>b.data.localeCompare(a.data));
-  const porPessoa=(CASA.membros||[]).map(u=>`<div class="linha"><span>${esc((MEMBROS[u]||{}).nome||'')}</span><b class="inn">${brl(soma(L.filter(x=>x.uid===u)))}</b></div>`).join('');
+  const Lc=L.filter(x=>!x.privado),totP=soma(L.filter(x=>x.privado));
+  const porPessoa=(CASA.membros||[]).map(u=>`<div class="linha"><span>${esc((MEMBROS[u]||{}).nome||'')}</span><b class="inn">${brl(soma(Lc.filter(x=>x.uid===u)))}</b></div>`).join('');
   $('pg-entradas').innerHTML=`
-    <div class="top"><h1>Entradas</h1><p class="muted">${brl(soma(L))} neste mês</p></div>
+    <div class="top"><h1>Entradas</h1><p class="muted">${brl(soma(Lc))} neste mês${totP?` · + ${brl(totP)} privados seus`:''}</p></div>
     <div class="wrap">
       ${mesNav()}
       <div class="card"><h2>Por pessoa</h2>${porPessoa}</div>
@@ -544,6 +550,7 @@ function renderSheet(){
     f+=`<input class="input" id="f-valor" inputmode="decimal" placeholder="Valor, ex.: 25,90">`;
     f+=`<input class="input" id="f-desc" placeholder="${t==='gasto'?'O que foi comprado?':'De onde veio?'}">`;
     f+=`<input class="input" id="f-data" type="date" value="${hoje()}">`;
+    if(eGrupo())f+=`<div class="seg"><button data-priv="0" class="${!privSel?'on':''}" type="button">Compartilhado</button><button data-priv="1" class="${privSel?'on':''}" type="button">🔒 Privado (só eu vejo)</button></div>`;
     if(t==='gasto'){
       f+=`<p class="muted" style="margin-bottom:6px">Categoria</p><div class="chips">${catsAll().map(c=>`<button class="chip ${c===catSel?'on':''}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`).join('')}</div>`;
       f+=`<input class="input" id="f-nova" placeholder="Outra categoria (opcional)">`;
@@ -571,7 +578,7 @@ async function salvarSheet(){
       const nova=($('f-nova')?$('f-nova').value:'').trim();
       const cat=t==='gasto'?(nova||catSel):'Entrada';
       if(t==='gasto'&&!cat)throw new Error('Escolha ou crie uma categoria');
-      await CCOL('lancamentos').add({tipo:t,valor,descricao:$('f-desc').value.trim(),categoria:cat,essencial:t==='gasto'?essSel:true,data:$('f-data').value||hoje(),uid:U.uid,criadoEm:ts()});
+      await CCOL('lancamentos').add({tipo:t,valor,descricao:$('f-desc').value.trim(),categoria:cat,essencial:t==='gasto'?essSel:true,privado:eGrupo()?privSel:false,data:$('f-data').value||hoje(),uid:U.uid,criadoEm:ts()});privSel=false;
     }else if(t==='conta'){
       const nome=$('f-nome').value.trim(),valor=parseMoeda($('f-valor').value);
       const dia=Math.min(31,Math.max(1,Number($('f-dia').value)||1));
@@ -611,16 +618,17 @@ function comprimir(file,max){
 }
 
 document.addEventListener('click',async e=>{
-  const el=e.target.closest('[data-go],[data-m],[data-filtro],[data-pagar],[data-guardar],[data-cor],[data-paleta],[data-del],[data-sheet],[data-aba],[data-cat],[data-ess],[data-tipo],[data-act]');
+  const el=e.target.closest('[data-go],[data-m],[data-filtro],[data-pagar],[data-guardar],[data-cor],[data-paleta],[data-del],[data-sheet],[data-aba],[data-cat],[data-ess],[data-priv],[data-tipo],[data-act]');
   if(!el)return;
   const d=el.dataset;
   try{
     if(d.go)return go(d.go);
     if(d.m){MES=addMes(MES,Number(d.m));return render()}
     if(d.filtro){filtroGasto=d.filtro;return render()}
-    if(d.sheet)return abreSheet(d.sheet);
+    if(d.sheet){privSel=false;return abreSheet(d.sheet)}
     if(d.aba){tipoSheet=d.aba;return renderSheet()}
     if(d.cat){catSel=d.cat;document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('on',b.dataset.cat===catSel));return}
+    if(d.priv){privSel=d.priv==='1';document.querySelectorAll('[data-priv]').forEach(b=>b.classList.toggle('on',b.dataset.priv===d.priv));return}
     if(d.ess){essSel=d.ess==='1';document.querySelectorAll('[data-ess]').forEach(b=>b.classList.toggle('on',b.dataset.ess===d.ess));return}
     if(d.tipo){metaTipo=d.tipo==='comum'?'comum':'eu';document.querySelectorAll('[data-tipo]').forEach(b=>b.classList.toggle('on',b.dataset.tipo===d.tipo));return}
     if(d.del){if(confirm('Apagar este lançamento?'))await CCOL('lancamentos').doc(d.del).delete();return}
