@@ -452,6 +452,7 @@ function renderInicio(){
       </div>
       ${aviso}
       <div class="card"><h2>Gastos por categoria</h2>${pizza(Object.entries(cats))}</div>
+      <div class="card"><h2>Essencial x Trivial</h2>${(()=>{const ess=gas-trivial+contasTot,tot=ess+trivial;if(!tot)return '<p class="muted">Sem gastos neste mês.</p>';const pe=Math.round(ess/tot*100),pt=100-pe;return `<div class="linha"><b>Essencial (inclui contas fixas)</b><span>${brl(ess)} · ${pe}%</span></div><div class="bar"><i style="width:${pe}%"></i></div><div class="linha" style="margin-top:10px"><b>Trivial</b><span>${brl(trivial)} · ${pt}%</span></div><div class="bar"><i style="width:${pt}%;background:var(--coral)"></i></div>`})()}</div>
       ${sugestao}
       <div class="card"><h2>Metas em comum</h2>${metasComuns}<button class="btn line mini" data-go="metas" type="button">Ver metas</button></div>
       <div class="card"><h2>Contas fixas</h2><p class="muted" style="margin-bottom:10px">Compromisso mensal: ${brl(soma(CONTAS.filter(c=>!(c.totalParcelas&&c.pagas>=c.totalParcelas))))}</p><button class="btn line mini" data-go="contas" type="button">Ver contas</button></div>
