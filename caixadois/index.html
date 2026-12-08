@@ -525,7 +525,7 @@ function renderContas(){
     </div>`;
 }
 
-function rendaMeta(m){const L=doMes(LANC).filter(x=>x.tipo==='entrada');return m.tipo==='comum'?soma(L.filter(x=>!x.privado)):soma(L.filter(x=>x.uid===m.tipo))}
+function rendaMeta(m){const L=doMes(LANC).filter(x=>x.tipo==='entrada');return m.tipo==='comum'?soma(L.filter(x=>!x.privado)):soma(L.filter(x=>x.uid===m.tipo&&x.privado))}
 function renderMetas(){
   const visiveis=METAS.filter(m=>m.tipo==='comum'||m.tipo===U.uid);
   const bloco=m=>{const p=m.alvo?Math.min(100,Math.round(m.guardado/m.alvo*100)):0;const est=ESTILOS[m.estilo||'moderado'],falta=Math.max(0,m.alvo-m.guardado),renda=rendaMeta(m),sugest=Math.round(renda*est.pct),meses=sugest>0&&falta>0?Math.ceil(falta/sugest):0;return `<div class="card"><div class="linha"><b>${esc(m.nome)}</b><span class="tag">${m.tipo==='comum'?'Em comum':'Minha'}</span></div>
