@@ -228,6 +228,8 @@ let unsubA=[],unsubD=[];
 let LANC=[],LA=[],LB=[],CONTAS=[],METAS=[],MEMBROS={},privSel=false;
 const eGrupo=()=>CASA&&(CASA.limite||2)>1;
 const comum=()=>LANC.filter(x=>!x.privado);
+const ESTILOS={tranquilo:{nome:'Tranquilo',pct:0.05},moderado:{nome:'Moderado',pct:0.10},pesadao:{nome:'Pesadão',pct:0.20}};
+let estiloSel='moderado';
 let PAG='inicio',filtroGasto='todos',tipoSheet='gasto',catSel='',essSel=true,metaTipo='comum',modoAuth='log';
 
 function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>el.style.display='none',2200)}
@@ -521,10 +523,13 @@ function renderContas(){
     </div>`;
 }
 
+function rendaMeta(m){const L=doMes(LANC).filter(x=>x.tipo==='entrada');return m.tipo==='comum'?soma(L.filter(x=>!x.privado)):soma(L.filter(x=>x.uid===m.tipo))}
 function renderMetas(){
   const visiveis=METAS.filter(m=>m.tipo==='comum'||m.tipo===U.uid);
-  const bloco=m=>{const p=m.alvo?Math.min(100,Math.round(m.guardado/m.alvo*100)):0;return `<div class="card"><div class="linha"><b>${esc(m.nome)}</b><span class="tag">${m.tipo==='comum'?'Em comum':'Minha'}</span></div>
+  const bloco=m=>{const p=m.alvo?Math.min(100,Math.round(m.guardado/m.alvo*100)):0;const est=ESTILOS[m.estilo||'moderado'],falta=Math.max(0,m.alvo-m.guardado),renda=rendaMeta(m),sugest=Math.round(renda*est.pct),meses=sugest>0&&falta>0?Math.ceil(falta/sugest):0;return `<div class="card"><div class="linha"><b>${esc(m.nome)}</b><span class="tag">${m.tipo==='comum'?'Em comum':'Minha'}</span></div>
     <div class="muted">${brl(m.guardado)} de ${brl(m.alvo)}</div><div class="bar"><i style="width:${p}%"></i></div>
+    <div class="muted">Estilo ${est.nome}: guardar ${brl(sugest)} por mês (${Math.round(est.pct*100)}% de ${brl(renda)})</div>
+    <div class="muted">${falta===0?'Meta concluída':`Faltam ${brl(falta)}${meses?` · previsão de ${meses} ${meses===1?'mês':'meses'}`:''}`}</div>
     <div class="chips" style="margin:8px 0 0;flex-wrap:nowrap"><input class="input" style="margin:0" inputmode="decimal" data-valor="${m.id}" placeholder="Quanto guardou?"><button class="btn mini" data-guardar="${m.id}" type="button">Guardar</button></div></div>`};
   $('pg-metas').innerHTML=`
     <div class="top"><h1>Metas</h1><p class="muted">Em comum e individuais</p></div>
@@ -585,6 +590,7 @@ function renderSheet(){
     f+=`<input class="input" id="f-nome" placeholder="Nome da meta, ex.: Reserva de emergência">`;
     f+=`<input class="input" id="f-alvo" inputmode="decimal" placeholder="Valor da meta">`;
     f+=`<div class="seg"><button data-tipo="comum" class="${metaTipo==='comum'?'on':''}" type="button">Em comum</button><button data-tipo="eu" class="${metaTipo==='eu'?'on':''}" type="button">Só minha</button></div>`;
+    f+=`<p class="muted" style="margin:10px 0 4px">Estilo de poupança (% da renda do mês)</p><div class="seg">${Object.entries(ESTILOS).map(([k,v])=>`<button data-estilo="${k}" class="${estiloSel===k?'on':''}" type="button">${v.nome} ${Math.round(v.pct*100)}%</button>`).join('')}</div>`;
   }
   f+=`<div class="err" id="sh-msg"></div><button class="btn block" data-act="salvar" type="button">Salvar</button><button class="btn line block" data-act="fechar" type="button" style="margin-top:8px">Cancelar</button>`;
   $('sheet-box').innerHTML=f;
@@ -608,7 +614,7 @@ async function salvarSheet(){
     }else{
       const nome=$('f-nome').value.trim(),alvo=parseMoeda($('f-alvo').value);
       if(!nome||!alvo)throw new Error('Preencha o nome e o valor da meta');
-      await CCOL('metas').add({nome,alvo,guardado:0,tipo:metaTipo==='comum'?'comum':U.uid,criadoEm:ts()});
+      await CCOL('metas').add({nome,alvo,guardado:0,tipo:metaTipo==='comum'?'comum':U.uid,estilo:estiloSel,criadoEm:ts()});estiloSel='moderado';
     }
     fechaSheet();toast('Salvo ✓');
   }catch(e){msg.textContent=e.message}
@@ -638,7 +644,7 @@ function comprimir(file,max){
 }
 
 document.addEventListener('click',async e=>{
-  const el=e.target.closest('[data-go],[data-m],[data-filtro],[data-pagar],[data-guardar],[data-cor],[data-paleta],[data-del],[data-delconta],[data-sheet],[data-aba],[data-cat],[data-ess],[data-priv],[data-tipo],[data-act]');
+  const el=e.target.closest('[data-go],[data-m],[data-filtro],[data-pagar],[data-guardar],[data-cor],[data-paleta],[data-del],[data-delconta],[data-sheet],[data-aba],[data-cat],[data-ess],[data-priv],[data-tipo],[data-estilo],[data-act]');
   if(!el)return;
   const d=el.dataset;
   try{
@@ -650,6 +656,7 @@ document.addEventListener('click',async e=>{
     if(d.cat){catSel=d.cat;document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('on',b.dataset.cat===catSel));return}
     if(d.priv){privSel=d.priv==='1';document.querySelectorAll('[data-priv]').forEach(b=>b.classList.toggle('on',b.dataset.priv===d.priv));return}
     if(d.ess){essSel=d.ess==='1';document.querySelectorAll('[data-ess]').forEach(b=>b.classList.toggle('on',b.dataset.ess===d.ess));return}
+    if(d.estilo){estiloSel=d.estilo;document.querySelectorAll('[data-estilo]').forEach(b=>b.classList.toggle('on',b.dataset.estilo===d.estilo));return}
     if(d.tipo){metaTipo=d.tipo==='comum'?'comum':'eu';document.querySelectorAll('[data-tipo]').forEach(b=>b.classList.toggle('on',b.dataset.tipo===d.tipo));return}
     if(d.del){if(confirm('Apagar este lançamento?'))await CCOL('lancamentos').doc(d.del).delete();return}
     if(d.delconta){if(confirm('Excluir esta conta fixa?'))await CCOL('contas').doc(d.delconta).delete();return}
