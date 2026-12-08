@@ -141,7 +141,7 @@ body{font-family:Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;bac
   <section id="s-casal" class="hide">
     <div class="top"><h1>Vamos começar</h1><p class="muted">Crie o casal ou entre no que já existe</p></div>
     <div class="wrap">
-      <div class="card"><h2>Criar um casal novo</h2><input class="input" id="k-nome" placeholder="Nome do casal"><button class="btn block" id="k-criar" type="button">Criar</button></div>
+      <div class="card"><h2>Criar um casal novo</h2><select class="input" id="k-tipo"><option value="2">Casal (2 pessoas)</option><option value="1">Sozinho(a)</option><option value="6">Família (até 6 pessoas)</option></select><input class="input" id="k-nome" placeholder="Nome do casal"><button class="btn block" id="k-criar" type="button">Criar</button></div>
       <div class="card"><h2>Entrar em um casal</h2><p class="muted" style="margin-bottom:10px">Peça à outra pessoa o código que aparece no perfil dela.</p><input class="input" id="k-cod" placeholder="Código do casal"><button class="btn sec block" id="k-entrar" type="button">Entrar</button></div>
       <div class="err" id="k-err"></div>
       <button class="btn line block" id="k-sair" type="button">Sair</button>
@@ -293,12 +293,12 @@ auth.onAuthStateChanged(async u=>{
 
 /* ===== criar ou entrar em casal ===== */
 $('k-criar').onclick=async()=>{
-  const nome=$('k-nome').value.trim(),b=$('k-criar');
+  const nome=$('k-nome').value.trim(),b=$('k-criar'),limite=parseInt($('k-tipo').value)||2;
   if(!nome){$('k-err').textContent='Digite o nome do casal';return}
   b.disabled=true;$('k-err').textContent='';
   try{
     const ref=db.collection('casais').doc();
-    await comTempo(ref.set({nome,membros:[U.uid],status:'bloqueada',limiteTrivial:null,fotoCasal:'',criadoEm:ts()}));
+    await comTempo(ref.set({nome,membros:[U.uid],status:'bloqueada',limite,limiteTrivial:null,fotoCasal:'',criadoEm:ts()}));
     await comTempo(db.collection('usuarios').doc(U.uid).set({casalId:ref.id},{merge:true}));
     UD.casalId=ref.id;ouveCasal(ref.id);
   }catch(e){$('k-err').textContent='Não deu certo: '+e.message}
@@ -314,7 +314,7 @@ $('k-entrar').onclick=async()=>{
     if(!d.exists)throw new Error('Código não encontrado');
     const mem=d.data().membros||[];
     if(!mem.includes(U.uid)){
-      if(mem.length>=2)throw new Error('Este casal já está completo');
+      if(mem.length>=(d.data().limite||2))throw new Error('Este casal já está completo');
       await cref.update({membros:[...mem,U.uid]});
     }
     await db.collection('usuarios').doc(U.uid).set({casalId:id},{merge:true});
