@@ -397,7 +397,24 @@ function pizza(dados){
   dados.forEach((d,i)=>{leg+=`<div class="leg"><i style="background:${CORES_GRAF[i%CORES_GRAF.length]}"></i>${esc(d[0])} <b>${Math.round(d[1]/tot*100)}%</b></div>`});
   return `<div class="pz"><svg viewBox="0 0 120 120">${paths}<circle cx="60" cy="60" r="26" fill="#fff"/></svg><div>${leg}</div></div>`
 }
-function contasMes(){return CONTAS.filter(c=>c.ultimaPagaMes===MES||!(c.totalParcelas&&c.pagas>=c.totalParcelas))}
+function contasMes(){
+  const at=mesAtual(),dia=new Date().getDate();
+  return CONTAS.filter(c=>{
+    const pago=c.ultimaPagaMes===MES;
+    if(pago)return true;
+    if(c.totalParcelas&&c.pagas>=c.totalParcelas)return false;
+    if(MES<at)return true;
+    if(MES===at)return Number(c.dia)<=dia;
+    return false;
+  })
+}
+function lembretes(){
+  if(MES!==mesAtual())return '';
+  const dia=new Date().getDate();
+  const L=CONTAS.filter(c=>c.ultimaPagaMes!==MES&&!(c.totalParcelas&&c.pagas>=c.totalParcelas)&&Number(c.dia)-dia<=3).sort((a,b)=>a.dia-b.dia);
+  if(!L.length)return '';
+  return `<div class="card aviso"><b>Lembrete de contas</b>${L.map(c=>{const d=Number(c.dia)-dia;const q=d<0?`atrasada (venceu dia ${c.dia})`:d===0?'vence hoje':d===1?'vence amanhã':`vence dia ${c.dia}`;return `<div class="linha" style="margin-top:6px"><span>${esc(c.nome)} · ${q}</span><b>${brl(c.valor)}</b></div>`}).join('')}<button class="btn line mini" data-go="contas" type="button" style="margin-top:8px">Ver contas</button></div>`
+}
 function itemConta(c){
   const pago=c.ultimaPagaMes===MES;
   const parc=c.totalParcelas?` · ${c.pagas}/${c.totalParcelas} parcelas`:'';
@@ -451,6 +468,7 @@ function renderInicio(){
         <div class="linha"><span>Gastos</span><b class="out">${brl(gas)}</b></div>
         <div class="linha"><span>Contas fixas</span><b class="out">${brl(contasTot)}</b></div>
       </div>
+      ${lembretes()}
       ${aviso}
       <div class="card"><h2>Gastos por categoria</h2>${pizza(Object.entries(cats))}</div>
       <div class="card"><h2>Essencial x Trivial</h2>${(()=>{const ess=gas-trivial+contasTot,tot=ess+trivial;if(!tot)return '<p class="muted">Sem gastos neste mês.</p>';const pe=Math.round(ess/tot*100),pt=100-pe;return `<div class="linha"><b>Essencial (inclui contas fixas)</b><span>${brl(ess)} · ${pe}%</span></div><div class="bar"><i style="width:${pe}%"></i></div><div class="linha" style="margin-top:10px"><b>Trivial</b><span>${brl(trivial)} · ${pt}%</span></div><div class="bar"><i style="width:${pt}%;background:var(--coral)"></i></div>`})()}</div>
