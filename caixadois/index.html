@@ -310,8 +310,13 @@ $('k-entrar').onclick=async()=>{
   b.disabled=true;$('k-err').textContent='';
   try{
     const cref=db.collection('casais').doc(id);
-    try{await cref.update({membros:firebase.firestore.FieldValue.arrayUnion(U.uid)})}
-    catch(e){const d=await cref.get().catch(()=>null);if(!d||!d.exists||!((d.data().membros)||[]).includes(U.uid))throw e}
+    const d=await cref.get();
+    if(!d.exists)throw new Error('Código não encontrado');
+    const mem=d.data().membros||[];
+    if(!mem.includes(U.uid)){
+      if(mem.length>=2)throw new Error('Este casal já está completo');
+      await cref.update({membros:[...mem,U.uid]});
+    }
     await db.collection('usuarios').doc(U.uid).set({casalId:id},{merge:true});
     UD.casalId=id;ouveCasal(id);
   }catch(e){$('k-err').textContent='Não deu certo: '+(e.code||'')+' '+(e.message||'')}
