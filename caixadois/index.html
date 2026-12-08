@@ -115,6 +115,7 @@ body.app{background-size:640px auto}
   .sheet .box{max-width:560px;border-radius:22px;margin-bottom:40px}
   #toast{bottom:40px}
 }
+.xdel{border:0;background:transparent;font-size:1.1rem;padding:6px 8px;margin-left:6px;cursor:pointer;flex:none}
 </style>
 </head>
 <body>
@@ -400,12 +401,12 @@ function contasMes(){return CONTAS.filter(c=>c.ultimaPagaMes===MES||!(c.totalPar
 function itemConta(c){
   const pago=c.ultimaPagaMes===MES;
   const parc=c.totalParcelas?` · ${c.pagas}/${c.totalParcelas} parcelas`:'';
-  return `<div class="item" data-go="contas"><span class="dot" style="background:var(--coral)"></span><div class="t"><b>${esc(c.nome)}</b><span class="muted">Conta fixa · ${pago?'paga':'vence dia '+c.dia}${parc}</span></div><div class="v out">− ${brl(c.valor)}</div></div>`
+  return `<div class="item"><span class="dot" style="background:var(--coral)"></span><div class="t"><b>${esc(c.nome)}</b><span class="muted">Conta fixa · ${pago?'paga':'vence dia '+c.dia}${parc}</span></div><div class="v out">− ${brl(c.valor)}</div><button class="xdel" data-delconta="${c.id}" type="button" aria-label="Excluir conta">🗑</button></div>`
 }
 function itemLanc(x){
   const m=MEMBROS[x.uid]||{},entrada=x.tipo==='entrada';
   const sub=`${esc(m.nome||'')} · ${dataBR(x.data)}${!entrada&&x.essencial===false?' · trivial':''}${x.privado?' · 🔒 privado':''}`;
-  return `<div class="item ${entrada?'in':''}" data-del="${x.id}"><span class="dot" style="background:${m.cor||'#ccc'}"></span><div class="t"><b>${esc(x.descricao||x.categoria||'Sem descrição')}</b><span class="muted">${sub}</span></div><div class="v ${entrada?'inn':'out'}">${entrada?'+':'−'} ${brl(x.valor)}</div></div>`
+  return `<div class="item ${entrada?'in':''}"><span class="dot" style="background:${m.cor||'#ccc'}"></span><div class="t"><b>${esc(x.descricao||x.categoria||'Sem descrição')}</b><span class="muted">${sub}</span></div><div class="v ${entrada?'inn':'out'}">${entrada?'+':'−'} ${brl(x.valor)}</div><button class="xdel" data-del="${x.id}" type="button" aria-label="Excluir">🗑</button></div>`
 }
 
 /* ===== render ===== */
@@ -500,7 +501,8 @@ function renderContas(){
     let tag=pago?'<span class="tag ok">Paga</span>':(ehMesAtual&&c.dia<hojeDia?'<span class="tag atraso">Atrasada</span>':`<span class="tag">Vence dia ${c.dia}</span>`);
     const parc=c.totalParcelas?` · ${c.pagas}/${c.totalParcelas} pagas`:'';
     return `<div class="card"><div class="linha"><div><b>${esc(c.nome)}</b><div class="muted">${brl(c.valor)}${parc}</div></div>${tag}</div>
-      <button class="pagar ${pago?'feito':''}" data-pagar="${c.id}" type="button">${pago?'Desmarcar pagamento':'Marcar como paga'}</button></div>`
+      <button class="pagar ${pago?'feito':''}" data-pagar="${c.id}" type="button">${pago?'Desmarcar pagamento':'Marcar como paga'}</button>
+      <button class="pagar" data-delconta="${c.id}" type="button" style="margin-top:6px;color:var(--red)">Excluir conta</button></div>`
   }).join('');
   $('pg-contas').innerHTML=`
     <div class="top"><h1>Contas fixas</h1><p class="muted">Compromisso mensal: ${brl(soma(ativas))}</p></div>
@@ -628,7 +630,7 @@ function comprimir(file,max){
 }
 
 document.addEventListener('click',async e=>{
-  const el=e.target.closest('[data-go],[data-m],[data-filtro],[data-pagar],[data-guardar],[data-cor],[data-paleta],[data-del],[data-sheet],[data-aba],[data-cat],[data-ess],[data-priv],[data-tipo],[data-act]');
+  const el=e.target.closest('[data-go],[data-m],[data-filtro],[data-pagar],[data-guardar],[data-cor],[data-paleta],[data-del],[data-delconta],[data-sheet],[data-aba],[data-cat],[data-ess],[data-priv],[data-tipo],[data-act]');
   if(!el)return;
   const d=el.dataset;
   try{
@@ -642,6 +644,7 @@ document.addEventListener('click',async e=>{
     if(d.ess){essSel=d.ess==='1';document.querySelectorAll('[data-ess]').forEach(b=>b.classList.toggle('on',b.dataset.ess===d.ess));return}
     if(d.tipo){metaTipo=d.tipo==='comum'?'comum':'eu';document.querySelectorAll('[data-tipo]').forEach(b=>b.classList.toggle('on',b.dataset.tipo===d.tipo));return}
     if(d.del){if(confirm('Apagar este lançamento?'))await CCOL('lancamentos').doc(d.del).delete();return}
+    if(d.delconta){if(confirm('Excluir esta conta fixa?'))await CCOL('contas').doc(d.delconta).delete();return}
     if(d.pagar){const c=CONTAS.find(x=>x.id===d.pagar);if(c)await togglePago(c);return}
     if(d.guardar){
       const inp=document.querySelector(`[data-valor="${d.guardar}"]`);
