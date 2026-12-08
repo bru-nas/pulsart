@@ -399,18 +399,20 @@ function pizza(dados){
   dados.forEach((d,i)=>{leg+=`<div class="leg"><i style="background:${CORES_GRAF[i%CORES_GRAF.length]}"></i>${esc(d[0])} <b>${Math.round(d[1]/tot*100)}%</b></div>`});
   return `<div class="pz"><svg viewBox="0 0 120 120">${paths}<circle cx="60" cy="60" r="26" fill="#fff"/></svg><div>${leg}</div></div>`
 }
-function contasMes(){return CONTAS.filter(c=>c.ultimaPagaMes===MES)}
+function contasMes(){return CONTAS.filter(c=>!c.privado&&c.ultimaPagaMes===MES)}
+function contasPrivMes(){return CONTAS.filter(c=>c.privado&&c.uid===U.uid&&c.ultimaPagaMes===MES)}
+const contaVisivel=c=>!c.privado||c.uid===U.uid;
 function lembretes(){
   if(MES!==mesAtual())return '';
   const dia=new Date().getDate();
-  const L=CONTAS.filter(c=>c.ultimaPagaMes!==MES&&!(c.totalParcelas&&c.pagas>=c.totalParcelas)&&Number(c.dia)-dia<=3).sort((a,b)=>a.dia-b.dia);
+  const L=CONTAS.filter(c=>contaVisivel(c)&&c.ultimaPagaMes!==MES&&!(c.totalParcelas&&c.pagas>=c.totalParcelas)&&Number(c.dia)-dia<=3).sort((a,b)=>a.dia-b.dia);
   if(!L.length)return '';
   return `<div class="card aviso"><b>Lembrete de contas</b>${L.map(c=>{const d=Number(c.dia)-dia;const q=d<0?`atrasada (venceu dia ${c.dia})`:d===0?'vence hoje':d===1?'vence amanhã':`vence dia ${c.dia}`;return `<div class="linha" style="margin-top:6px"><span>${esc(c.nome)} · ${q}</span><b>${brl(c.valor)}</b></div>`}).join('')}<button class="btn line mini" data-go="contas" type="button" style="margin-top:8px">Ver contas</button></div>`
 }
 function itemConta(c){
   const pago=c.ultimaPagaMes===MES;
   const parc=c.totalParcelas?` · ${c.pagas}/${c.totalParcelas} parcelas`:'';
-  return `<div class="item"><span class="dot" style="background:var(--coral)"></span><div class="t"><b>${esc(c.nome)}</b><span class="muted">Conta fixa · ${pago?'paga':'vence dia '+c.dia}${parc}</span></div><div class="v out">− ${brl(c.valor)}</div><button class="xdel" data-delconta="${c.id}" type="button" aria-label="Excluir conta">🗑</button></div>`
+  return `<div class="item"><span class="dot" style="background:var(--coral)"></span><div class="t"><b>${esc(c.nome)}</b><span class="muted">Conta fixa${c.privado?' 🔒':''} · ${pago?'paga':'vence dia '+c.dia}${parc}</span></div><div class="v out">− ${brl(c.valor)}</div><button class="xdel" data-delconta="${c.id}" type="button" aria-label="Excluir conta">🗑</button></div>`
 }
 function itemLanc(x){
   const m=MEMBROS[x.uid]||{},entrada=x.tipo==='entrada';
@@ -431,7 +433,7 @@ function renderInicio(){
   const ent=soma(L.filter(x=>x.tipo==='entrada'));
   const gasL=L.filter(x=>x.tipo==='gasto');
   const gas=soma(gasL);
-  const mine=doMes(LANC).filter(x=>x.privado&&x.uid===U.uid),pEnt=soma(mine.filter(x=>x.tipo==='entrada')),pGas=soma(mine.filter(x=>x.tipo==='gasto'));
+  const mine=doMes(LANC).filter(x=>x.privado&&x.uid===U.uid),pEnt=soma(mine.filter(x=>x.tipo==='entrada')),pGas=soma(mine.filter(x=>x.tipo==='gasto'))+soma(contasPrivMes());
   const CM=contasMes(),contasTot=soma(CM);
   const saldo=ent-gas-contasTot;
   const cats={};gasL.forEach(x=>{cats[x.categoria]=(cats[x.categoria]||0)+Number(x.valor)});
@@ -468,7 +470,7 @@ function renderInicio(){
       <div class="card"><h2>Essencial x Trivial</h2>${(()=>{const ess=gas-trivial+contasTot,tot=ess+trivial;if(!tot)return '<p class="muted">Sem gastos neste mês.</p>';const pe=Math.round(ess/tot*100),pt=100-pe;return `<div class="linha"><b>Essencial (inclui contas fixas)</b><span>${brl(ess)} · ${pe}%</span></div><div class="bar"><i style="width:${pe}%"></i></div><div class="linha" style="margin-top:10px"><b>Trivial</b><span>${brl(trivial)} · ${pt}%</span></div><div class="bar"><i style="width:${pt}%;background:var(--coral)"></i></div>`})()}</div>
       ${sugestao}
       <div class="card"><h2>Metas em comum</h2>${metasComuns}<button class="btn line mini" data-go="metas" type="button">Ver metas</button></div>
-      <div class="card"><h2>Contas fixas</h2><p class="muted" style="margin-bottom:10px">Compromisso mensal: ${brl(soma(CONTAS.filter(c=>!(c.totalParcelas&&c.pagas>=c.totalParcelas))))}</p><button class="btn line mini" data-go="contas" type="button">Ver contas</button></div>
+      <div class="card"><h2>Contas fixas</h2><p class="muted" style="margin-bottom:10px">Compromisso mensal: ${brl(soma(CONTAS.filter(c=>!c.privado&&!(c.totalParcelas&&c.pagas>=c.totalParcelas))))}</p><button class="btn line mini" data-go="contas" type="button">Ver contas</button></div>
     </div>`;
 }
 
@@ -476,9 +478,9 @@ function renderGastos(){
   let L=doMes(LANC).filter(x=>x.tipo==='gasto').sort((a,b)=>b.data.localeCompare(a.data));
   if(filtroGasto==='essencial')L=L.filter(x=>x.essencial!==false);
   if(filtroGasto==='trivial')L=L.filter(x=>x.essencial===false);
-  let CF=contasMes();
-  if(filtroGasto==='trivial')CF=[];
-  const tot=soma(L.filter(x=>!x.privado))+soma(CF),totP=soma(L.filter(x=>x.privado));
+  let CF=contasMes(),CP=contasPrivMes();
+  if(filtroGasto==='trivial'){CF=[];CP=[]}
+  const tot=soma(L.filter(x=>!x.privado))+soma(CF),totP=soma(L.filter(x=>x.privado))+soma(CP);
   $('pg-gastos').innerHTML=`
     <div class="top"><h1>Gastos</h1><p class="muted">${brl(tot)} neste filtro${totP?` · + ${brl(totP)} privados seus`:''}</p></div>
     <div class="wrap">
@@ -488,7 +490,7 @@ function renderGastos(){
         <button class="chip ${filtroGasto==='essencial'?'on':''}" data-filtro="essencial" type="button">Essencial</button>
         <button class="chip ${filtroGasto==='trivial'?'on':''}" data-filtro="trivial" type="button">Trivial</button>
       </div>
-      ${CF.map(itemConta).join('')+L.map(itemLanc).join('')||'<p class="muted">Nenhum gasto neste mês.</p>'}
+      ${CF.concat(CP).map(itemConta).join('')+L.map(itemLanc).join('')||'<p class="muted">Nenhum gasto neste mês.</p>'}
     </div>`;
 }
 
@@ -506,13 +508,13 @@ function renderEntradas(){
 }
 
 function renderContas(){
-  const ativas=CONTAS.filter(c=>!(c.totalParcelas&&c.pagas>=c.totalParcelas)).sort((a,b)=>a.dia-b.dia);
+  const ativas=CONTAS.filter(c=>contaVisivel(c)&&!(c.totalParcelas&&c.pagas>=c.totalParcelas)).sort((a,b)=>a.dia-b.dia);
   const hojeDia=new Date().getDate(),ehMesAtual=MES===mesAtual();
   const lista=ativas.map(c=>{
     const pago=c.ultimaPagaMes===MES;
     let tag=pago?'<span class="tag ok">Paga</span>':(ehMesAtual&&c.dia<hojeDia?'<span class="tag atraso">Atrasada</span>':`<span class="tag">Vence dia ${c.dia}</span>`);
     const parc=c.totalParcelas?` · ${c.pagas}/${c.totalParcelas} pagas`:'';
-    return `<div class="card"><div class="linha"><div><b>${esc(c.nome)}</b><div class="muted">${brl(c.valor)}${parc}</div></div>${tag}</div>
+    return `<div class="card"><div class="linha"><div><b>${esc(c.nome)}${c.privado?' 🔒':''}</b><div class="muted">${brl(c.valor)}${parc}${c.privado?' · privado (só você vê)':''}</div></div>${tag}</div>
       <button class="pagar ${pago?'feito':''}" data-pagar="${c.id}" type="button">${pago?'Desmarcar pagamento':'Marcar como paga'}</button>
       <button class="pagar" data-delconta="${c.id}" type="button" style="margin-top:6px;color:var(--red)">Excluir conta</button></div>`
   }).join('');
@@ -589,6 +591,7 @@ function renderSheet(){
     f+=`<input class="input" id="f-valor" inputmode="decimal" placeholder="Valor mensal">`;
     f+=`<input class="input" id="f-dia" inputmode="numeric" placeholder="Dia do vencimento (1 a 31)">`;
     f+=`<input class="input" id="f-total" inputmode="numeric" placeholder="Número de parcelas (0 se não for parcelada)">`;
+    if(eGrupo())f+=`<div class="seg"><button data-priv="0" class="${!privSel?'on':''}" type="button">Compartilhada</button><button data-priv="1" class="${privSel?'on':''}" type="button">🔒 Privada (só eu vejo)</button></div>`;
   }else{
     f+=`<input class="input" id="f-nome" placeholder="Nome da meta, ex.: Reserva de emergência">`;
     f+=`<input class="input" id="f-alvo" inputmode="decimal" placeholder="Valor da meta">`;
@@ -613,7 +616,7 @@ async function salvarSheet(){
       const dia=Math.min(31,Math.max(1,Number($('f-dia').value)||1));
       const total=Math.max(0,Number($('f-total').value)||0);
       if(!nome||!valor)throw new Error('Preencha o nome e o valor');
-      await CCOL('contas').add({nome,valor,dia,totalParcelas:total,pagas:0,ultimaPagaMes:'',uid:U.uid,criadoEm:ts()});
+      await CCOL('contas').add({nome,valor,dia,totalParcelas:total,pagas:0,ultimaPagaMes:'',privado:eGrupo()?privSel:false,uid:U.uid,criadoEm:ts()});privSel=false;
     }else{
       const nome=$('f-nome').value.trim(),alvo=parseMoeda($('f-alvo').value);
       if(!nome||!alvo)throw new Error('Preencha o nome e o valor da meta');
