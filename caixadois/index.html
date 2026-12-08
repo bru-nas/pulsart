@@ -528,9 +528,8 @@ function renderMetas(){
   const visiveis=METAS.filter(m=>m.tipo==='comum'||m.tipo===U.uid);
   const bloco=m=>{const p=m.alvo?Math.min(100,Math.round(m.guardado/m.alvo*100)):0;const est=ESTILOS[m.estilo||'moderado'],falta=Math.max(0,m.alvo-m.guardado),renda=rendaMeta(m),sugest=Math.round(renda*est.pct),meses=sugest>0&&falta>0?Math.ceil(falta/sugest):0;return `<div class="card"><div class="linha"><b>${esc(m.nome)}</b><span class="tag">${m.tipo==='comum'?'Em comum':'Minha'}</span></div>
     <div class="muted">${brl(m.guardado)} de ${brl(m.alvo)}</div><div class="bar"><i style="width:${p}%"></i></div>
-    <div class="muted">Estilo ${est.nome}: guardar ${brl(sugest)} por mês (${Math.round(est.pct*100)}% de ${brl(renda)})</div>
     <details style="margin-top:8px"><summary class="muted">Histórico (${(m.historico||[]).length})</summary>${(m.historico||[]).slice().reverse().slice(0,30).map(h=>`<div class="linha" style="margin-top:6px"><span class="muted">${dataBR(h.d)} · ${esc((MEMBROS[h.u]||{}).nome||'')} · ${h.t==='guardar'?'guardou':'retirou'}${h.q?' — '+esc(h.q):''}</span><b class="${h.t==='guardar'?'inn':'out'}">${h.t==='guardar'?'+':'−'} ${brl(h.v)}</b></div>`).join('')||'<p class="muted">Sem movimentos ainda.</p>'}</details>
-    <div class="muted">${falta===0?'Meta concluída':`Faltam ${brl(falta)}${meses?` · previsão de ${meses} ${meses===1?'mês':'meses'}`:''}`}</div>
+    <div class="muted"><b>${brl(sugest)}</b> por mês · falta <b>${brl(falta)}</b></div>
     <div class="chips" style="margin:8px 0 0;flex-wrap:nowrap"><input class="input" style="margin:0" inputmode="decimal" data-valor="${m.id}" placeholder="Quanto guardou?"><button class="btn mini" data-guardar="${m.id}" type="button">Guardar</button><button class="btn line mini" data-retirar="${m.id}" type="button">Retirar</button></div></div>`};
   $('pg-metas').innerHTML=`
     <div class="top"><h1>Metas</h1><p class="muted">Em comum e individuais</p></div>
