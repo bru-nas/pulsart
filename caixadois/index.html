@@ -431,6 +431,7 @@ function renderInicio(){
   const ent=soma(L.filter(x=>x.tipo==='entrada'));
   const gasL=L.filter(x=>x.tipo==='gasto');
   const gas=soma(gasL);
+  const mine=doMes(LANC).filter(x=>x.privado&&x.uid===U.uid),pEnt=soma(mine.filter(x=>x.tipo==='entrada')),pGas=soma(mine.filter(x=>x.tipo==='gasto'));
   const CM=contasMes(),contasTot=soma(CM);
   const saldo=ent-gas-contasTot;
   const cats={};gasL.forEach(x=>{cats[x.categoria]=(cats[x.categoria]||0)+Number(x.valor)});
@@ -460,6 +461,7 @@ function renderInicio(){
         <div class="linha"><span>Gastos</span><b class="out">${brl(gas)}</b></div>
         <div class="linha"><span>Contas fixas</span><b class="out">${brl(contasTot)}</b></div>
       </div>
+      ${eGrupo()?`<div class="card"><h2>Meus privados (só eu vejo)</h2><div class="linha"><span>Entradas privadas</span><b class="inn">${brl(pEnt)}</b></div><div class="linha"><span>Gastos privados</span><b class="out">${brl(pGas)}</b></div></div>`:''}
       ${lembretes()}
       ${aviso}
       <div class="card"><h2>Gastos por categoria</h2>${pizza(Object.entries(cats))}</div>
