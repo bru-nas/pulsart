@@ -85,7 +85,7 @@ body{font-family:Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;bac
 .nav button.on{color:var(--teal)}
 .nav-logo{display:none}
 .nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fab{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;border:0;background:var(--coral);color:#fff;font:800 2rem Nunito,sans-serif;line-height:1;box-shadow:0 6px 16px rgba(247,127,109,.45);cursor:pointer;z-index:6}
+.fab{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;border:0;background:var(--coral);color:#fff;font:800 2rem Nunito,sans-serif;line-height:1;box-shadow:0 6px 16px rgba(247,127,109,.45);cursor:pointer;z-index:6}
 .sheet{position:fixed;inset:0;background:rgba(45,45,45,.35);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet .box{background:var(--cream);width:100%;max-width:430px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
 body.app{background:var(--cream) url('fundo.jpg') repeat fixed;background-size:360px auto}
