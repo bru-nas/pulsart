@@ -309,18 +309,22 @@ $('k-entrar').onclick=async()=>{
   const id=$('k-cod').value.trim(),b=$('k-entrar');
   if(!id){$('k-err').textContent='Digite o código do casal';return}
   b.disabled=true;$('k-err').textContent='';
+  let etapa='0';
   try{
     const cref=db.collection('casais').doc(id);
+    etapa='1 (ler o casal)';
     const d=await cref.get();
     if(!d.exists)throw new Error('Código não encontrado');
     const mem=d.data().membros||[];
     if(!mem.includes(U.uid)){
       if(mem.length>=(d.data().limite||2))throw new Error('Este casal já está completo');
+      etapa='2 (entrar na lista de membros)';
       await cref.update({membros:[...mem,U.uid]});
     }
+    etapa='3 (gravar seu perfil)';
     await db.collection('usuarios').doc(U.uid).set({casalId:id},{merge:true});
     UD.casalId=id;ouveCasal(id);
-  }catch(e){$('k-err').textContent='Não deu certo: '+(e.code||'')+' '+(e.message||'')}
+  }catch(e){$('k-err').textContent='Falhou na etapa '+etapa+': '+(e.code||'')+' '+(e.message||'')}
   finally{b.disabled=false}
 };
 
