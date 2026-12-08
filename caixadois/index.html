@@ -88,7 +88,7 @@ body{font-family:Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;bac
 .fab{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;border:0;background:var(--coral);color:#fff;font:800 2rem Nunito,sans-serif;line-height:1;box-shadow:0 6px 16px rgba(247,127,109,.45);cursor:pointer;z-index:6}
 .sheet{position:fixed;inset:0;background:rgba(45,45,45,.35);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet .box{background:var(--cream);width:100%;max-width:430px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
-#s-app{background:var(--cream) url('fundo.jpg') repeat fixed;background-size:360px auto}
+body.app{background:var(--cream) url('fundo.jpg') repeat fixed;background-size:360px auto}
 #sp{position:fixed;inset:0;background:var(--cream);display:none;align-items:center;justify-content:center;z-index:50;transition:opacity .4s;overflow:hidden}
 #sp.out{opacity:0;pointer-events:none}
 #sp .lg{width:200px;max-width:70%;animation:piscar .45s 0s 2 linear,pular 1.5s .9s ease-out forwards;transform-origin:50% 100%}
@@ -98,7 +98,7 @@ body{font-family:Nunito,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;bac
 @keyframes brilho{0%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(.8) translateY(-20px)}}
 #toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--teal);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:.85rem;z-index:20;display:none}
 @media (min-width:900px){
-#s-app{background:var(--cream) url('fundo.jpg') repeat fixed;background-size:640px auto}
+body.app{background-size:640px auto}
 #sp .lg{width:480px;max-width:80vw}
   #app{max-width:1000px}
   #s-app{padding-left:270px}
@@ -232,6 +232,7 @@ function CCOL(nome){const c=CID||(UD&&UD.casalId);if(!c)throw new Error('Casal n
 function tela(t){
   ['s-auth','s-casal','s-gate','s-app'].forEach(i=>$(i).classList.toggle('hide',i!==t));
   const app=t==='s-app';
+  document.body.classList.toggle('app',app);
   $('nav').classList.toggle('hide',!app);
   $('fab').classList.toggle('hide',!app||PAG==='perfil'||PAG==='contas');
 }
