@@ -225,7 +225,7 @@ function addMes(m,n){const [y,mm]=m.split('-').map(Number);const d=new Date(y,mm
 
 let U=null,UD=null,CID=null,CASA=null,MES=mesAtual(),DADOS=false,SPLASH=false;
 let unsubA=[],unsubD=[];
-let LANC=[],LA=[],LB=[],CONTAS=[],METAS=[],MEMBROS={},privSel=false;
+let LANC=[],LA=[],LB=[],CONTAS=[],CA=[],CB=[],METAS=[],MA=[],MB=[],MEMBROS={},privSel=false;
 const eGrupo=()=>CASA&&(CASA.limite||2)>1;
 const comum=()=>LANC.filter(x=>!x.privado);
 const ESTILOS={tranquilo:{nome:'Tranquilo',pct:0.05},moderado:{nome:'Moderado',pct:0.10},pesadao:{nome:'Pesadão',pct:0.20}};
@@ -275,7 +275,7 @@ $('g-sair').onclick=()=>auth.signOut();
 $('k-sair').onclick=()=>auth.signOut();
 
 /* ===== estado de sessão ===== */
-function limpaDados(){unsubD.forEach(f=>f());unsubD=[];DADOS=false;LANC=[];LA=[];LB=[];CONTAS=[];METAS=[]}
+function limpaDados(){unsubD.forEach(f=>f());unsubD=[];DADOS=false;LANC=[];LA=[];LB=[];CONTAS=[];CA=[];CB=[];METAS=[];MA=[];MB=[]}
 function limpaTudo(){unsubA.forEach(f=>f());unsubA=[];limpaDados();CASA=null;CID=null;MEMBROS={}}
 
 splash();
@@ -354,8 +354,14 @@ function ouveDados(id){
   const lc=c.collection('lancamentos');
   unsubD.push(lc.where('privado','==',false).onSnapshot(s=>{LA=s.docs.map(x=>({id:x.id,...x.data()}));junta()},()=>{}));
   unsubD.push(lc.where('uid','==',U.uid).onSnapshot(s=>{LB=s.docs.map(x=>({id:x.id,...x.data()}));junta()},()=>{}));
-  unsubD.push(c.collection('contas').onSnapshot(s=>{CONTAS=s.docs.map(x=>({id:x.id,...x.data()}));render()},()=>{}));
-  unsubD.push(c.collection('metas').onSnapshot(s=>{METAS=s.docs.map(x=>({id:x.id,...x.data()}));render()},()=>{}));
+  const juntaC=()=>{const m=new Map();[...CA,...CB].forEach(x=>m.set(x.id,x));CONTAS=[...m.values()];render()};
+  const cc=c.collection('contas');
+  unsubD.push(cc.where('privado','==',false).onSnapshot(s=>{CA=s.docs.map(x=>({id:x.id,...x.data()}));juntaC()},()=>{}));
+  unsubD.push(cc.where('uid','==',U.uid).onSnapshot(s=>{CB=s.docs.map(x=>({id:x.id,...x.data()}));juntaC();s.docs.filter(x=>x.data().privado===undefined).forEach(x=>x.ref.update({privado:false}).catch(()=>{}))},()=>{}));
+  const juntaM=()=>{const m=new Map();[...MA,...MB].forEach(x=>m.set(x.id,x));METAS=[...m.values()];render()};
+  const mc=c.collection('metas');
+  unsubD.push(mc.where('tipo','==','comum').onSnapshot(s=>{MA=s.docs.map(x=>({id:x.id,...x.data()}));juntaM()},()=>{}));
+  unsubD.push(mc.where('tipo','==',U.uid).onSnapshot(s=>{MB=s.docs.map(x=>({id:x.id,...x.data()}));juntaM()},()=>{}));
 }
 async function carregaMembros(){
   const ids=CASA.membros||[];
