@@ -411,9 +411,9 @@ function contasMes(){
 function lembretes(){
   if(MES!==mesAtual())return '';
   const dia=new Date().getDate();
-  const L=CONTAS.filter(c=>c.ultimaPagaMes!==MES&&!(c.totalParcelas&&c.pagas>=c.totalParcelas)&&Number(c.dia)-dia<=3).sort((a,b)=>a.dia-b.dia);
+  const L=CONTAS.filter(c=>c.ultimaPagaMes!==MES&&!(c.totalParcelas&&c.pagas>=c.totalParcelas)&&Number(c.dia)-dia<=3&&Number(c.dia)-dia>=0).sort((a,b)=>a.dia-b.dia);
   if(!L.length)return '';
-  return `<div class="card aviso"><b>Lembrete de contas</b>${L.map(c=>{const d=Number(c.dia)-dia;const q=d<0?`atrasada (venceu dia ${c.dia})`:d===0?'vence hoje':d===1?'vence amanhã':`vence dia ${c.dia}`;return `<div class="linha" style="margin-top:6px"><span>${esc(c.nome)} · ${q}</span><b>${brl(c.valor)}</b></div>`}).join('')}<button class="btn line mini" data-go="contas" type="button" style="margin-top:8px">Ver contas</button></div>`
+  return `<div class="card aviso"><b>Lembrete de contas</b>${L.map(c=>{const d=Number(c.dia)-dia;const q=d===0?'vence hoje':d===1?'vence amanhã':`vence dia ${c.dia}`;return `<div class="linha" style="margin-top:6px"><span>${esc(c.nome)} · ${q}</span><b>${brl(c.valor)}</b></div>`}).join('')}<button class="btn line mini" data-go="contas" type="button" style="margin-top:8px">Ver contas</button></div>`
 }
 function itemConta(c){
   const pago=c.ultimaPagaMes===MES;
@@ -516,10 +516,10 @@ function renderContas(){
   const hojeDia=new Date().getDate(),ehMesAtual=MES===mesAtual();
   const lista=ativas.map(c=>{
     const pago=c.ultimaPagaMes===MES;
-    let tag=pago?'<span class="tag ok">Paga</span>':(ehMesAtual&&c.dia<hojeDia?'<span class="tag atraso">Atrasada</span>':`<span class="tag">Vence dia ${c.dia}</span>`);
+    let tag=pago?'<span class="tag ok">Paga</span>':(MES<mesAtual()||(ehMesAtual&&c.dia<=hojeDia)?'<span class="tag ok">Saiu no dia '+c.dia+'</span>':`<span class="tag">Vence dia ${c.dia}</span>`);
     const parc=c.totalParcelas?` · ${c.pagas}/${c.totalParcelas} pagas`:'';
     return `<div class="card"><div class="linha"><div><b>${esc(c.nome)}</b><div class="muted">${brl(c.valor)}${parc}</div></div>${tag}</div>
-      <button class="pagar ${pago?'feito':''}" data-pagar="${c.id}" type="button">${pago?'Desmarcar pagamento':'Marcar como paga'}</button>
+      <button class="pagar ${pago?'feito':''}" data-pagar="${c.id}" type="button">${pago?'Desmarcar pagamento':'Marcar como paga (opcional)'}</button>
       <button class="pagar" data-delconta="${c.id}" type="button" style="margin-top:6px;color:var(--red)">Excluir conta</button></div>`
   }).join('');
   $('pg-contas').innerHTML=`
