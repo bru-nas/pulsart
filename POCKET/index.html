@@ -326,6 +326,7 @@ async function viewer(){
     var J=JSON.parse(c.f.j),m=await fsMany(slug,J.m||[]);
     var d={nome:J.nome,tag:J.tag,sobre:J.sobre,estilo:J.estilo,pal:J.pal,fmt:J.fmt,zap:J.zap,ig:J.ig,yt:J.yt,sp:J.sp,sn:J.sn,dg:J.dg,main:m.main||'',logo:m.logo||'',palco:[m.p0||'',m.p1||'',m.p2||''],dep:[m.t0||'',m.t1||'',m.t2||''],slug:slug,pub:1};
     if(J.vid&&J.vid.n){d.vidKeep=true;d.vl={slug:slug,n:J.vid.n,mime:J.vid.mime}}
+    if(slug==='jeovansoares')d.main='/jeovansoares/foto.jpg';
     var html=pageHTML(d);
     if(window.innerWidth>=700){ /* no computador a página do artista continua sendo de celular: aparece dentro de uma moldura */
       document.open();document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(d.nome||'Página')+'</title><style>html,body{margin:0;height:100%;background:#060606}body{display:flex;align-items:center;justify-content:center}.fr{width:420px;max-width:100%;height:min(900px,calc(100vh - 32px));box-sizing:border-box;border:10px solid #1b1b1b;border-radius:46px;box-shadow:0 0 0 2px #343434,0 30px 90px rgba(0,0,0,.75);overflow:hidden;background:#000}.fr iframe{width:100%;height:100%;border:0;display:block}</style></head><body><div class="fr"><iframe id="pf" title="Página do artista"></iframe></div></body></html>');document.close();
