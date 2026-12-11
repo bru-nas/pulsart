@@ -384,6 +384,10 @@ html.go .splash{transition:none;opacity:1;visibility:visible}
 html.ui2 .hero .in>*{transition-duration:1.4s}
 /* buraco da galeria no celular: t7 so existe no mobile */
 @media(min-width:900px){.bento .t7{display:none}}
+/* v22: menos espera */
+.bio .rv,.feat .rv,.bgs .rv,.cta .rv{transition-duration:1.2s;transition-delay:.7s}
+.hero .in{transition-duration:1s}
+html.ui2 .hero .in>*{transition-duration:.9s}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0b0c10;overflow:auto;display:none;color:#e7ebf5;font-family:'Jost',system-ui,sans-serif}
@@ -510,7 +514,7 @@ html.ui2 .hero .in>*{transition-duration:1.4s}
 #pn .bt{color:#10131b;background:linear-gradient(120deg,#fff,#b9c2d6 50%,#8d9ac0)}#pn .bt.o{background:none;color:#e7ebf5;border:1px solid rgba(231,235,245,.5)}#pn .tabs2 button.on{background:linear-gradient(120deg,#fff,#b9c2d6);color:#10131b}
 
 </style><style id="lbcss">.gl .tile{cursor:zoom-in}#lb{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;padding:18px;touch-action:none}#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;object-fit:contain;border:2px solid rgba(255,255,255,.85);border-radius:10px;box-shadow:0 10px 50px rgba(0,0,0,.7)}#lb .x{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.55);color:#fff;font:700 22px/1 sans-serif;cursor:pointer}#lb .n{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.55);color:#fff;font:700 26px/1 sans-serif;cursor:pointer}#lb.on img{animation:lbg .28s ease-out}@keyframes lbg{from{transform:scale(.82);opacity:.2}to{transform:scale(1);opacity:1}}.gl .tile{transition:filter .25s}.gl .tile.cor{filter:none!important}#lb .n.l{left:10px}#lb .n.r{right:10px}</style></head><body>
-<script>document.documentElement.classList.add("lock");(function(){var H=document.documentElement,f=false;function go(){if(f)return;f=true;H.classList.add("go");H.classList.remove("lock");setTimeout(function(){H.classList.add("ui")},250);setTimeout(function(){H.classList.add("ui2")},2200);setTimeout(function(){var s=document.getElementById("splash");if(s)s.style.display="none"},50)}setTimeout(go,2950);window.addEventListener("load",function(){setTimeout(go,2950)});window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrollY>260)},{passive:true});document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#splash"))go()})})();</script>
+<script>document.documentElement.classList.add("lock");(function(){var H=document.documentElement,f=false;function go(){if(f)return;f=true;H.classList.add("go");H.classList.remove("lock");setTimeout(function(){H.classList.add("ui")},250);setTimeout(function(){H.classList.add("ui2")},350);setTimeout(function(){var s=document.getElementById("splash");if(s)s.style.display="none"},50)}setTimeout(go,2950);window.addEventListener("load",function(){setTimeout(go,2950)});window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrollY>260)},{passive:true});document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#splash"))go()})})();</script>
 <div class="splash" id="splash" aria-hidden="true"><div class="tvs"><img alt="" src="/BRENOHENRIQUE/img1.png"><div class="ldr"><i></i></div></div></div>
 
 <header class="top"><nav><a href="#sobre">Sobre</a><a href="#depoimentos">Depoimentos</a><a href="#fotos">Fotos</a><a href="#faq">Dúvidas</a><button class="btn b1 topcta" data-open type="button">Contratar</button></nav></header>
