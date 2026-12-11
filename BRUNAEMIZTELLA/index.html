@@ -1457,8 +1457,13 @@ $("#r-print").onclick=()=>window.print();
 $("#r-copy").onclick=async()=>{try{await navigator.clipboard.writeText(TXT);$("#r-copy").textContent="Copiado ✓"}catch(e){$("#r-copy").textContent="Não foi possível copiar"}setTimeout(()=>$("#r-copy").textContent="Copiar texto",2000)};
 $("#r-zap").onclick=()=>{const a=document.createElement("a");a.href="https://wa.me/?text="+encodeURIComponent(TXT);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()};
 
+
+;window.__PS={PAGE:PAGE,get ST(){return ST},dbGetA:dbGetA,dbPut:dbPut,futuros:futuros};
+{const _o=desenharAgendaForm;desenharAgendaForm=function(){const r=_o.apply(this,arguments);try{window.__PSH&&window.__PSH()}catch(e){}return r}}
+{const _a=abrirPainel;abrirPainel=function(){try{window.__PSA&&window.__PSA()}catch(e){}return _a.apply(this,arguments)}}
 })();
 </script>
 <div id="pulsartCred"><style>#pulsartCred{display:block;position:relative;z-index:5;clear:both;box-sizing:border-box;width:100%;margin:0;padding:22px 16px 26px;background:#000;border-top:1px solid rgba(201,160,99,.22);text-align:center;font:300 12.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.06em;color:#a99a7c}#pulsartCred b{font-weight:500;color:#f3d9a4;letter-spacing:.14em}#pulsartCred a{display:block;margin-top:2px;color:#c9a063;text-decoration:none;letter-spacing:.1em}#pulsartCred a:hover{color:#f3d9a4}@media(max-width:640px){#pulsartCred{padding-bottom:88px}}@media print{#pulsartCred{display:none}}</style>Página criada por <b>PULSART</b> • Criatividade e tecnologia<a href="https://www.pulsart.com.br" target="_blank" rel="noopener">www.pulsart.com.br</a></div>
+<script src="https://pulsart.com.br/AGENDAVIDEO/av.js?v=1" defer></script>
 </body>
 </html>
