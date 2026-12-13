@@ -480,7 +480,7 @@ var sx=0;L.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{p
 .pg.pr .pfm{text-align:center}
 .pg.pr .pfx{display:block;margin:0;text-align:center;padding:4px 0 2px;background:none;border:0;box-shadow:none}
 .pg.pr .pit{display:block;text-align:center}
-.pg.pr .pit b{display:block;font-weight:600;font-size:21px;line-height:1.3;color:#a30d1f}.pg.pr .pit span{display:block;margin-top:5px;font-size:12px;line-height:1.5;color:#444}
+.pg.pr .pit b{display:block;font-weight:600;font-size:21px;line-height:1.3;color:#a30d1f}.pg.pr .pit span{display:block;margin-top:5px;font-size:12px;line-height:1.5;color:#444;white-space:pre-line}
 .pg.pr .pnote{text-align:center;padding:0 18px}
 .pg.pr .pnote h2{text-transform:none;font-weight:700;font-size:18px;margin:0 0 4px;color:#a30d1f}
 .pg.pr .pnote p{margin:0;color:#444}
@@ -523,7 +523,11 @@ var sx=0;L.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{p
 <div><label>Data</label><input id="pp-data" type="date"></div><div><label>Horário</label><input id="pp-hora" type="time"></div></div>
 <label>Local</label><input id="pp-local">
 <div class="gr"><div><label>Serviço</label><select id="pp-fmt"><option>Sonorização</option><option>Iluminação</option><option selected>Sonorização e iluminação</option></select></div><div><label>Valor (R$)</label><input id="pp-val" type="number" min="0" step="0.01"></div></div>
-<label>Equipamentos / estrutura</label><textarea id="pp-form" placeholder="Ex.: Line array, mesa digital, 2 microfones sem fio, 8 moving heads, par LED"></textarea>
+<label>Equipamentos / estrutura (Enter para pular de linha)</label><textarea id="pp-form" style="min-height:140px" placeholder="Ex.:
+Line array
+Mesa digital
+2 microfones sem fio
+8 moving heads"></textarea>
 <label>Observações — sonorização e iluminação (Enter para pular de linha)</label><textarea id="pp-obs" style="min-height:220px" placeholder="Ex.:
 Sonorização: line array, mesa digital, 2 microfones sem fio
 Iluminação: 8 moving heads, par LED"></textarea>
@@ -535,7 +539,10 @@ Iluminação: 8 moving heads, par LED"></textarea>
 <div><label>Duração (horas)</label><input id="c-dur" type="number" min="0.5" step="0.5" value="5"></div><div><label>Serviço</label><select id="c-fmt"><option>Sonorização</option><option>Iluminação</option><option selected>Sonorização e iluminação</option></select></div>
 <div><label>Valor (R$)</label><input id="c-val" type="number" min="0" step="0.01"></div><div><label>Custo extra (R$)</label><input id="c-ext" type="number" min="0" step="0.01"></div>
 <div><label>Motivo do extra</label><select id="c-mot"><option>Deslocamento</option><option>Hora extra</option><option>Montagem especial</option><option>Outro</option></select></div><div><label>Detalhe do extra</label><input id="c-comp"></div></div>
-<label>Equipamentos / estrutura</label><textarea id="c-form"></textarea>
+<label>Equipamentos / estrutura (Enter para pular de linha)</label><textarea id="c-form" style="min-height:140px" placeholder="Ex.:
+Line array
+Mesa digital
+2 microfones sem fio"></textarea>
 <label>Informações adicionais — sonorização e iluminação (Enter para pular de linha)</label><textarea id="c-obs" style="min-height:220px" placeholder="Ex.:
 Sonorização: line array, mesa digital, 2 microfones sem fio
 Iluminação: 8 moving heads, par LED"></textarea>
@@ -614,7 +621,7 @@ $("#c-gerar").onclick=function(){
  ["I – DA IDENTIFICAÇÃO DAS PARTES CONTRATANTES",["Contratante: "+cn.toUpperCase()+", inscrito(a) no CPF/CNPJ: "+cc+", doravante denominado(a) simplesmente CONTRATANTE.","Contratado: "+d.nome.toUpperCase()+", inscrito no CPF/CNPJ: "+d.cpf+", que atua comercialmente como "+NA+", doravante denominado simplesmente CONTRATADO."]],
  ["II – DO OBJETO",["O presente contrato tem como objeto a prestação de serviços de "+f.toLowerCase()+" pelo CONTRATADO em favor do CONTRATANTE, incluindo fornecimento, montagem, operação e desmontagem dos equipamentos, conforme descrito nas cláusulas seguintes."]],
  ["III – DO VALOR E FORMA DE PAGAMENTO",vals.concat(["O pagamento será efetuado da seguinte forma: "+pg,"PIX: "+d.pix+" — "+d.nome+banco+"."])],
- ["IV – DA DATA E ESPECIFICAÇÃO DOS SERVIÇOS",["Evento a ser realizado em "+loc+", no dia "+dext(dt)+", a partir das "+hext(hr)+", com "+durext(du)+" de operação.","Serviço contratado: "+f+"."].concat(fi?["Estrutura e equipamentos: "+fi+"."]:[])]]
+ ["IV – DA DATA E ESPECIFICAÇÃO DOS SERVIÇOS",["Evento a ser realizado em "+loc+", no dia "+dext(dt)+", a partir das "+hext(hr)+", com "+durext(du)+" de operação.","Serviço contratado: "+f+"."].concat(fi?["Estrutura e equipamentos:"].concat(fi.split(/\n+/).map(function(x){return"– "+x.trim()}).filter(function(x){return x.length>2})):[])]]
  .concat(obs?[["INFORMAÇÕES ADICIONAIS",obs.split(/\n+/)]]:[]).concat([
  ["V – DA RESPONSABILIDADE CIVIL",["Ambas as partes assumem a responsabilidade por eventuais danos causados a terceiros decorrentes da prestação dos serviços, sendo certo que cada uma responde pelos atos de seus prepostos."]],
  ["VI – DAS OBRIGAÇÕES DO CONTRATANTE E DO CONTRATADO",["a) São obrigações do Contratante:","a.1) Providenciar local adequado, acesso para carga, montagem e desmontagem, e energia elétrica estável (trifásica/bifásica, conforme especificações técnicas), em quantidade suficiente para a estrutura contratada;","a.2) Informar ao CONTRATADO as regras e os horários de acesso do local, inclusive eventuais limites de volume;","a.3) Zelar pela segurança dos equipamentos do CONTRATADO;","a.4) Efetuar o pagamento nos termos acordados neste contrato;","a.5) Responsabilizar-se pela alimentação e pelas bebidas não alcoólicas da equipe técnica do CONTRATADO durante o evento;","a.6) Arcar com as despesas de deslocamento e hospedagem do CONTRATADO e de sua equipe, quando o evento for realizado fora da região de atuação do CONTRATADO.","b) São obrigações do Contratado:","b.1) Comparecer ao local na data e horário combinados, com os equipamentos e a equipe técnica necessários;","b.2) Realizar a montagem, o teste e a operação da sonorização e/ou da iluminação, nos termos do serviço contratado;","b.3) Realizar a desmontagem e a retirada dos equipamentos ao final do evento."]],
