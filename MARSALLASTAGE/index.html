@@ -496,6 +496,26 @@ var sx=0;L.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{p
 .pg.pr .pq{font-weight:300;font-size:20px;color:#0b0b0d;margin:0 0 4px}
 .pg.pr .pct{font:700 11px Montserrat;letter-spacing:.2em;text-transform:uppercase;color:#a30d1f;margin:0 0 4px}
 .pg.pr .pem{font-size:10.5px;color:#888;margin:0}
+.pg.pr.m .pb{justify-content:space-between}
+.pg.pr.m .ptt{margin-top:14px}.pg.pr.m .ptt h1{font-size:50px;margin:10px 0}.pg.pr.m .ptt h1.h2p{font-size:30px;margin:6px 0 0}
+.pg.pr.m .pint{margin:16px 20px 0;font-size:13.5px}.pg.pr.m .pcol{margin-top:0}
+
+.pg.pr.m ol.lst{display:block;margin-top:10px}
+.pg.pr.m ol.lst li{display:flex;align-items:baseline;gap:16px;border:0;border-top:1px solid #e3e3e6;padding:14px 0;flex:none;font-size:12.5px;line-height:1.55}
+.pg.pr.m ol.lst li i{flex:none;width:36px;margin:0;font-size:20px}
+.pg.pr.m ol.lst li b{flex:none;width:120px;margin:0}
+.pg.pr.m .sv{margin-top:0}.pg.pr.m .sv h2{text-align:center;margin:0}
+.pg.pr.m .sn{text-align:center;font-size:23px;font-weight:600;color:#a30d1f;margin:8px 0 26px}
+.pg.pr.m .gr2{display:flex;gap:34px}.pg.pr.m .gr2>div{flex:1}
+.pg.pr.m .gr2.one>div{columns:2;column-gap:34px}.pg.pr.m .gr2.one p{break-inside:avoid}
+#gn .pg.pr.m .gr2 h3{font:700 11px Montserrat!important;letter-spacing:.2em;text-transform:uppercase!important;color:#0b0b0d;margin:0 0 14px;padding-bottom:9px;border-bottom:1.5px solid #a30d1f}
+.pg.pr.m .gr2 p{position:relative;padding-left:16px;margin:0 0 11px;font-size:12.5px;line-height:1.5}
+.pg.pr.m .gr2 p:before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;background:#a30d1f}
+.pg.pr.m .pobs{margin-top:0}
+.pg.pr.m .inc{margin-top:0;text-align:center;color:#555;font-size:12px;line-height:1.7;padding:0 20px}
+.pg.pr.m .pinv{margin-top:0}.pg.pr.m .pinv small{margin-bottom:10px}.pg.pr.m .pvl{font-size:54px;margin:8px 0 10px}
+.pg.pr.m .pinv p{font-size:13px}.pg.pr.m .pinv .pcd{font-size:12.5px;margin-top:14px;line-height:1.7}
+.pg.pr.m .pft{margin-top:0}.pg.pr.m ol.lst li{padding:20px 0!important}.pg.pr.m .ptt{margin-top:6px}
 /* contrato */
 #gn .pg.ct{background:#fff;color:#1a1a1d}
 .pg.ct .pwm{position:absolute;left:50%;top:50%;width:600px;max-width:none;transform:translate(-50%,-50%);opacity:.075;pointer-events:none}
@@ -582,6 +602,9 @@ $("#r-voltar").onclick=function(){$("#gres").style.display="none";$("#gv-"+MODE)
 function fit(){var w=$("#gw"),d=$("#gdoc");d.style.transform="";var av=Math.min(794,($("#gn").clientWidth)-28),sc=Math.min(1,av/794);d.style.transformOrigin="top left";d.style.transform=sc<1?"scale("+sc+")":"";w.style.height=(d.offsetHeight*sc)+"px";w.style.width=(794*sc)+"px"}
 addEventListener("resize",function(){if($("#gres").style.display==="block")fit()});
 /* PROPOSTA */
+function grupos(t){var G=[],c=null;String(t||"").split(/\n/).forEach(function(l){l=l.trim();if(!l)return;if(l[0]==="#"){c={t:l.replace(/^#+\s*/,""),i:[]};G.push(c)}else{if(!c){c={t:"",i:[]};G.push(c)}c.i.push(l.replace(/[;,.]+$/,""))}});
+ if(!G.length)return"";var one=G.length===1&&!G[0].t;
+ return'<div class="gr2'+(one?" one":"")+'">'+G.map(function(g){return"<div>"+(g.t?"<h3>"+esc(g.t)+"</h3>":"")+g.i.map(function(x){return"<p>"+esc(x)+"</p>"}).join("")+"</div>"}).join("")+"</div>"}
 $("#pp-gerar").onclick=function(){
  var e=$("#pp-e");e.textContent="";
  var nome=$("#pp-nome").value.trim(),tipo=$("#pp-tipo").value.trim()||"Evento",dt=$("#pp-data").value,hr=$("#pp-hora").value,loc=$("#pp-local").value.trim(),val=+$("#pp-val").value||0,obs=$("#pp-obs").value.trim(),f=$("#pp-fmt").value,fi=$("#pp-form").value.trim();
@@ -590,20 +613,20 @@ $("#pp-gerar").onclick=function(){
  var dtx=dext(dt),sem=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"][new Date(+dt.slice(0,4),+dt.slice(5,7)-1,+dt.slice(8,10)).getDay()];
  var sin=Math.round(val*sp)/100,cond=val?(sp>0&&sp<100?"Sinal de "+sp+"% no ato da contratação ("+brl(sin)+") e saldo de "+brl(val-sin)+" até 7 (sete) dias antes da data do evento.":(sp>=100?"Pagamento integral no ato da contratação.":"Pagamento integral até 7 (sete) dias antes da data do evento.")):"";
  var info=[["Data",sem+", "+dtx]].concat(hr?[["Horário",hext(hr)]]:[]).concat(loc?[["Local",esc(loc)]]:[]).concat([["Evento",esc(tipo)]]);
- $("#gdoc").innerHTML='<div class="pg pr"><aside class="ps"><img alt="Marsalla Stage" src="'+(LOGOR||LOGO)+'"></aside><div class="pb">'+
- '<div class="ptt"><small>Proposta de sonorização e iluminação</small><h1>'+esc(nome)+'</h1><p class="pev">'+esc(tipo)+' · '+dtx+'</p></div>'+
- '<p class="pint">Preparamos esta proposta para o seu evento, com cada detalhe de som e luz pensado para acontecer com clareza, equilíbrio e atmosfera.</p>'+
- '<div class="pcol"><div><h2>Sobre a Marsalla Stage</h2><p>A Marsalla Stage cuida da sonorização e da iluminação de eventos que não permitem improviso. Estrutura, tempos e operação são planejados antes, para que ninguém precise se preocupar na hora.</p><p>Equipe técnica experiente, equipamentos revisados e alinhamento prévio com o local e com a produção.</p><ul><li><span>Planejamento</span></li><li><span>Alinhamento técnico</span></li><li><span>Operação ao vivo</span></li></ul></div>'+
- '<div><h2>O seu evento</h2><dl>'+info.map(function(x){return"<dt>"+x[0]+"</dt><dd>"+x[1]+"</dd>"}).join("")+'</dl></div></div>'+
- '<hr class="ph">'+
- '<div class="pfm"><h2>Serviço proposto</h2><div class="pfx"><div class="pit"><b>'+esc(f)+'</b><span>'+esc(fi)+'</span></div></div></div>'+
+ $("#gdoc").innerHTML='<div class="pg pr m"><aside class="ps"><img alt="Marsalla Stage" src="'+(LOGOR||LOGO)+'"></aside><div class="pb">'+
+ '<div><div class="ptt"><small>Proposta de sonorização e iluminação</small><h1>'+esc(nome)+'</h1><p class="pev">'+esc(tipo)+' · '+dtx+'</p></div>'+
+ '<p class="pint">Preparamos esta proposta para o seu evento, com cada detalhe de som e luz pensado para acontecer com clareza, equilíbrio e atmosfera.</p></div>'+
+ '<div class="pcol"><div><h2>Sobre a Marsalla Stage</h2><p>A Marsalla Stage cuida da sonorização e da iluminação de eventos que não permitem improviso. Estrutura, tempos e operação são planejados antes, para que ninguém precise se preocupar na hora.</p><p>Equipe técnica experiente, equipamentos revisados e alinhamento prévio com o local e com a produção.</p></div>'+
+ '<div><h2>O seu evento</h2><dl>'+info.map(function(x){return"<dt>"+x[0]+"</dt><dd>"+x[1]+"</dd>"}).join("")+'</dl><ul><li><span>Planejamento</span></li><li><span>Alinhamento técnico</span></li><li><span>Operação ao vivo</span></li></ul></div></div>'+
+ '<div><h2>Próximos passos</h2><ol class="lst"><li><i>01</i><b>Confirmação</b>Você aprova a proposta e reservamos a data.</li><li><i>02</i><b>Contrato</b>Formalizamos o combinado por escrito.</li><li><i>03</i><b>O evento</b>Nossa equipe monta e opera toda a estrutura.</li></ol></div>'+
+ '<div class="pft"><p class="pq">Vamos fazer o seu evento acontecer.</p></div></div></div>'+
+ '<div class="pg pr m"><aside class="ps"><img alt="Marsalla Stage" src="'+(LOGOR||LOGO)+'"></aside><div class="pb">'+
+ '<div class="ptt"><small>Proposta de sonorização e iluminação</small><h1 class="h2p">'+esc(nome)+'</h1></div>'+
+ '<div class="sv"><h2>Serviço proposto</h2><div class="sn">'+esc(f)+'</div>'+grupos(fi)+'</div>'+
  (obs?'<div class="pobs"><h2>Observações</h2>'+obs.split(/\n+/).map(function(x){return"<p>"+esc(x)+"</p>"}).join("")+'</div>':"")+
- '<hr class="ph">'+
- '<div class="pnote"><p>Montagem, teste de som e ajuste de luz antes do evento, e um técnico responsável durante toda a operação.</p></div>'+
- (val?'<hr class="ph"><div class="pinv"><small>INVESTIMENTO</small><div class="pvl">'+brl(val)+'</div><p>'+rext(val)+'</p>'+(cond?'<p class="pcd">'+esc(cond)+'</p>':"")+'</div>':"")+
-  '<div><h2>Próximos passos</h2><ol><li><i>01</i><b>Confirmação</b>Você aprova a proposta e reservamos a data.</li><li><i>02</i><b>Contrato</b>Formalizamos o combinado por escrito.</li><li><i>03</i><b>O evento</b>Nossa equipe monta e opera toda a estrutura.</li></ol></div>'+
- '<hr class="ph">'+
- '<div class="pft"><p class="pct">'+zapFmt()+'</p><p class="pem">Proposta emitida em '+dext(hjs)+'</p></div></div></div>';
+ '<div class="inc">Montagem, teste de som e ajuste de luz antes do evento, e um técnico responsável durante toda a operação.</div>'+
+ (val?'<div class="pinv"><small>INVESTIMENTO</small><div class="pvl">'+brl(val)+'</div><p>'+rext(val)+'</p>'+(cond?'<p class="pcd">'+esc(cond)+'</p>':"")+'</div>':"")+
+  '<div class="pft"><p class="pct">'+zapFmt()+'</p><p class="pem">Proposta emitida em '+dext(hjs)+'</p></div></div></div>';
  TXT="PROPOSTA — MARSALLA STAGE\n\n"+tipo+": "+nome+"\nData: "+sem+", "+dtx+(hr?"\nHorário: "+hext(hr):"")+(loc?"\nLocal: "+loc:"")+"\nServiço: "+f+(fi?" · "+fi:"")+(val?"\nInvestimento: "+brl(val)+" ("+rext(val)+")"+(cond?"\n"+cond:""):"")+(obs?"\n\n"+obs:"")+"\n\n"+zapFmt();
  mostra();fitProp();fit()};
 /* CONTRATO */
@@ -637,7 +660,7 @@ $("#c-gerar").onclick=function(){
  t+="\n"+fim+"\n\n"+cidade.split(",")[0]+", "+dataC+".\n\n______________________\nContratante: "+cn+"\n\n______________________\nContratado: "+d.nome;
  TXT=t;mostra();folhas(h);fit()};
 function fitProp(){
- var d=$("#gdoc"),pg=d.querySelector(".pg.pr"),pb=pg.querySelector(".pb"),ob=pb.querySelector(".pobs");if(!ob)return;
+ var d=$("#gdoc"),ob0=d.querySelector(".pobs");if(!ob0)return;var pg=ob0.closest(".pg.pr"),pb=pg.querySelector(".pb"),ob=ob0;
  function over(el){return el.scrollHeight>el.clientHeight+1}
  function tam(o,fs){[].forEach.call(o.querySelectorAll("p"),function(x){x.style.fontSize=fs+"px";x.style.lineHeight="1.45";x.style.marginBottom=(fs*.4).toFixed(1)+"px"})}
  var fs=12.5;while(over(pb)&&fs>9.6){fs-=.3;tam(ob,fs)}
