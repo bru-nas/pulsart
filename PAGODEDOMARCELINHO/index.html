@@ -258,6 +258,34 @@ html #pulsartCred a:hover{color:#fff6e5}
 .biotx p:last-of-type{margin-bottom:10px}
 .bfoto{max-width:none!important;box-shadow:0 14px 30px -14px rgba(11,79,92,.5)!important}
 @media(min-width:900px){.bio>.bw{padding:36px;gap:50px;max-width:1100px}.bfoto{max-width:420px!important}}
+/* onda não cobre os botões; textos dos cards legíveis */
+.hero{padding-bottom:92px!important}
+.hero .btns{position:relative;z-index:5}
+.bio{margin-top:-80px!important}
+.fc:after{background:linear-gradient(0deg,rgba(6,48,58,.96) 0%,rgba(6,48,58,.85) 42%,rgba(6,48,58,.35) 68%,rgba(6,48,58,0) 88%)!important}
+.fcx{text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.fcx small{font-size:.8rem;font-weight:700;color:#ffd75e}
+.fcx em{font-size:.98rem;font-weight:600;color:#fff}
+.fcx b{color:#fff}
+
+/* iOS: face da frente do card não pode aparecer espelhada sobre o vídeo */
+#fx .fxf{transform:rotateY(0deg) translateZ(1px);-webkit-transform:rotateY(0deg) translateZ(1px)}
+#fx .fxb{transform:rotateY(180deg) translateZ(1px);-webkit-transform:rotateY(180deg) translateZ(1px)}
+#fx .fxf *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+footer{padding-bottom:26px!important}
+/* final: menos distância e logo maior */
+.cta .ctatx{padding-bottom:34px!important}
+footer{padding:20px 20px 18px!important;gap:6px!important}
+footer img{height:auto!important;width:min(78vw,340px)!important}
+html #pulsartCred{padding-top:18px}
+/* sol: só a roda amarela */
+.sun:after{display:none!important}
+/* foto do topo: entra já inclinada e flutua sem pular */
+@keyframes t8bp{from{opacity:0;transform:translateY(50px) scale(.9) rotate(-1.2deg)}to{opacity:1;transform:rotate(-1.2deg)}}
+@keyframes t8fl2{0%,100%{translate:0 0}50%{translate:0 -12px}}
+html.ui .hero .ph{animation:t8bp .8s .15s cubic-bezier(.34,1.56,.64,1) both,t8fl2 5s 1.2s ease-in-out infinite!important;transform:rotate(-1.2deg);will-change:transform,translate}
+@keyframes t8bp{from{opacity:0;transform:translateY(26px) rotate(-1.2deg)}to{opacity:1;transform:rotate(-1.2deg)}}
+html.ui .hero .ph{animation:t8bp .7s .1s cubic-bezier(.2,.8,.2,1) both,t8fl2 5s 1.2s ease-in-out infinite!important}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#072b33;overflow:auto;display:none;color:#fff6e5;font-family:'Nunito',system-ui,sans-serif}
@@ -1121,7 +1149,7 @@ function abrir(card){
   if(busy||aberto)return;busy=true;aberto=true;
   var g=$('#fxsrc .vgrp[data-g="'+card.dataset.g+'"]');if(!g){busy=false;aberto=false;return}
   var r=card.getBoundingClientRect(),f=caixa();
-  fxf.innerHTML="";var cl=card.cloneNode(true);cl.removeAttribute("data-g");fxf.appendChild(cl);
+  fxf.style.visibility="";fxf.innerHTML="";var cl=card.cloneNode(true);cl.removeAttribute("data-g");fxf.appendChild(cl);
   tit.textContent=$("b",card).textContent;body.innerHTML="";
   if(card.dataset.g==="gal"){grp=null;grade(g)}else{
   grp=g;body.appendChild(g);g.scrollLeft=0;cont();
@@ -1132,11 +1160,11 @@ function abrir(card){
   var o={duration:780,easing:"cubic-bezier(.22,.8,.2,1)",fill:"both"};
   A1=fxc.animate([{transform:"translate("+dx+"px,"+dy+"px) scale("+sx+","+sy+")"},{transform:"none"}],o);
   A2=fxin.animate([{transform:"rotateY(0deg)"},{transform:"rotateY(180deg)"}],o);
-  A2.onfinish=function(){busy=false};
+  A2.onfinish=function(){busy=false;fxf.style.visibility="hidden"};
 }
 function fechar(){
   if(busy||!aberto)return;busy=true;pausa();
-  A1.reverse();A2.reverse();
+  fxf.style.visibility="";A1.reverse();A2.reverse();
   A2.onfinish=function(){
     fx.classList.remove("on");fx.setAttribute("aria-hidden","true");document.body.style.overflow="";
     if(grp){grp.onscroll=null;$("#fxsrc").appendChild(grp)}grp=null;body.innerHTML="";lbx();A1.cancel();A2.cancel();busy=false;aberto=false};
