@@ -37,7 +37,7 @@ html.lock{overflow:hidden}
 @media(max-width:600px){.top nav a{display:none}.top nav{padding:5px}}
 .top{opacity:0;transform:translateY(-14px);transition:.8s}html.ui .top{opacity:1;transform:none}
 /* hero */
-.hero{background:linear-gradient(180deg,#bfeff0 0%,#e4f6ee 45%,#fff6e5 100%);padding:84px 0 96px;overflow:hidden;isolation:isolate}
+.hero{background:linear-gradient(180deg,#bfeff0 0%,#e4f6ee 45%,#fff6e5 100%);padding:84px 0 84px;overflow:hidden;isolation:isolate}
 .sun{position:absolute;z-index:-1;left:50%;top:6%;width:min(130vw,820px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#ffe27a 0%,#ffc93c 46%,rgba(255,201,60,0) 68%);opacity:.8}
 .hero .in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
 .brand{display:block;line-height:0}.brand img{width:min(82vw,480px);height:auto;filter:drop-shadow(0 6px 0 rgba(255,246,229,.9)) drop-shadow(0 12px 18px rgba(11,79,92,.25))}
@@ -46,7 +46,6 @@ html.lock{overflow:hidden}
 .hero .ph img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 30%}
 .big{font-family:var(--fh);font-weight:600;font-size:clamp(1.5rem,6vw,2.3rem);line-height:1.1;margin-top:8px}
 .hero .btns{justify-content:center}
-.wv{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px}
 .hero .brand,.hero .ph,.hero .big,.hero .btns{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease}
 html.ui .hero .brand,html.ui .hero .ph,html.ui .hero .big,html.ui .hero .btns{opacity:1;transform:rotate(0)}
 html.ui .hero .ph{transform:rotate(-1.2deg)}
@@ -56,7 +55,7 @@ html.ui2 .hero .ph{transition-delay:.15s}html.ui2 .hero .big{transition-delay:.3
 h2.st{font-size:clamp(2.2rem,8vw,3.6rem);margin:6px 0 18px}
 h2.st span{color:var(--ac)}
 /* sobre */
-.bio{padding:54px 0 70px}
+.bio{padding:6px 0 70px}
 .bw{display:grid;gap:30px;align-items:center}
 .bfoto{border-radius:30px;overflow:hidden;border:5px solid #fff;box-shadow:0 20px 44px -16px rgba(11,79,92,.5),0 0 0 3px var(--y);max-width:420px;width:100%;margin:0 auto;transform:rotate(1.5deg)}
 .bfoto.in{transform:rotate(1.5deg)}
@@ -74,9 +73,6 @@ h2.st span{color:var(--ac)}
 .valor .eb{color:#fff;text-shadow:0 1px 0 rgba(11,79,92,.5)}
 .valor h2.st{color:#fff;text-shadow:0 3px 0 #0b4f5c}
 .valor h2.st span{color:var(--y)}
-.valor:before,.valor:after{content:"";position:absolute;left:0;right:0;height:46px;z-index:0;pointer-events:none}
-.valor:before{top:-1px;background:linear-gradient(180deg,#fff6e5,rgba(255,246,229,0))}
-.valor:after{bottom:-1px;background:linear-gradient(0deg,#0b4f5c,rgba(11,79,92,0))}
 .valor .wrap{max-width:640px;position:relative;z-index:1}
 .fmts{display:grid;gap:14px;margin-top:22px}
 .fc{position:relative;display:block;width:100%;height:250px;padding:0;border:4px solid #fff;border-radius:28px;overflow:hidden;cursor:pointer;text-align:left;color:#fff;font:inherit;background:#0b4f5c;box-shadow:0 16px 34px -14px rgba(11,79,92,.7);-webkit-tap-highlight-color:transparent;transition:transform .3s}
@@ -176,6 +172,64 @@ html.go .splash{pointer-events:none}
 .chip2{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px 14px;border-radius:16px;border:2px solid #f0dcb4;background:#fff}
 .chip2 small{display:block;font-size:.8rem;opacity:.75}.chip2.on{background:var(--tx);color:#fff;border-color:var(--tx)}
 @media(prefers-reduced-motion:reduce){.rv,.hero .brand,.hero .ph,.hero .big,.hero .btns{transition:none}}
+
+/* ===== animações do Verão ===== */
+@keyframes fxup{0%{transform:translate3d(0,105vh,0) scale(.6);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate3d(var(--x,20px),-12vh,0) scale(1);opacity:0}}
+@keyframes fxfloat{50%{transform:translateY(-14px)}}
+@keyframes fxpulse{50%{transform:scale(1.07)}}
+#fxl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:45}
+#fxl i{position:absolute;left:var(--l);top:0;display:block;width:calc(var(--s)*2.6);height:calc(var(--s)*2.6);border-radius:50%;border:2px solid rgba(255,255,255,.85);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),rgba(255,255,255,.08) 55%);box-shadow:0 0 8px rgba(20,184,166,.35);animation:fxup calc(var(--t)*.9) var(--d) linear infinite;will-change:transform}
+@media(max-width:700px){#fxl i:nth-child(n+10){display:none}}
+.fb{display:block;position:absolute;left:0;right:0;bottom:-1px;height:76px;background:var(--bg);z-index:3;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C180 90 360 0 540 40 S900 90 1080 40 S1260 0 1440 40 V90 H0Z'/%3E%3C/svg%3E") repeat-x;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C180 90 360 0 540 40 S900 90 1080 40 S1260 0 1440 40 V90 H0Z'/%3E%3C/svg%3E") repeat-x;
+ -webkit-mask-size:1440px 100%;mask-size:1440px 100%;animation:t8w 14s linear infinite}
+@keyframes t8w{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:1440px 0;mask-position:1440px 0}}
+@keyframes t8fl{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(-1.2deg) translateY(-14px)}}
+@keyframes t8bn{from{opacity:0;transform:translateY(50px) scale(.9)}to{opacity:1;transform:none}}
+html.ui .hero .brand,html.ui .hero .big,html.ui .hero .btns{animation:t8bn .8s cubic-bezier(.34,1.56,.64,1) both;opacity:1}
+html.ui .hero .big{animation-delay:.3s}html.ui .hero .btns{animation-delay:.45s}
+html.ui .hero .ph{animation:t8bn .8s .15s cubic-bezier(.34,1.56,.64,1) both,t8fl 5s 1s ease-in-out infinite;transition:none}
+.hero .brand,.hero .big,.hero .btns,.hero .ph{transition:none}
+.hero .b1{animation:fxpulse 2s ease-in-out infinite}
+.rv{transform:translateY(46px) scale(.9);transition:opacity .8s,transform .8s cubic-bezier(.34,1.56,.64,1)}
+.rv.in{transform:none}
+.bfoto.rv.in{transform:rotate(1.5deg)}
+.bfoto img{animation:none}
+.fbt{animation:fxpulse 1.8s ease-in-out infinite}
+.fc:hover{transform:translateY(-6px) rotate(-1deg)}
+/* abertura com o fundo da galeria */
+.tvs{background:#f7a83e url(/PAGODEDOMARCELINHO/bgv.jpg) center/cover no-repeat}
+@media(min-width:800px){.tvs{background-image:url(/PAGODEDOMARCELINHO/bgh.jpg)}}
+.tvs:before{content:"";position:absolute;left:50%;top:50%;width:min(96vw,640px);aspect-ratio:1.5;transform:translate(-50%,-56%);background:radial-gradient(closest-side,rgba(255,246,229,.95),rgba(255,246,229,.75) 60%,rgba(255,246,229,0));pointer-events:none}
+.tvs>*{position:relative}
+/* galeria: fotos ocupam toda a grade (2 x 4) */
+#fx .gg{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);grid-auto-rows:auto;align-content:stretch;overflow:hidden;gap:8px;padding:0 12px 14px}
+#fx .gb{height:100%;padding:0;min-height:0}
+#fx .gb img{object-position:50% 22%}
+@media(min-width:900px){#fx .gg{grid-template-columns:repeat(2,1fr)}}
+/* chamada final: foto inteira, texto embaixo */
+.cta{display:block;min-height:0;padding:0;background:#0b4f5c}
+.cta .ctaph{position:relative;inset:auto;max-width:1280px;margin:0 auto}
+.cta .ctaph img{width:100%;height:auto;object-fit:cover;object-position:50% 50%}
+.cta .ctaph:after{background:linear-gradient(180deg,#0b4f5c 0%,rgba(11,79,92,0) 14%,rgba(11,79,92,0) 56%,#0b4f5c 100%)}
+.cta .ctatx{padding:0 20px 90px;margin-top:-22vw}
+@media(min-width:900px){.cta .ctatx{margin-top:-170px}}
+
+@keyframes fxdown{0%{transform:translate3d(0,-12vh,0) rotate(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translate3d(var(--x,40px),108vh,0) rotate(540deg);opacity:0}}
+@keyframes fxspin{to{transform:rotate(360deg)}}
+#fxl i:nth-child(3n){border:0;box-shadow:none;border-radius:50%;background:#ffc93c;width:calc(var(--s)*1.1);height:calc(var(--s)*1.1);animation:fxdown calc(var(--t)*1.3) var(--d) linear infinite}
+#fxl i:nth-child(3n+1){border:0;box-shadow:none;border-radius:3px;background:#ff6b4a;width:calc(var(--s)*.9);height:calc(var(--s)*1.6);animation:fxdown calc(var(--t)*1.5) var(--d) linear infinite}
+@media(max-width:700px){#fxl i:nth-child(n+13){display:none}}
+.sun:after{content:"";position:absolute;inset:-12%;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.55) 0 5deg,transparent 5deg 20deg);-webkit-mask:radial-gradient(circle,transparent 30%,#000 36%,transparent 70%);mask:radial-gradient(circle,transparent 30%,#000 36%,transparent 70%);animation:fxspin 70s linear infinite}
+.valor:before,.valor:after{content:"";position:absolute;left:0;right:0;height:76px;z-index:2;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C180 90 360 0 540 40 S900 90 1080 40 S1260 0 1440 40 V90 H0Z'/%3E%3C/svg%3E") repeat-x;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C180 90 360 0 540 40 S900 90 1080 40 S1260 0 1440 40 V90 H0Z'/%3E%3C/svg%3E") repeat-x;
+ -webkit-mask-size:1440px 100%;mask-size:1440px 100%}
+.valor:before{top:-1px;background:var(--bg);transform:scaleY(-1);animation:t8w 16s linear infinite reverse}
+.valor:after{bottom:-1px;background:#0b4f5c;animation:t8w 12s linear infinite}
+.valor{padding-top:100px;padding-bottom:110px}
+.cta{margin-top:-1px}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#072b33;overflow:auto;display:none;color:#fff6e5;font-family:'Nunito',system-ui,sans-serif}
@@ -306,9 +360,10 @@ html.go .splash{pointer-events:none}
 <script>document.documentElement.classList.add("lock");(function(){var H=document.documentElement,f=false;function go(){if(f)return;f=true;H.classList.add("go");H.classList.remove("lock");setTimeout(function(){H.classList.add("ui")},250);setTimeout(function(){H.classList.add("ui2")},350);setTimeout(function(){var s=document.getElementById("splash");if(s)s.style.display="none"},50)}setTimeout(go,2950);window.addEventListener("load",function(){setTimeout(go,2950)});window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrollY>260)},{passive:true});document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#splash"))go()})})();</script>
 <div class="splash" id="splash" aria-hidden="true"><div class="tvs"><img alt="" src="/PAGODEDOMARCELINHO/logo.png"><div class="ldr"><i></i></div></div></div>
 
+<div id="fxl" aria-hidden="true"><i style="--l:13%;--d:-0.0s;--t:9s;--s:5px;--x:-40px;--tp:10%"></i><i style="--l:50%;--d:-1.9s;--t:14s;--s:8px;--x:-17px;--tp:39%"></i><i style="--l:87%;--d:-3.8s;--t:10s;--s:11px;--x:6px;--tp:68%"></i><i style="--l:30%;--d:-5.7s;--t:15s;--s:5px;--x:29px;--tp:9%"></i><i style="--l:67%;--d:-7.6s;--t:11s;--s:8px;--x:-28px;--tp:38%"></i><i style="--l:10%;--d:-9.5s;--t:16s;--s:11px;--x:-5px;--tp:67%"></i><i style="--l:47%;--d:-11.4s;--t:12s;--s:5px;--x:18px;--tp:8%"></i><i style="--l:84%;--d:-13.3s;--t:17s;--s:8px;--x:-39px;--tp:37%"></i><i style="--l:27%;--d:-1.2s;--t:13s;--s:11px;--x:-16px;--tp:66%"></i><i style="--l:64%;--d:-3.1s;--t:9s;--s:5px;--x:7px;--tp:7%"></i><i style="--l:7%;--d:-5.0s;--t:14s;--s:8px;--x:30px;--tp:36%"></i><i style="--l:44%;--d:-6.9s;--t:10s;--s:11px;--x:-27px;--tp:65%"></i><i style="--l:81%;--d:-8.8s;--t:15s;--s:5px;--x:-4px;--tp:6%"></i><i style="--l:24%;--d:-10.7s;--t:11s;--s:8px;--x:19px;--tp:35%"></i><i style="--l:61%;--d:-12.6s;--t:16s;--s:11px;--x:-38px;--tp:64%"></i><i style="--l:4%;--d:-0.5s;--t:12s;--s:5px;--x:-15px;--tp:5%"></i></div>
 <header class="top"><nav><a href="#sobre">Sobre</a><a href="#valor">Formatos</a><button class="btn b1 topcta" data-open type="button">Contratar</button></nav></header>
 <main>
-<section class="hero" id="inicio"><span class="sun" aria-hidden="true"></span><div class="wrap in"><a class="brand lgo" href="#inicio"><img alt="Pagode do Marcelinho" src="/PAGODEDOMARCELINHO/logo.png"></a><h1 class="sr">Pagode do Marcelinho</h1><div class="ph"><img data-m="hero" alt="Pagode do Marcelinho" src="/PAGODEDOMARCELINHO/hero.jpg"></div><p class="big">Samba e pagode para o seu evento</p><div class="btns"><button class="btn b1" data-open type="button">Contratar show</button><a class="btn b2" href="#valor">Ver o show</a></div></div><svg class="wv" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c120 40 240 40 360 0s240-40 360 0 240 40 360 0 240-40 360 0v50H0z" fill="#fff6e5"/></svg></section>
+<section class="hero" id="inicio"><span class="sun" aria-hidden="true"></span><div class="wrap in"><a class="brand lgo" href="#inicio"><img alt="Pagode do Marcelinho" src="/PAGODEDOMARCELINHO/logo.png"></a><h1 class="sr">Pagode do Marcelinho</h1><div class="ph"><img data-m="hero" alt="Pagode do Marcelinho" src="/PAGODEDOMARCELINHO/hero.jpg"></div><p class="big">Samba e pagode para o seu evento</p><div class="btns"><button class="btn b1" data-open type="button">Contratar show</button><a class="btn b2" href="#valor">Ver o show</a></div></div><i class="fb" aria-hidden="true"></i></section>
 
 <section class="bio" id="sobre"><div class="wrap bw"><div class="bfoto rv"><img data-m="bio" loading="lazy" alt="Marcelinho com o cavaquinho" src="/PAGODEDOMARCELINHO/bio.jpg"></div><div class="biotx">
 <div class="eb rv">Muito prazer</div><h2 class="st rv">Quem é o <span>Marcelinho</span></h2>
