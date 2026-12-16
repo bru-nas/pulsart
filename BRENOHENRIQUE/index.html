@@ -564,6 +564,13 @@ html.ui2 .hero .in>*{transition-duration:.9s}
 #valor .fmts>.fc:nth-child(3){transition-delay:.45s!important}
 #valor .fmts>.fc:nth-child(4){transition-delay:.6s!important}
 #valor .fmts>.pal{transition-delay:.75s!important}
+/* v41 formatos: aparecem um a um conforme desce a pagina */
+#valor .rv,#valor.bgs .rv{transition-duration:.9s!important;transform:translateY(60px) scale(.96)}
+#valor .rv.in{transform:none}
+#valor .fmts>.fc:nth-child(1){transition-delay:0s!important}
+#valor .fmts>.fc:nth-child(2){transition-delay:.12s!important}
+#valor .fmts>.fc:nth-child(3){transition-delay:.12s!important}
+#valor .fmts>.fc:nth-child(4){transition-delay:.12s!important}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0b0c10;overflow:auto;display:none;color:#e7ebf5;font-family:'Jost',system-ui,sans-serif}
