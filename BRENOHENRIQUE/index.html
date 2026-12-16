@@ -571,6 +571,13 @@ html.ui2 .hero .in>*{transition-duration:.9s}
 #valor .fmts>.fc:nth-child(2){transition-delay:.12s!important}
 #valor .fmts>.fc:nth-child(3){transition-delay:.12s!important}
 #valor .fmts>.fc:nth-child(4){transition-delay:.12s!important}
+/* v43 bio: sem preto cortando a cabeca */
+#sobre .biofoto:before{display:none!important}
+#sobre .biofoto img{object-position:50% 0%!important}
+#depoimentos.dep{margin-bottom:28px}
+.bio .biofoto:after{background:linear-gradient(180deg,rgba(7,8,11,.55) 0%,rgba(7,8,11,0) 7%,rgba(7,8,11,0) 66%,var(--bg) 100%)}
+@media(min-width:900px){#sobre .biofoto:after{background:linear-gradient(90deg,rgba(7,8,11,.85) 0%,rgba(7,8,11,.1) 60%),linear-gradient(180deg,rgba(7,8,11,.5),transparent 8%,transparent 85%,var(--bg))}}
+@media(min-width:900px){#sobre .wrap{margin-left:max(24px,6vw);margin-right:auto;max-width:640px;width:auto}}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0b0c10;overflow:auto;display:none;color:#e7ebf5;font-family:'Jost',system-ui,sans-serif}
