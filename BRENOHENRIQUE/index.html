@@ -517,6 +517,46 @@ html.ui2 .hero .in>*{transition-duration:.9s}
 #depoimentos .bgi img{filter:saturate(1.08) brightness(1);transform:none}
 #depoimentos .bgi:after{background:linear-gradient(180deg,rgba(7,8,11,.5) 0%,rgba(7,8,11,.22) 30%,rgba(7,8,11,.3) 70%,rgba(7,8,11,.62) 100%)}
 @media(min-width:900px){#depoimentos.dep{margin:50px auto 70px;max-width:1120px;border-radius:44px;padding:76px 0 64px}}
+/* v36 desktop: depoimentos em quadrados maiores */
+@media(min-width:900px){
+ #depoimentos .prints .tile{flex:0 0 440px!important;width:440px;height:440px;aspect-ratio:1/1;display:grid;place-items:center;padding:14px;border-radius:30px}
+ #depoimentos .prints .tile img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:18px}
+ #depoimentos .prints{gap:44px!important}
+}
+
+/* v37 galeria: grade + zoom */
+#fx .gg{height:100%;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 12px 14px;align-content:start;-webkit-overflow-scrolling:touch}
+#fx .gb{padding:0;border:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:#0e1016;cursor:zoom-in}
+#fx .gb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+#fx .gb:hover img{transform:scale(1.06)}
+#gv .gs img{cursor:zoom-out}
+@media(min-width:900px){#fx .gg{grid-template-columns:repeat(4,1fr)}}
+
+/* v38 fotos aparecem aos poucos + zoom pra frente */
+#fx .gb{opacity:0;transform:scale(.8) translateY(14px);animation:gbin .55s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.75s + var(--i,0)*70ms)}
+@keyframes gbin{to{opacity:1;transform:none}}
+#gv{opacity:0;transition:opacity .3s}
+#gv.on{opacity:1}
+#gv .gvs{transform:scale(.55);transform-origin:var(--ox,50%) var(--oy,50%);transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+#gv.on .gvs{transform:none}
+#fx .gg{grid-auto-rows:max-content}
+#fx .gb{position:relative;display:block;width:100%;height:0;padding:0 0 133%;aspect-ratio:auto}
+#fx .gb img{position:absolute;inset:0}
+#gv .gs img{max-height:calc(100svh - 86px);max-width:100%;width:auto;height:auto}
+/* v39 duvidas no fim com foto, cards e depoimentos maiores */
+#faq.faq{padding:90px 0}
+#faq .bgi img{object-position:50% 40%}
+#faq .bgi:after{background:linear-gradient(180deg,var(--bg) 0%,rgba(7,8,11,.62) 16%,rgba(7,8,11,.7) 84%,var(--bg) 100%)}
+.fc{height:215px}
+.fcx b{font-size:2.4rem}
+@media(min-width:900px){
+ .fc{height:250px}
+ #valor .wrap{max-width:720px}
+ #depoimentos .prints .tile{flex:0 0 540px!important;width:540px;height:540px}
+}
+@media(max-width:899px){#depoimentos .prints .tile{flex-basis:80%!important}}
+#faq.faq{max-width:none;margin:0;width:100%}
+#faq.faq>.wrap{max-width:780px}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0b0c10;overflow:auto;display:none;color:#e7ebf5;font-family:'Jost',system-ui,sans-serif}
@@ -698,15 +738,6 @@ init();window.addEventListener("load",init);window.addEventListener("resize",ini
 <section class="feat" id="pista"><div class="featph" aria-hidden="true"><img loading="lazy" alt="" src="/BRENOHENRIQUE/p1.jpg"></div><div class="wrap"><div class="featg g rv"><div class="eb">Todo mundo canta junto</div><h2 class="st">A pista <span>inteira</span> no refrão</h2><p>Do primeiro convidado à noiva, eu levo o microfone para quem está na festa. É assim que um casamento vira memória.</p><button class="btn b1" data-open type="button">Quero esse show no meu evento</button></div></div></section>
 
 
-<section class="faq" id="faq"><div class="wrap"><div class="rv" style="max-width:780px;margin:0 auto"><div class="eb">Dúvidas frequentes</div><h2 class="st">Tudo o que você <span>precisa saber</span></h2></div><div class="faq">
-<details class="rv"><summary>Podemos escolher músicas para o repertório?</summary><p>Sim. Ajustamos o repertório para incluir músicas especiais e momentos significativos para o evento e o público. Perto do evento marcamos uma reunião online de alinhamento comigo, para entender a sua preferência.</p></details>
-<details class="rv"><summary>Quanto tempo dura o show?</summary><p>O show tem 2 horas, mas pode ser ajustado conforme a necessidade do evento, ficando combinado entre contratante e contratado.</p></details>
-<details class="rv"><summary>Você só canta sertanejo?</summary><p>Não. Meu repertório é variado, com outros estilos para agradar a todos, mas a essência é o sertanejo.</p></details>
-<details class="rv"><summary>Vocês fornecem som e iluminação?</summary><p>Se o contratante quiser o show com estrutura completa de som e iluminação, sim. Temos parceiros de som, palco e iluminação de alta qualidade, e indicamos bandas, DJs e o que mais precisar para uma experiência completa.</p></details>
-<details class="rv"><summary>Trabalham com contrato formal?</summary><p>Sim. É a melhor forma de garantir segurança e profissionalismo para as duas partes.</p></details>
-<details class="rv"><summary>Tem disponibilidade para viajar?</summary><p>Sim. Atendemos eventos em qualquer região do país, e fora dele também, com ajuste no orçamento por causa de deslocamento, diárias da equipe, hospedagem e outros custos.</p></details>
-<details class="rv"><summary>Qual é o diferencial?</summary><p>O público sente tudo: a verdade, a entrega, a presença, a qualidade musical, o profissionalismo de todos e o meu carinho e o de toda a equipe quando subimos no palco. Cada evento tem o seu repertório único.</p></details>
-</div></div></section>
 
 <section class="valor bgs" id="valor"><div class="wrap"><div class="rv" style="text-align:center"><div class="eb">Formatos</div><h2 class="st">Formatos de <span>show</span></h2></div>
 <div class="fmts">
@@ -725,6 +756,16 @@ init();window.addEventListener("load",init);window.addEventListener("resize",ini
 </div>
 <div id="fx" aria-hidden="true"><div class="fxbg"></div><div class="fxc"><div class="fxin"><div class="fxf"></div><div class="fxb"><div class="fxh"><b></b><span class="fxn"></span><button type="button" class="fxx" aria-label="Fechar">✕</button></div><div class="fxbody"></div><button type="button" class="fxa fxp" aria-label="Anterior">‹</button><button type="button" class="fxa fxq" aria-label="Próximo">›</button></div></div></div></div>
 </section>
+<section class="faq bgs" id="faq"><div class="bgi" aria-hidden="true"><img loading="lazy" alt="" src="/BRENOHENRIQUE/bg_faq.jpg"></div><div class="wrap"><div class="rv" style="max-width:780px;margin:0 auto"><div class="eb">Dúvidas frequentes</div><h2 class="st">Tudo o que você <span>precisa saber</span></h2></div><div class="faq">
+<details class="rv"><summary>Podemos escolher músicas para o repertório?</summary><p>Sim. Ajustamos o repertório para incluir músicas especiais e momentos significativos para o evento e o público. Perto do evento marcamos uma reunião online de alinhamento comigo, para entender a sua preferência.</p></details>
+<details class="rv"><summary>Quanto tempo dura o show?</summary><p>O show tem 2 horas, mas pode ser ajustado conforme a necessidade do evento, ficando combinado entre contratante e contratado.</p></details>
+<details class="rv"><summary>Você só canta sertanejo?</summary><p>Não. Meu repertório é variado, com outros estilos para agradar a todos, mas a essência é o sertanejo.</p></details>
+<details class="rv"><summary>Vocês fornecem som e iluminação?</summary><p>Se o contratante quiser o show com estrutura completa de som e iluminação, sim. Temos parceiros de som, palco e iluminação de alta qualidade, e indicamos bandas, DJs e o que mais precisar para uma experiência completa.</p></details>
+<details class="rv"><summary>Trabalham com contrato formal?</summary><p>Sim. É a melhor forma de garantir segurança e profissionalismo para as duas partes.</p></details>
+<details class="rv"><summary>Tem disponibilidade para viajar?</summary><p>Sim. Atendemos eventos em qualquer região do país, e fora dele também, com ajuste no orçamento por causa de deslocamento, diárias da equipe, hospedagem e outros custos.</p></details>
+<details class="rv"><summary>Qual é o diferencial?</summary><p>O público sente tudo: a verdade, a entrega, a presença, a qualidade musical, o profissionalismo de todos e o meu carinho e o de toda a equipe quando subimos no palco. Cada evento tem o seu repertório único.</p></details>
+</div></div></section>
+<section class="cta" id="contato"><div class="ctaph" aria-hidden="true"><img data-m="palco" loading="lazy" alt="" src="/BRENOHENRIQUE/img10.jpg"></div><div class="ctatx"><h2 class="rv">Se prepare para um dos <em>melhores shows da sua vida</em></h2><p class="rv">Chame no WhatsApp e garanta a data do seu evento comigo.</p><div class="btns rv"><button class="btn b1" data-open type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.46-9.44 2.52 0 4.9.99 6.68 2.77a9.4 9.4 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.43 9.45zM20.1 3.9A11.4 11.4 0 0 0 12.04.5C5.74.5.6 5.63.6 11.93c0 2.02.53 3.98 1.53 5.72L.5 23.5l6.02-1.58a11.4 11.4 0 0 0 5.52 1.4h.01c6.3 0 11.44-5.13 11.44-11.43 0-3.05-1.19-5.92-3.4-8.09z"/></svg> Chamar no WhatsApp</button><a class="btn b2" href="https://www.instagram.com/brenohenriquecantor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.3 5.6a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg> @brenohenriquecantor</a></div></div></section>
 </main>
 <footer><img class="lgo" alt="Breno Henrique" src="/BRENOHENRIQUE/img1.png"><span>© Breno Henrique</span></footer>
 <button id="fab" aria-label="WhatsApp" data-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.46-9.44 2.52 0 4.9.99 6.68 2.77a9.4 9.4 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.43 9.45zM20.1 3.9A11.4 11.4 0 0 0 12.04.5C5.74.5.6 5.63.6 11.93c0 2.02.53 3.98 1.53 5.72L.5 23.5l6.02-1.58a11.4 11.4 0 0 0 5.52 1.4h.01c6.3 0 11.44-5.13 11.44-11.43 0-3.05-1.19-5.92-3.4-8.09z"/></svg></button>
@@ -1416,7 +1457,7 @@ setTimeout(passo,300);
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
 /* ---------- cards que dão zoom, giram e mostram os vídeos ---------- */
 var fx=$("#fx"),fxc=$(".fxc",fx),fxin=$(".fxin",fx),fxf=$(".fxf",fx),body=$(".fxbody",fx),tit=$(".fxh b",fx),num=$(".fxn",fx);
-var grp=null,busy=false,A1=null,A2=null,aberto=false;
+var gimgs=[],grp=null,busy=false,A1=null,A2=null,aberto=false;
 function caixa(){var w=Math.min(innerWidth*.94,560),h=Math.min(innerHeight*.9,880);return{left:(innerWidth-w)/2,top:(innerHeight-h)/2,width:w,height:h}}
 function pausa(){$$("video").forEach(function(v){try{v.pause()}catch(e){}})}
 function atual(){return grp?Math.round(grp.scrollLeft/Math.max(1,grp.clientWidth)):0}
@@ -1427,8 +1468,10 @@ function abrir(card){
   var g=$('#fxsrc .vgrp[data-g="'+card.dataset.g+'"]');if(!g){busy=false;aberto=false;return}
   var r=card.getBoundingClientRect(),f=caixa();
   fxf.innerHTML="";var cl=card.cloneNode(true);cl.removeAttribute("data-g");fxf.appendChild(cl);
-  grp=g;body.innerHTML="";body.appendChild(g);g.scrollLeft=0;tit.textContent=$("b",card).textContent;cont();
-  g.onscroll=function(){cont();var i=atual();$$("video",g).forEach(function(v,k){if(k!==i)v.pause()})};
+  tit.textContent=$("b",card).textContent;body.innerHTML="";
+  if(card.dataset.g==="gal"){grp=null;grade(g)}else{
+  grp=g;body.appendChild(g);g.scrollLeft=0;cont();
+  g.onscroll=function(){cont();var i=atual();$$("video",g).forEach(function(v,k){if(k!==i)v.pause()})}}
   fxc.style.cssText="left:"+f.left+"px;top:"+f.top+"px;width:"+f.width+"px;height:"+f.height+"px";
   fx.classList.add("on");fx.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
   var dx=r.left+r.width/2-(f.left+f.width/2),dy=r.top+r.height/2-(f.top+f.height/2),sx=r.width/f.width,sy=r.height/f.height;
@@ -1442,16 +1485,41 @@ function fechar(){
   A1.reverse();A2.reverse();
   A2.onfinish=function(){
     fx.classList.remove("on");fx.setAttribute("aria-hidden","true");document.body.style.overflow="";
-    if(grp){grp.onscroll=null;$("#fxsrc").appendChild(grp)}grp=null;A1.cancel();A2.cancel();busy=false;aberto=false};
+    if(grp){grp.onscroll=null;$("#fxsrc").appendChild(grp)}grp=null;body.innerHTML="";lbx();A1.cancel();A2.cancel();busy=false;aberto=false};
 }
+
+/* ---------- galeria: grade de fotos + zoom ---------- */
+var lb=null,lbs=null,lbn=null,lbOn=false;
+function thumb(s){return s.replace(/\/g(\d\d)\.jpg$/,"/g$1t.jpg")}
+function grade(g){
+  gimgs=$$("img",g).map(function(i){return{full:i.getAttribute("src"),alt:i.alt}});
+  var gg=document.createElement("div");gg.className="gg";
+  gimgs.forEach(function(o,k){var b=document.createElement("button");b.type="button";b.className="gb";b.style.setProperty("--i",k);b.setAttribute("aria-label",o.alt);
+    var im=document.createElement("img");im.loading="lazy";im.decoding="async";im.alt=o.alt;im.src=thumb(o.full);b.appendChild(im);b.onclick=function(){lbo(k,b)};gg.appendChild(b)});
+  body.appendChild(gg);num.textContent=gimgs.length+" fotos";
+}
+function lbmk(){
+  lb=document.createElement("div");lb.id="gv";lb.setAttribute("aria-hidden","true");
+  lb.innerHTML='<div class="gvh"><span class="gvn"></span><button type="button" class="gvx" aria-label="Fechar">✕</button></div><div class="gvs"></div>';
+  document.body.appendChild(lb);lbs=$(".gvs",lb);lbn=$(".gvn",lb);
+  gimgs.forEach(function(o){var f=document.createElement("figure");f.className="gs";var im=document.createElement("img");im.alt=o.alt;im.dataset.full=o.full;im.dataset.t=thumb(o.full);im.src=im.dataset.t;f.appendChild(im);lbs.appendChild(f)});
+  lbs.addEventListener("scroll",lbm,{passive:true});$(".gvx",lb).onclick=lbc;
+  lb.addEventListener("click",function(e){if(e.target===lb||e.target.classList.contains("gs"))lbc()});
+}
+function lbi(){return Math.round(lbs.scrollLeft/Math.max(1,lbs.clientWidth))}
+function lbl(i){var f=$$(".gs",lbs)[i];if(!f)return;var im=$("img",f);if(im&&im.src.indexOf(im.dataset.full)<0)im.src=im.dataset.full}
+function lbm(){var i=lbi();lbn.textContent=(i+1)+" / "+gimgs.length;lbl(i-1);lbl(i);lbl(i+1)}
+function lbo(k,el){if(!lb)lbmk();if(el){var r=el.getBoundingClientRect();lb.style.setProperty("--ox",(r.left+r.width/2)+"px");lb.style.setProperty("--oy",(r.top+r.height/2)+"px")}lbOn=true;lb.classList.add("on");lb.setAttribute("aria-hidden","false");lbs.scrollLeft=k*lbs.clientWidth;lbm()}
+function lbc(){if(!lb)return;lbOn=false;lb.classList.remove("on");lb.setAttribute("aria-hidden","true")}
+function lbx(){lbc();if(lb){lb.remove();lb=null}}
 $$(".fc[data-g]").forEach(function(c){c.addEventListener("click",function(){abrir(c)})});
 $(".fxx",fx).onclick=fechar;$(".fxbg",fx).onclick=fechar;
 $(".fxp",fx).onclick=function(){ir(-1)};$(".fxq",fx).onclick=function(){ir(1)};
 document.addEventListener("play",function(e){$$("video,audio").forEach(function(v){if(v!==e.target)v.pause()})},true);
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape")fechar();
-  if(e.key==="ArrowRight"&&aberto)ir(1);
-  if(e.key==="ArrowLeft"&&aberto)ir(-1)});
+  if(e.key==="Escape"){if(lbOn)lbc();else fechar()}
+  if(e.key==="ArrowRight"){if(lbOn)lbs.scrollBy({left:lbs.clientWidth,behavior:"smooth"});else if(aberto)ir(1)}
+  if(e.key==="ArrowLeft"){if(lbOn)lbs.scrollBy({left:-lbs.clientWidth,behavior:"smooth"});else if(aberto)ir(-1)}});
 /* ---------- audio (aparece so quando o artista coloca um) ---------- */
 var pal=$("#pal"),au=$("audio",pal),pp=$(".pp",pal);
 function vis(){pal.hidden=!(au.getAttribute("src")||au.dataset.rem)}
