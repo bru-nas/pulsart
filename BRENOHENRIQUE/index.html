@@ -439,6 +439,62 @@ html.ui2 .hero .in>*{transition-duration:.9s}
 @media(min-width:900px){#depoimentos .prints{gap:40px!important}}
 @media(max-width:899px){#depoimentos .prints .tile{flex-basis:66%!important}}
 
+/* v32 formatos com cards que giram, galeria e audio */
+#valor .fmts{display:grid;gap:14px;margin-top:26px}
+.fc{position:relative;display:block;width:100%;height:176px;padding:0;border:1px solid var(--ln);border-radius:26px;overflow:hidden;cursor:pointer;text-align:left;color:#fff;font:inherit;background:#0e1016;-webkit-tap-highlight-color:transparent;transition:transform .35s,border-color .35s}
+.fc:active{transform:scale(.985)}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;transition:transform .8s}
+.fc:hover img{transform:scale(1.05)}
+.fc:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,11,.88) 0%,rgba(7,8,11,.55) 55%,rgba(7,8,11,.15) 100%)}
+.fcx{position:absolute;z-index:2;left:0;bottom:0;right:0;padding:18px 22px;display:grid;gap:3px}
+.fcx small{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;font-weight:800;color:var(--b)}
+.fcx b{font-family:var(--fh);font-weight:400;font-size:2.1rem;line-height:1;letter-spacing:.02em}
+.fcx em{font-style:normal;font-size:.88rem;color:#d4d9e8}
+.fbt{justify-self:start;margin-top:8px;font-style:normal;font-size:.8rem;font-weight:700;padding:8px 16px;border-radius:999px;background:linear-gradient(120deg,#fff,#b9c2d6);color:#10131b}
+#valor .gt{display:flex;align-items:center;gap:16px;width:100%;padding:12px;border-radius:26px;border:1px solid var(--ln);background:linear-gradient(145deg,rgba(14,16,22,.62),rgba(14,16,22,.42));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);color:#fff;font:inherit;text-align:left;cursor:pointer}
+#valor .gm{display:flex;flex:none}
+#valor .gm u{width:62px;height:76px;border-radius:14px;background-size:cover;background-position:center;border:2px solid #0e1016;margin-left:-16px;transform:rotate(-5deg)}
+#valor .gm u:first-child{margin-left:0}#valor .gm u:nth-child(2){transform:rotate(2deg);z-index:1}#valor .gm u:nth-child(3){transform:rotate(7deg)}
+#valor .gtx b{display:block;font-family:var(--fh);font-weight:400;font-size:1.7rem;line-height:1}
+#valor .gtx em{font-style:normal;font-size:.88rem;color:#cfd3e2}
+#valor .pal{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:999px;border:1px solid var(--ln);background:linear-gradient(145deg,rgba(14,16,22,.62),rgba(14,16,22,.42));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#valor .pal[hidden]{display:none}
+#valor .pp{flex:none;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;font-size:1.1rem;background:linear-gradient(120deg,#fff,#b9c2d6);color:#10131b}
+#valor .ptx b{display:block;font-weight:700}#valor .ptx em{font-style:normal;font-size:.82rem;color:#cfd3e2}
+#valor .fmts>.fc:nth-child(1){transition-delay:1.7s}#valor .fmts>.fc:nth-child(2){transition-delay:2s}#valor .fmts>.fc:nth-child(3){transition-delay:2.3s}#valor .fmts>.gt{transition-delay:2.6s}#valor .fmts>.pal{transition-delay:2.9s}
+@media(min-width:900px){.fc{height:190px}}
+/* tela que gira */
+#fx{position:fixed;inset:0;z-index:200;display:none;perspective:1600px}
+#fx.on{display:block}
+#fx .fxbg{position:absolute;inset:0;background:rgba(4,5,8,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .45s}
+#fx.on .fxbg{opacity:1}
+#fx .fxc{position:absolute}
+#fx .fxin{position:absolute;inset:0;transform-style:preserve-3d}
+#fx .fxf,#fx .fxb{position:absolute;inset:0;border-radius:26px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#fx .fxf{background:#0e1016}#fx .fxf .fc{height:100%;border-radius:0;border:0}
+#fx .fxb{transform:rotateY(180deg);background:#07080b;border:1px solid var(--ln);display:flex;flex-direction:column}
+#fx .fxh{display:flex;align-items:center;gap:12px;padding:14px 16px 10px}
+#fx .fxh b{flex:1;font-family:var(--fh);font-weight:400;font-size:1.7rem;line-height:1}
+#fx .fxn{font-size:.82rem;color:var(--mut);font-weight:700}
+#fx .fxx{width:38px;height:38px;border-radius:50%;border:1px solid var(--ln);background:rgba(255,255,255,.08);color:#fff;font-size:1rem;cursor:pointer}
+#fx .fxbody{flex:1;min-height:0;position:relative}
+#fx .vgrp{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#fx .vgrp::-webkit-scrollbar{display:none}
+#fx .vi{flex:0 0 100%;height:100%;scroll-snap-align:center;padding:0 12px 14px}
+#fx .vi video{width:100%;height:100%;object-fit:contain;background:#000;border-radius:18px;display:block}
+.fxa{position:absolute;top:50%;z-index:5;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:1px solid var(--ln);background:rgba(10,12,18,.62);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;display:none}
+.fxp,.gvp{left:10px}.fxq,.gvq{right:10px}
+@media(hover:hover) and (min-width:700px){.fxa{display:block}}
+/* galeria em tela cheia */
+#gv{position:fixed;inset:0;z-index:210;background:#05060a;display:none;flex-direction:column}
+#gv.on{display:flex}
+#gv .gvh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;color:#fff;font-weight:700}
+#gv .gvx{width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:1rem}
+#gv .gvs{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#gv .gvs::-webkit-scrollbar{display:none}
+#gv .gs{flex:0 0 100%;height:100%;margin:0;scroll-snap-align:center;display:grid;place-items:center;padding:0 8px 18px}
+#gv .gs img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px}
+
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0b0c10;overflow:auto;display:none;color:#e7ebf5;font-family:'Jost',system-ui,sans-serif}
 #pn.on{display:block}
@@ -632,7 +688,21 @@ init();window.addEventListener("load",init);window.addEventListener("resize",ini
 </div></div></section>
 
 <section class="valor bgs" id="valor"><div class="bgi" aria-hidden="true"><img loading="lazy" alt="" src="/BRENOHENRIQUE/bg_fmt.jpg"></div><div class="wrap"><div class="rv" style="text-align:center"><div class="eb">Formatos</div><h2 class="st">Formatos de <span>show</span></h2></div>
-<div class="fmts"><div class="fmt rv"><b>Formato 1</b><p>Descrição do formato</p></div><div class="fmt rv"><b>Formato 2</b><p>Descrição do formato</p></div><div class="fmt rv"><b>Formato 3</b><p>Descrição do formato</p></div></div></div></section>
+<div class="fmts">
+<button class="fc rv" type="button" data-g="banda"><img alt="Card Banda completa" loading="lazy" src="/BRENOHENRIQUE/g/fc1.jpg"><span class="fcx"><small>Grandes eventos</small><b>Banda completa</b><em>Casamentos, formaturas e 15 anos</em><i class="fbt">▶ Toque para ver o show</i></span></button>
+<button class="fc rv" type="button" data-g="acu"><img alt="Card Acústico" loading="lazy" src="/BRENOHENRIQUE/g/fc2.jpg"><span class="fcx"><small>Eventos mais intimistas</small><b>Acústico</b><em>Voz, violão e sanfona</em><i class="fbt">▶ Toque para ver o show</i></span></button>
+<button class="fc rv" type="button" data-g="bot"><img alt="Card Boteco do BH" loading="lazy" src="/BRENOHENRIQUE/g/fc3.jpg"><span class="fcx"><small>Conheça</small><b>Boteco do BH</b><em>O momento buteco no show</em><i class="fbt">▶ Toque para ver</i></span></button>
+<button class="gt rv" type="button" id="gabre"><span class="gm"><u style="background-image:url(/BRENOHENRIQUE/g/g10t.jpg)"></u><u style="background-image:url(/BRENOHENRIQUE/g/g05t.jpg)"></u><u style="background-image:url(/BRENOHENRIQUE/g/g13t.jpg)"></u></span><span class="gtx"><b>Galeria</b><em>Toque para ver as fotos</em></span></button>
+<div class="pal rv" id="pal" hidden><button class="pp" type="button" aria-label="Tocar áudio">▶</button><span class="ptx"><b>Ouça uma palinha</b><em>Toque para ouvir</em></span><audio preload="none"></audio></div>
+</div></div></section>
+
+<div id="fxsrc" hidden>
+<div class="vgrp" data-g="banda"><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/banda1.jpg" src="/BRENOHENRIQUE/v/banda1.mp4" aria-label="Banda completa – vídeo 1"></video></div><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/banda2.jpg" src="/BRENOHENRIQUE/v/banda2.mp4" aria-label="Banda completa – vídeo 2"></video></div><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/banda3.jpg" src="/BRENOHENRIQUE/v/banda3.mp4" aria-label="Banda completa – vídeo 3"></video></div><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/banda4.jpg" src="/BRENOHENRIQUE/v/banda4.mp4" aria-label="Banda completa – vídeo 4"></video></div><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/banda5.jpg" src="/BRENOHENRIQUE/v/banda5.mp4" aria-label="Banda completa – vídeo 5"></video></div><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/banda6.jpg" src="/BRENOHENRIQUE/v/banda6.mp4" aria-label="Banda completa – vídeo 6"></video></div><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/banda7.jpg" src="/BRENOHENRIQUE/v/banda7.mp4" aria-label="Banda completa – vídeo 7"></video></div><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/banda8.jpg" src="/BRENOHENRIQUE/v/banda8.mp4" aria-label="Banda completa – vídeo 8"></video></div><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/banda9.jpg" src="/BRENOHENRIQUE/v/banda9.mp4" aria-label="Banda completa – vídeo 9"></video></div><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/banda10.jpg" src="/BRENOHENRIQUE/v/banda10.mp4" aria-label="Banda completa – vídeo 10"></video></div></div>
+<div class="vgrp" data-g="acu"><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/acu1.jpg" src="/BRENOHENRIQUE/v/acu1.mp4" aria-label="Acústico – vídeo 1"></video></div><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/acu2.jpg" src="/BRENOHENRIQUE/v/acu2.mp4" aria-label="Acústico – vídeo 2"></video></div><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/acu3.jpg" src="/BRENOHENRIQUE/v/acu3.mp4" aria-label="Acústico – vídeo 3"></video></div><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/acu4.jpg" src="/BRENOHENRIQUE/v/acu4.mp4" aria-label="Acústico – vídeo 4"></video></div><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/acu5.jpg" src="/BRENOHENRIQUE/v/acu5.mp4" aria-label="Acústico – vídeo 5"></video></div></div>
+<div class="vgrp" data-g="bot"><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/bot1.jpg" src="/BRENOHENRIQUE/v/bot1.mp4" aria-label="Boteco do BH – vídeo 1"></video></div><div class="vi"><video controls playsinline preload="none" poster="/BRENOHENRIQUE/v/bot2.jpg" src="/BRENOHENRIQUE/v/bot2.mp4" aria-label="Boteco do BH – vídeo 2"></video></div></div>
+</div>
+<div id="fx" aria-hidden="true"><div class="fxbg"></div><div class="fxc"><div class="fxin"><div class="fxf"></div><div class="fxb"><div class="fxh"><b></b><span class="fxn"></span><button type="button" class="fxx" aria-label="Fechar">✕</button></div><div class="fxbody"></div><button type="button" class="fxa fxp" aria-label="Anterior">‹</button><button type="button" class="fxa fxq" aria-label="Próximo">›</button></div></div></div></div>
+<div id="gv" aria-hidden="true"><div class="gvh"><span class="gvn"></span><button type="button" class="gvx" aria-label="Fechar">✕</button></div><div class="gvs"><figure class="gs"><img alt="Galeria – foto 1" src="/BRENOHENRIQUE/g/g01t.jpg" data-full="/BRENOHENRIQUE/g/g01.jpg"></figure><figure class="gs"><img alt="Galeria – foto 2" src="/BRENOHENRIQUE/g/g02t.jpg" data-full="/BRENOHENRIQUE/g/g02.jpg"></figure><figure class="gs"><img alt="Galeria – foto 3" src="/BRENOHENRIQUE/g/g03t.jpg" data-full="/BRENOHENRIQUE/g/g03.jpg"></figure><figure class="gs"><img alt="Galeria – foto 4" src="/BRENOHENRIQUE/g/g04t.jpg" data-full="/BRENOHENRIQUE/g/g04.jpg"></figure><figure class="gs"><img alt="Galeria – foto 5" src="/BRENOHENRIQUE/g/g05t.jpg" data-full="/BRENOHENRIQUE/g/g05.jpg"></figure><figure class="gs"><img alt="Galeria – foto 6" src="/BRENOHENRIQUE/g/g06t.jpg" data-full="/BRENOHENRIQUE/g/g06.jpg"></figure><figure class="gs"><img alt="Galeria – foto 7" src="/BRENOHENRIQUE/g/g07t.jpg" data-full="/BRENOHENRIQUE/g/g07.jpg"></figure><figure class="gs"><img alt="Galeria – foto 8" src="/BRENOHENRIQUE/g/g08t.jpg" data-full="/BRENOHENRIQUE/g/g08.jpg"></figure><figure class="gs"><img alt="Galeria – foto 9" src="/BRENOHENRIQUE/g/g09t.jpg" data-full="/BRENOHENRIQUE/g/g09.jpg"></figure><figure class="gs"><img alt="Galeria – foto 10" src="/BRENOHENRIQUE/g/g10t.jpg" data-full="/BRENOHENRIQUE/g/g10.jpg"></figure><figure class="gs"><img alt="Galeria – foto 11" src="/BRENOHENRIQUE/g/g11t.jpg" data-full="/BRENOHENRIQUE/g/g11.jpg"></figure><figure class="gs"><img alt="Galeria – foto 12" src="/BRENOHENRIQUE/g/g12t.jpg" data-full="/BRENOHENRIQUE/g/g12.jpg"></figure><figure class="gs"><img alt="Galeria – foto 13" src="/BRENOHENRIQUE/g/g13t.jpg" data-full="/BRENOHENRIQUE/g/g13.jpg"></figure><figure class="gs"><img alt="Galeria – foto 14" src="/BRENOHENRIQUE/g/g14t.jpg" data-full="/BRENOHENRIQUE/g/g14.jpg"></figure><figure class="gs"><img alt="Galeria – foto 15" src="/BRENOHENRIQUE/g/g15t.jpg" data-full="/BRENOHENRIQUE/g/g15.jpg"></figure><figure class="gs"><img alt="Galeria – foto 16" src="/BRENOHENRIQUE/g/g16t.jpg" data-full="/BRENOHENRIQUE/g/g16.jpg"></figure><figure class="gs"><img alt="Galeria – foto 17" src="/BRENOHENRIQUE/g/g17t.jpg" data-full="/BRENOHENRIQUE/g/g17.jpg"></figure><figure class="gs"><img alt="Galeria – foto 18" src="/BRENOHENRIQUE/g/g18t.jpg" data-full="/BRENOHENRIQUE/g/g18.jpg"></figure><figure class="gs"><img alt="Galeria – foto 19" src="/BRENOHENRIQUE/g/g19t.jpg" data-full="/BRENOHENRIQUE/g/g19.jpg"></figure><figure class="gs"><img alt="Galeria – foto 20" src="/BRENOHENRIQUE/g/g20t.jpg" data-full="/BRENOHENRIQUE/g/g20.jpg"></figure><figure class="gs"><img alt="Galeria – foto 21" src="/BRENOHENRIQUE/g/g21t.jpg" data-full="/BRENOHENRIQUE/g/g21.jpg"></figure><figure class="gs"><img alt="Galeria – foto 22" src="/BRENOHENRIQUE/g/g22t.jpg" data-full="/BRENOHENRIQUE/g/g22.jpg"></figure><figure class="gs"><img alt="Galeria – foto 23" src="/BRENOHENRIQUE/g/g23t.jpg" data-full="/BRENOHENRIQUE/g/g23.jpg"></figure></div><button type="button" class="fxa gvp" aria-label="Anterior">‹</button><button type="button" class="fxa gvq" aria-label="Próxima">›</button></div>
 
 <section class="cta" id="contato"><div class="ctaph" aria-hidden="true"><img data-m="palco" loading="lazy" alt="" src="/BRENOHENRIQUE/img10.jpg"></div><div class="ctatx"><h2 class="rv">Se prepare para um dos <em>melhores shows da sua vida</em></h2><p class="rv">Chame no WhatsApp e garanta a data do seu evento comigo.</p><div class="btns rv"><button class="btn b1" data-open type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.46-9.44 2.52 0 4.9.99 6.68 2.77a9.4 9.4 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.43 9.45zM20.1 3.9A11.4 11.4 0 0 0 12.04.5C5.74.5.6 5.63.6 11.93c0 2.02.53 3.98 1.53 5.72L.5 23.5l6.02-1.58a11.4 11.4 0 0 0 5.52 1.4h.01c6.3 0 11.44-5.13 11.44-11.43 0-3.05-1.19-5.92-3.4-8.09z"/></svg> Chamar no WhatsApp</button><a class="btn b2" href="https://www.instagram.com/brenohenriquecantor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.3 5.6a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg> @brenohenriquecantor</a></div></div></section>
 </main>
@@ -719,7 +789,7 @@ init();window.addEventListener("load",init);window.addEventListener("resize",ini
 
 
 <script>
-const MEUZAP="5500000000000", LOGOD="/BRENOHENRIQUE/img11.png", $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const MEUZAP="5562998037976", LOGOD="/BRENOHENRIQUE/img11.png", $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const FORMATOS={"Show Breno Henrique": 15000};
 const NOME_ART="Breno Henrique";
 
@@ -1321,7 +1391,107 @@ function um(e){var s=D.getElementById("mb"+e.getAttribute("data-mb"));if(!s)retu
 function tudo(){q().forEach(um)}
 function passo(){if(!D.documentElement.classList.contains("go")){return setTimeout(passo,300)}var l=q();if(!l.length)return;if(um(l[0])){setTimeout(passo,150)}else setTimeout(passo,400)}
 setTimeout(passo,300);
-["pointerdown","touchstart","click","keydown"].forEach(function(t){D.addEventListener(t,function(){if(D.documentElement.classList.contains("go"))tudo()},true)})})();</script><script id="lbjs">(function(){function ini(){var D=document,t=[].slice.call(D.querySelectorAll(".gl .tile img")),i=0,lb=D.createElement("div");if(!t.length)return;lb.id="lb";
+["pointerdown","touchstart","click","keydown"].forEach(function(t){D.addEventListener(t,function(){if(D.documentElement.classList.contains("go"))tudo()},true)})})();</script><script id="fmtjs">
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+/* ---------- cards que dão zoom, giram e mostram os vídeos ---------- */
+var fx=$("#fx"),fxc=$(".fxc",fx),fxin=$(".fxin",fx),fxf=$(".fxf",fx),body=$(".fxbody",fx),tit=$(".fxh b",fx),num=$(".fxn",fx);
+var grp=null,busy=false,A1=null,A2=null,aberto=false;
+function caixa(){var w=Math.min(innerWidth*.94,560),h=Math.min(innerHeight*.9,880);return{left:(innerWidth-w)/2,top:(innerHeight-h)/2,width:w,height:h}}
+function pausa(){$$("video").forEach(function(v){try{v.pause()}catch(e){}})}
+function atual(){return grp?Math.round(grp.scrollLeft/Math.max(1,grp.clientWidth)):0}
+function cont(){if(!grp)return;var t=$$(".vi",grp).length;num.textContent=(atual()+1)+" / "+t}
+function ir(d){if(!grp)return;grp.scrollBy({left:d*grp.clientWidth,behavior:"smooth"})}
+function abrir(card){
+  if(busy||aberto)return;busy=true;aberto=true;
+  var g=$('#fxsrc .vgrp[data-g="'+card.dataset.g+'"]');if(!g){busy=false;aberto=false;return}
+  var r=card.getBoundingClientRect(),f=caixa();
+  fxf.innerHTML="";var cl=card.cloneNode(true);cl.removeAttribute("data-g");fxf.appendChild(cl);
+  grp=g;body.innerHTML="";body.appendChild(g);g.scrollLeft=0;tit.textContent=$("b",card).textContent;cont();
+  g.onscroll=function(){cont();var i=atual();$$("video",g).forEach(function(v,k){if(k!==i)v.pause()})};
+  fxc.style.cssText="left:"+f.left+"px;top:"+f.top+"px;width:"+f.width+"px;height:"+f.height+"px";
+  fx.classList.add("on");fx.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+  var dx=r.left+r.width/2-(f.left+f.width/2),dy=r.top+r.height/2-(f.top+f.height/2),sx=r.width/f.width,sy=r.height/f.height;
+  var o={duration:780,easing:"cubic-bezier(.22,.8,.2,1)",fill:"both"};
+  A1=fxc.animate([{transform:"translate("+dx+"px,"+dy+"px) scale("+sx+","+sy+")"},{transform:"none"}],o);
+  A2=fxin.animate([{transform:"rotateY(0deg)"},{transform:"rotateY(180deg)"}],o);
+  A2.onfinish=function(){busy=false};
+}
+function fechar(){
+  if(busy||!aberto)return;busy=true;pausa();
+  A1.reverse();A2.reverse();
+  A2.onfinish=function(){
+    fx.classList.remove("on");fx.setAttribute("aria-hidden","true");document.body.style.overflow="";
+    if(grp){grp.onscroll=null;$("#fxsrc").appendChild(grp)}grp=null;A1.cancel();A2.cancel();busy=false;aberto=false};
+}
+$$(".fc[data-g]").forEach(function(c){c.addEventListener("click",function(){abrir(c)})});
+$(".fxx",fx).onclick=fechar;$(".fxbg",fx).onclick=fechar;
+$(".fxp",fx).onclick=function(){ir(-1)};$(".fxq",fx).onclick=function(){ir(1)};
+document.addEventListener("play",function(e){$$("video,audio").forEach(function(v){if(v!==e.target)v.pause()})},true);
+/* ---------- galeria em tela cheia ---------- */
+var gv=$("#gv"),gs=$(".gvs",gv),figs=$$(".gs",gs),gn=$(".gvn",gv),gOn=false;
+function cheia(i){if(i<0||i>=figs.length)return;var im=$("img",figs[i]);if(!im||!im.dataset.full)return;var s=im.getAttribute("src")||"";if(/^(data|blob):/.test(s)||s===im.dataset.full)return;im.src=im.dataset.full}
+function gi(){return Math.round(gs.scrollLeft/Math.max(1,gs.clientWidth))}
+function gmarca(){var i=gi();gn.textContent=(i+1)+" / "+figs.length;cheia(i-1);cheia(i);cheia(i+1)}
+gs.addEventListener("scroll",gmarca,{passive:true});
+function gabre(i){gOn=true;gv.classList.add("on");gv.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";gs.scrollLeft=(i||0)*gs.clientWidth;gmarca()}
+function gfecha(){gOn=false;gv.classList.remove("on");gv.setAttribute("aria-hidden","true");document.body.style.overflow=""}
+$("#gabre").onclick=function(){gabre(0)};$(".gvx",gv).onclick=gfecha;
+$(".gvp",gv).onclick=function(){gs.scrollBy({left:-gs.clientWidth,behavior:"smooth"})};$(".gvq",gv).onclick=function(){gs.scrollBy({left:gs.clientWidth,behavior:"smooth"})};
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){if(gOn)gfecha();else fechar()}
+  if(e.key==="ArrowRight"){if(gOn)gs.scrollBy({left:gs.clientWidth,behavior:"smooth"});else if(aberto)ir(1)}
+  if(e.key==="ArrowLeft"){if(gOn)gs.scrollBy({left:-gs.clientWidth,behavior:"smooth"});else if(aberto)ir(-1)}});
+/* ---------- audio (aparece so quando o artista coloca um) ---------- */
+var pal=$("#pal"),au=$("audio",pal),pp=$(".pp",pal);
+function vis(){pal.hidden=!(au.getAttribute("src")||au.dataset.rem)}
+new MutationObserver(vis).observe(au,{attributes:true,attributeFilter:["src","data-rem"]});vis();
+pp.onclick=function(){if(au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){})}else au.pause()};
+au.addEventListener("play",function(){pp.textContent="❚❚"});au.addEventListener("pause",function(){pp.textContent="▶"});au.addEventListener("ended",function(){pp.textContent="▶"});
+/* ---------- textos editaveis pelo painel ---------- */
+var SEL="main h2,main h3,main p,main summary,main q,main cite,main .eb,main .kick,main .big,main .sub,main .stats b,main .stats span,main .chips span,main .fcx small,main .fcx b,main .fcx em,main .fbt,main .gtx b,main .gtx em,main .ptx b,main .ptx em,main .btn";
+var SEC={inicio:"Topo",depoimentos:"Depoimentos",sobre:"Sobre",conheca:"Fotos",show:"O show",pista:"A pista",fotos:"No palco",faq:"Dúvidas",valor:"Formatos",contato:"Chamada final"};
+function marca(el){var c=el.cloneNode(true);$$("span,em,b,strong,i",c).forEach(function(x){x.replaceWith("*"+x.textContent+"*")});return c.textContent.replace(/\s+/g," ").trim()}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function tagDe(el){var x=el.querySelector("span,em,b,strong");if(x)return x.tagName.toLowerCase();return/^H/.test(el.tagName)?"span":"b"}
+function html(v,el){var t=el._tag||tagDe(el);return esc(v).replace(/\*(.+?)\*/g,"<"+t+">$1</"+t+">")}
+function hash(s){var x=5381;for(var i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return"t"+(x>>>0).toString(36)}
+var G={},ordem=[];
+$$(SEL).forEach(function(el){
+  if(el.closest("#v-app,#v-login,#v-ctr,#pn,.nopr,.sr,.top,#fx,#gv,footer"))return;
+  if(el.matches(".btn")&&(el.querySelector("svg")||!el.textContent.trim()))return;
+  if(el.querySelector("p,div,h2,h3,button,img,video,details"))return;
+  var o=marca(el);if(!o||/^\d+$/.test(o))return;
+  el._tag=tagDe(el);var id=hash(o);
+  if(!G[id]){var s=el.closest("section,.statsrow"),sid=s?(s.id||(s.classList.contains("statsrow")?"inicio":"")):"";G[id]={id:id,orig:o,els:[],sec:SEC[sid]||"Outros"};ordem.push(G[id])}
+  G[id].els.push(el)});
+function aplica(g,v){g.els.forEach(function(e){e.innerHTML=html(v,e)})}
+dbGet("textos/"+PAGE.art).then(function(d){if(!d)return;ordem.forEach(function(g){if(d[g.id]&&typeof d[g.id].v==="string")aplica(g,d[g.id].v)})}).catch(function(){});
+var tabs=$("#tabs2"),ctrB=tabs&&$('button[data-p="ctr"]',tabs),ctrP=$('#v-app .pane[data-p="ctr"]');
+if(tabs&&ctrB&&ctrP){
+  var b=document.createElement("button");b.dataset.p="tx";b.textContent="Textos";tabs.insertBefore(b,ctrB);
+  var d=document.createElement("div");d.className="pane";d.dataset.p="tx";
+  d.innerHTML='<div class="box"><h3>Textos do site</h3><p class="h">Troque aqui qualquer texto do site. Para destacar uma palavra com a cor do tema, coloque *asteriscos* em volta dela. Para voltar ao texto original, apague tudo e salve.</p><div id="tx-list"></div></div>';
+  ctrP.parentNode.insertBefore(d,ctrP);
+  var sec="",h="";
+  var est='width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid #242733;background:#0b0c10;color:#e7ebf5;font:inherit;font-size:15px;resize:vertical';
+  ordem.forEach(function(g){
+    if(g.sec!==sec){sec=g.sec;h+='<h3 style="margin:18px 0 6px;font-size:1rem;opacity:.8">'+esc(sec)+'</h3>'}
+    h+='<div class="it" data-id="'+g.id+'" style="display:block"><textarea rows="'+(g.orig.length>70?4:2)+'" style="'+est+'">'+esc(g.orig)+'</textarea><div class="row2" style="margin-top:8px"><button class="bt o" type="button">Salvar</button></div><div class="ex er" style="min-height:0"></div></div>'});
+  $("#tx-list").innerHTML=h;
+  $("#tx-list").addEventListener("click",async function(e){
+    var bt=e.target.closest("button");if(!bt||bt.disabled)return;
+    var it=bt.closest(".it"),g=G[it.dataset.id],ta=$("textarea",it),er=$(".ex",it),v=ta.value.trim();er.textContent="";
+    if(v.length>400){er.textContent="Texto muito grande (máximo 400 letras).";return}
+    bt.disabled=true;
+    try{
+      if(!v||v===g.orig){await dbPut("textos/"+PAGE.art+"/"+g.id,null);aplica(g,g.orig);ta.value=g.orig;er.style.color="";er.textContent="Texto original no site."}
+      else{await dbPut("textos/"+PAGE.art+"/"+g.id,{v:v,ts:TS});aplica(g,v);er.style.color="#9fe0b0";er.textContent="Salvo. Já está no site."}
+    }catch(x){er.style.color="";er.textContent=x.status===401||x.status===403?"Não foi possível salvar (sua sessão pode ter expirado). Feche o painel e entre de novo.":"Erro ao salvar. Verifique a internet."}
+    bt.disabled=false})}
+})();
+</script>
+<script id="lbjs">(function(){function ini(){var D=document,t=[].slice.call(D.querySelectorAll(".gl .tile img")),i=0,lb=D.createElement("div");if(!t.length)return;lb.id="lb";
 lb.innerHTML='<button class="x" aria-label="Fechar">\u2715</button><button class="n l" aria-label="Anterior">\u2039</button><img alt=""><button class="n r" aria-label="Pr\u00f3xima">\u203A</button>';D.body.appendChild(lb);
 var im=lb.querySelector("img");
 function show(k){i=(k+t.length)%t.length;im.src=t[i].currentSrc||t[i].src;im.alt=t[i].alt;lb.classList.add("on")}
