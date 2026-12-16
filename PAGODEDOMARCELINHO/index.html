@@ -218,8 +218,6 @@ html.ui .hero .ph{animation:t8bn .8s .15s cubic-bezier(.34,1.56,.64,1) both,t8fl
 
 @keyframes fxdown{0%{transform:translate3d(0,-12vh,0) rotate(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translate3d(var(--x,40px),108vh,0) rotate(540deg);opacity:0}}
 @keyframes fxspin{to{transform:rotate(360deg)}}
-#fxl i:nth-child(3n){border:0;box-shadow:none;border-radius:50%;background:#ffc93c;width:calc(var(--s)*1.1);height:calc(var(--s)*1.1);animation:fxdown calc(var(--t)*1.3) var(--d) linear infinite}
-#fxl i:nth-child(3n+1){border:0;box-shadow:none;border-radius:3px;background:#ff6b4a;width:calc(var(--s)*.9);height:calc(var(--s)*1.6);animation:fxdown calc(var(--t)*1.5) var(--d) linear infinite}
 @media(max-width:700px){#fxl i:nth-child(n+13){display:none}}
 .sun:after{content:"";position:absolute;inset:-12%;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.55) 0 5deg,transparent 5deg 20deg);-webkit-mask:radial-gradient(circle,transparent 30%,#000 36%,transparent 70%);mask:radial-gradient(circle,transparent 30%,#000 36%,transparent 70%);animation:fxspin 70s linear infinite}
 .valor:before,.valor:after{content:"";position:absolute;left:0;right:0;height:76px;z-index:2;pointer-events:none;
@@ -230,6 +228,10 @@ html.ui .hero .ph{animation:t8bn .8s .15s cubic-bezier(.34,1.56,.64,1) both,t8fl
 .valor:after{bottom:-1px;background:#0b4f5c;animation:t8w 12s linear infinite}
 .valor{padding-top:100px;padding-bottom:110px}
 .cta{margin-top:-1px}
+
+/* só bolhas, poucas e bem de vez em quando */
+#fxl i:nth-child(n+6){display:none!important}
+#fxl i{animation-duration:calc(var(--t)*2.4)!important;animation-delay:calc(var(--d)*3.5)!important}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#072b33;overflow:auto;display:none;color:#fff6e5;font-family:'Nunito',system-ui,sans-serif}
