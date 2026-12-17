@@ -755,6 +755,7 @@ main>section.sin+section:before,main>section.sin:before{transform:scaleX(1)}
 
 
 .modal{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.modal .sheet{margin:auto;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.chip2 span{display:block;min-width:0;flex:1}.chip2 b{display:block;font-weight:700;line-height:1.25}.chip2 small{display:block;margin-top:3px;font-size:.78rem;line-height:1.3;opacity:.8}.chip2 em{flex:none;white-space:nowrap;font-style:normal;font-weight:700;margin-left:6px}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
@@ -1070,7 +1071,7 @@ v.addEventListener("ended",()=>{v.controls=false;c.classList.remove("on");v.load
 const modal=$("#modal");
 const PL=[{"n": "Voz e violão", "sub": "Voz e violão", "p": 1500}, {"n": "Acústico Animado", "sub": "Voz, violão e bateria", "p": 2500}, {"n": "Banda acústica", "sub": "Banda acústica", "p": 3800}, {"n": "Banda completa", "sub": "Banda completa", "p": 6500}];
 let esc_="";
-function chips(){ $("#chips").innerHTML=PL.map(p=>`<button type="button" class="chip2${p.n===esc_?" on":""}" role="radio" aria-checked="${p.n===esc_}" data-c="${p.n}"><span><b>${p.n}</b><small>${p.sub}</small></span>${p.p?`<em>R$ ${p.p.toLocaleString("pt-BR")}</em>`:""}</button>`).join("") }
+function chips(){ $("#chips").innerHTML=PL.map(p=>`<button type="button" class="chip2${p.n===esc_?" on":""}" role="radio" aria-checked="${p.n===esc_}" data-c="${p.n}"><span><b>${p.n}</b>${p.sub&&p.sub!==p.n?`<small>${p.sub}</small>`:""}</span>${p.p?`<em>R$ ${p.p.toLocaleString("pt-BR")}</em>`:""}</button>`).join("") }
 function abrir(o){ esc_=(o!==""&&o!=null&&PL[+o])?PL[+o].n:""; $("#fmtw").style.display=(o!==""&&o!=null&&PL[+o])?"none":""; chips(); $$(".er2").forEach(e=>e.style.display="none"); modal.classList.add("on"); document.body.style.overflow="hidden" }
 function fechar(){modal.classList.remove("on"); if(!pn.classList.contains("on"))document.body.style.overflow=""}
 document.addEventListener("click",e=>{
@@ -1684,6 +1685,9 @@ t.onclick=function(e){var r=t.getBoundingClientRect();if(a.duration){a.currentTi
 document.addEventListener("play",function(e){if(e.target.tagName==="VIDEO")all.forEach(function(o){o.querySelector("audio").pause()})},true)})();</script>
 <div id="pulsartCred"><style>#pulsartCred{display:block;position:relative;z-index:5;clear:both;box-sizing:border-box;width:100%;margin:0;padding:22px 16px 26px;background:#000;border-top:1px solid rgba(201,160,99,.22);text-align:center;font:300 12.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.06em;color:#a99a7c}#pulsartCred b{font-weight:500;color:#f3d9a4;letter-spacing:.14em}#pulsartCred a{display:block;margin-top:2px;color:#c9a063;text-decoration:none;letter-spacing:.1em}#pulsartCred a:hover{color:#f3d9a4}@media(max-width:640px){#pulsartCred{padding-bottom:88px}}@media print{#pulsartCred{display:none}}</style>Página criada por <b>PULSART</b> • Criatividade e tecnologia<a href="https://www.pulsart.com.br" target="_blank" rel="noopener">www.pulsart.com.br</a></div>
 <script src="https://pulsart.com.br/AGENDAVIDEO/av.js?v=2" defer></script>
-<script id="sinj">(function(){var s=[].slice.call(document.querySelectorAll("main>section"));if(!("IntersectionObserver" in window)){s.forEach(function(x){x.classList.add("sin")});return}
+<script id="mfixj">(function(){var v=window.visualViewport;function f(){var ms=document.querySelectorAll(".modal");for(var i=0;i<ms.length;i++){var m=ms[i],s=m.querySelector(".sheet");if(!m.classList.contains("on")){m.style.height="";m.style.top="";m.style.bottom="";if(s)s.style.maxHeight="";continue}if(v){m.style.bottom="auto";m.style.top=v.offsetTop+"px";m.style.height=v.height+"px";if(s)s.style.maxHeight=v.height+"px"}if(s)s.style.paddingBottom="120px"}}
+if(v){v.addEventListener("resize",f);v.addEventListener("scroll",f)}
+new MutationObserver(f).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
+document.addEventListener("focusin",function(e){var t=e.target;if(t&&t.closest&&t.closest(".sheet")){setTimeout(function(){try{t.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}},320)}});f()})();</script><script id="sinj">(function(){var s=[].slice.call(document.querySelectorAll("main>section"));if(!("IntersectionObserver" in window)){s.forEach(function(x){x.classList.add("sin")});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("sin");io.unobserve(e.target)}})},{threshold:.08});s.forEach(function(x){io.observe(x)})})();</script>
 </body></html>

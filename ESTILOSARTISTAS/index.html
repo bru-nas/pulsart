@@ -791,4 +791,7 @@ setTimeout(function(){requestAnimationFrame(step)},800)}
 function abrir(){if(done)return;done=true;sp.classList.add("out");
 setTimeout(function(){sp.style.display="none";draw()},1000);
 setTimeout(function(){sp.remove();document.documentElement.classList.remove("lock")},1100)}
-setTimeout(abrir,1700);sp.addEventListener("click",abrir)})();</script></body></html>
+setTimeout(abrir,1700);sp.addEventListener("click",abrir)})();</script><script id="mfixj">(function(){var v=window.visualViewport;function f(){var ms=document.querySelectorAll(".modal");for(var i=0;i<ms.length;i++){var m=ms[i],s=m.querySelector(".sheet");if(!m.classList.contains("on")){m.style.height="";m.style.top="";m.style.bottom="";if(s)s.style.maxHeight="";continue}if(v){m.style.bottom="auto";m.style.top=v.offsetTop+"px";m.style.height=v.height+"px";if(s)s.style.maxHeight=v.height+"px"}if(s)s.style.paddingBottom="120px"}}
+if(v){v.addEventListener("resize",f);v.addEventListener("scroll",f)}
+new MutationObserver(f).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
+document.addEventListener("focusin",function(e){var t=e.target;if(t&&t.closest&&t.closest(".sheet")){setTimeout(function(){try{t.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}},320)}});f()})();</script></body></html>

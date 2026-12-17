@@ -809,7 +809,7 @@ html.ui2 .hero .in>*{transition-duration:.9s}
 .previa .pvw{margin:6px 0 0;max-width:400px;width:100%}
 }
 </style>
-<style id="mfix">.modal{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.modal .sheet{margin:auto;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:max(28px,env(safe-area-inset-bottom))}</style></head><body>
+<style id="mfix">.modal{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.modal .sheet{margin:auto;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:max(28px,env(safe-area-inset-bottom))}</style><style id="chipfix">.chip2 span{display:block;min-width:0;flex:1}.chip2 b{display:block;font-weight:700;line-height:1.25}.chip2 small{display:block;margin-top:3px;line-height:1.3}.chip2 em{flex:none;white-space:nowrap;font-style:normal;font-weight:700;margin-left:6px}</style></head><body>
 <script>document.documentElement.classList.add("lock");(function(){var H=document.documentElement,f=false;function go(){if(f)return;f=true;H.classList.add("go");H.classList.remove("lock");setTimeout(function(){H.classList.add("ui")},250);setTimeout(function(){H.classList.add("ui2")},350);setTimeout(function(){var s=document.getElementById("splash");if(s)s.style.display="none"},50)}setTimeout(go,2950);window.addEventListener("load",function(){setTimeout(go,2950)});window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrollY>260)},{passive:true});document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#splash"))go()})})();</script>
 <div class="splash" id="splash" aria-hidden="true"><div class="tvs"><img alt="" src="/BRENOHENRIQUE/img1.png"><div class="ldr"><i></i></div></div></div>
 
@@ -997,7 +997,7 @@ v.addEventListener("ended",()=>{v.controls=false;c.classList.remove("on");v.load
 const modal=$("#modal");
 const PL=[[{"n": "Show Breno Henrique", "sub": "2 horas de show", "p": 15000}]][0];
 let esc_="";
-function chips(){ $("#chips").innerHTML=PL.map(p=>`<button type="button" class="chip2${p.n===esc_?" on":""}" role="radio" aria-checked="${p.n===esc_}" data-c="${p.n}"><span><b>${p.n}</b><small>${p.sub}</small></span>${p.p?`<em>R$ ${p.p.toLocaleString("pt-BR")}</em>`:""}</button>`).join("") }
+function chips(){ $("#chips").innerHTML=PL.map(p=>`<button type="button" class="chip2${p.n===esc_?" on":""}" role="radio" aria-checked="${p.n===esc_}" data-c="${p.n}"><span><b>${p.n}</b>${p.sub&&p.sub!==p.n?`<small>${p.sub}</small>`:""}</span>${p.p?`<em>R$ ${p.p.toLocaleString("pt-BR")}</em>`:""}</button>`).join("") }
 function abrir(o){ esc_=PL[0].n; $("#fmtw").style.display="none"; chips(); $$(".er2").forEach(e=>e.style.display="none"); modal.classList.add("on"); document.body.style.overflow="hidden" }
 function fechar(){modal.classList.remove("on"); if(!pn.classList.contains("on"))document.body.style.overflow=""}
 document.addEventListener("click",e=>{
@@ -1724,4 +1724,7 @@ var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconn
 <script id="dpar">(function(){var d=document.querySelector("#depoimentos"),tr=d&&d.querySelector(".prints"),w=d&&d.querySelector(".wrap");if(!tr||!w)return;
 function mk(c,t,dir){var b=document.createElement("button");b.type="button";b.className="dpar "+c;b.setAttribute("aria-label",dir<0?"Anterior":"Próximo");b.textContent=t;b.onclick=function(){var s=tr.querySelector(".tile"),st=s?s.getBoundingClientRect().width+40:600;tr.scrollBy({left:dir*st,behavior:"smooth"})};w.appendChild(b)}
 mk("l","‹",-1);mk("r","›",1)})();</script>
-</body></html>
+<script id="mfixj">(function(){var v=window.visualViewport;function f(){var ms=document.querySelectorAll(".modal");for(var i=0;i<ms.length;i++){var m=ms[i],s=m.querySelector(".sheet");if(!m.classList.contains("on")){m.style.height="";m.style.top="";m.style.bottom="";if(s)s.style.maxHeight="";continue}if(v){m.style.bottom="auto";m.style.top=v.offsetTop+"px";m.style.height=v.height+"px";if(s)s.style.maxHeight=v.height+"px"}if(s)s.style.paddingBottom="120px"}}
+if(v){v.addEventListener("resize",f);v.addEventListener("scroll",f)}
+new MutationObserver(f).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
+document.addEventListener("focusin",function(e){var t=e.target;if(t&&t.closest&&t.closest(".sheet")){setTimeout(function(){try{t.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}},320)}});f()})();</script></body></html>
