@@ -540,6 +540,10 @@ body{background:linear-gradient(180deg,#0b0306 0%,#1c0710 22%,#0b0306 42%,#24091
 .cta .ctatx{padding-bottom:40px}
 .cta .ctaph:after{background:linear-gradient(180deg,rgba(11,3,6,.3) 0%,rgba(11,3,6,0) 22%,rgba(11,3,6,.35) 52%,rgba(11,3,6,.92) 80%,#0b0306 100%)}
 @media(min-width:900px){.cta{min-height:100vh}.cta .ctaph img{object-position:50% 22%}}
+/* linhas douradas entre as secoes */
+main>section+section,footer{position:relative}
+main>section+section:before,footer:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;z-index:4;pointer-events:none;background:linear-gradient(90deg,transparent 0,rgba(232,196,108,.2) 12%,#e8c46c 50%,rgba(232,196,108,.2) 88%,transparent 100%);box-shadow:0 0 14px rgba(232,196,108,.25)}
+footer{border-top:0!important}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
