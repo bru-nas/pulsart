@@ -545,6 +545,31 @@ main>section+section,footer{position:relative}
 main>section+section:before,footer:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;z-index:4;pointer-events:none;background:linear-gradient(90deg,transparent 0,rgba(232,196,108,.2) 12%,#e8c46c 50%,rgba(232,196,108,.2) 88%,transparent 100%);box-shadow:0 0 14px rgba(232,196,108,.25)}
 footer{border-top:0!important}
 
+/* sem solucos na entrada: sem animacoes pesadas do hero, sem filtros extras no logo */
+.hero .photo,.hero .txt>*{animation:none!important}
+.hero h1{filter:none!important}
+.hero h1 img{filter:none!important}
+
+/* player de audio */
+.aps{display:grid;gap:14px;max-width:760px;margin:30px auto 34px}
+.ap{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid rgba(232,196,108,.3);border-radius:18px;background:linear-gradient(145deg,rgba(122,18,36,.28),rgba(11,3,6,.7))}
+.apb{flex:0 0 56px;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(180deg,#f6dc98,#b8924a);display:grid;place-items:center;box-shadow:0 8px 24px -10px rgba(232,196,108,.6)}
+.apb i{display:block;width:0;height:0;border-left:15px solid #1a0a0c;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.ap.on .apb i{width:16px;height:18px;border:0;margin:0;background:linear-gradient(90deg,#1a0a0c 0 36%,transparent 36% 64%,#1a0a0c 64%)}
+.apm{flex:1;min-width:0}
+.apm b{display:block;font-family:var(--fb);font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:.85rem;color:#f1e3bf}
+.apt{height:6px;border-radius:9px;background:rgba(232,196,108,.2);margin:10px 0 7px;cursor:pointer;position:relative}
+.apt:before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.apf{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#b8924a,#f6dc98)}
+.apm small{font-size:.78rem;color:#d9c79b;letter-spacing:.06em}
+.apm em{font-style:normal}
+/* depoimentos */
+.dep{padding:70px 0}
+.gdep{display:flex!important;gap:22px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-top:30px}
+.gdep .tile{flex:0 0 min(86vw,380px);border-radius:18px;overflow:hidden;border:1px solid rgba(232,196,108,.3);background:#101010;padding:0;aspect-ratio:auto!important;grid-column:auto!important;grid-row:auto!important}
+.gdep .tile img{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;display:block}
+@media(min-width:900px){.gdep .tile{flex:0 0 420px}}
+
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
 #pn.on{display:block}
@@ -670,7 +695,25 @@ footer{border-top:0!important}
 #pn .tp img{height:34px;width:auto}
 
 </style><style id="lbcss">.gl .tile{cursor:zoom-in}#lb{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;padding:18px;touch-action:none}#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;object-fit:contain;border:2px solid rgba(255,255,255,.85);border-radius:10px;box-shadow:0 10px 50px rgba(0,0,0,.7)}#lb .x{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.55);color:#fff;font:700 22px/1 sans-serif;cursor:pointer}#lb .n{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.55);color:#fff;font:700 26px/1 sans-serif;cursor:pointer}#lb.on img{animation:lbg .28s ease-out}@keyframes lbg{from{transform:scale(.82);opacity:.2}to{transform:scale(1);opacity:1}}.gl .tile{transition:filter .25s}.gl .tile.cor{filter:none!important}#lb .n.l{left:10px}#lb .n.r{right:10px}</style></head><body>
-<script>(function(){var H=document.documentElement;H.classList.add("go","ui","ui2");window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrollY>260)},{passive:true})})();</script>
+<style id="abrcss">
+#abr{position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 45%,#1d0810 0,#0b0306 62%);display:grid;place-items:center;transition:opacity .9s ease .1s,visibility 0s linear 1s}
+#abr.out{opacity:0;visibility:hidden}
+#abr .in{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;width:min(74vw,400px)}
+#abr .ln{height:1px;width:0;background:linear-gradient(90deg,transparent,#e8c46c,transparent);animation:abl 1.5s .2s cubic-bezier(.2,.7,.2,1) forwards}
+#abr .ln.b{animation-delay:.5s}
+#abr .lg{position:relative;width:100%;opacity:0;transform:scale(1.05);animation:abg 1.4s .45s ease forwards;-webkit-mask-image:linear-gradient(100deg,#000 0,#000 100%)}
+#abr .lg img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 30px rgba(232,196,108,.25))}
+#abr .lg:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#e8c46c 50%,transparent 70%) -150% 0/200% 100% no-repeat;-webkit-mask:url(/GUTODIDONE/logo.png) center/contain no-repeat;mask:url(/GUTODIDONE/logo.png) center/contain no-repeat;animation:abs 1.3s 1.25s ease forwards}
+@keyframes abl{to{width:100%}}
+@keyframes abg{to{opacity:1;transform:scale(1)}}
+@keyframes abs{to{background-position:250% 0}}
+html.abo{overflow:hidden}
+</style>
+<div id="abr" aria-hidden="true"><div class="in"><i class="ln"></i><div class="lg"><img alt="" src="/GUTODIDONE/logo.png"></div><i class="ln b"></i></div></div>
+<script>(function(){var H=document.documentElement,a=document.getElementById("abr"),f=false;H.classList.add("abo");
+function fim(){if(f)return;f=true;a.classList.add("out");H.classList.remove("abo");H.classList.add("go","ui","ui2");setTimeout(function(){a.remove()},1300)}
+var im=new Image();im.src='/GUTODIDONE/hero.jpg';var t0=Date.now();(im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){setTimeout(fim,Math.max(300,2700-(Date.now()-t0)))});setTimeout(fim,5000);a.addEventListener("click",fim);
+window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrollY>260)},{passive:true})})();</script>
 <header class="top"><div class="brand lgo"><img alt="Guto Di Done" src="/GUTODIDONE/logo.png"></div><nav><a href="#bio">Sobre</a><a href="#astral">Vídeos</a><a href="#ouca">Ouça</a><a href="#fotos">Fotos</a><a href="#valor">Formatos</a><button class="btn b1 topcta" data-open type="button">Contratar</button></nav></header>
 <main>
 <section class="hero" id="inicio"><i class="fa"></i><i class="fb"></i><div class="wrap hero-in">
@@ -697,6 +740,11 @@ footer{border-top:0!important}
 </div></div></section>
 
 <section class="pal" id="ouca"><div class="wrap"><div class="shead rv"><h2 class="st"><span class="sr">Ouça o Guto</span></h2></div>
+<div class="aps rv">
+<div class="ap" data-src="/GUTODIDONE/a/a1.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><b>Palinha 1</b><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">0:56</em></small></div><audio preload="none"></audio></div>
+<div class="ap" data-src="/GUTODIDONE/a/a2.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><b>Palinha 2</b><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">2:31</em></small></div><audio preload="none"></audio></div>
+<div class="ap" data-src="/GUTODIDONE/a/a3.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><b>Palinha 3</b><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">2:56</em></small></div><audio preload="none"></audio></div>
+</div>
 <div class="mg">
 <a class="ytc rv" href="https://youtu.be/oA8fSMJjWEk" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/oA8fSMJjWEk/hqdefault.jpg"><span class="pl" aria-hidden="true"></span><b>Assistir no YouTube</b></a>
 <a class="ytc rv" href="https://youtu.be/XMa0FKa7wv8" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/XMa0FKa7wv8/hqdefault.jpg"><span class="pl" aria-hidden="true"></span><b>Assistir no YouTube</b></a>
@@ -712,6 +760,12 @@ footer{border-top:0!important}
 <div class="tile t4"><img loading="lazy" alt="Guto Di Done com o violão" src="/GUTODIDONE/g/g04.jpg"></div>
 <div class="tile t5"><img loading="lazy" alt="Guto Di Done cantando" src="/GUTODIDONE/g/g05.jpg"></div>
 <div class="tile t7 w2"><img loading="lazy" alt="Guto Di Done com a guitarra verde" src="/GUTODIDONE/g/g07.jpg"></div>
+</div></div></section>
+
+<section class="dep" id="depoimentos"><div class="wrap"><div class="shead rv"><h2 class="st">Quem já contratou</h2></div>
+<div class="gl gdep rv" data-one>
+<div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/GUTODIDONE/d/d1.jpg"></div>
+<div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/GUTODIDONE/d/d2.jpg"></div>
 </div></div></section>
 
 <section class="valor" id="valor"><div class="wrap"><div class="shead rv"><h2 class="st">Formatos</h2></div>
@@ -1429,6 +1483,14 @@ lb.addEventListener("click",function(e){if(e.target===im)return;if(e.target.clas
 D.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")hide();if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1)});
 var sx=null;lb.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
 lb.addEventListener("touchend",function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)show(i+(d<0?1:-1))})}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ini);else ini()})();</script><script>document.addEventListener("play",function(e){[].forEach.call(document.querySelectorAll("video"),function(v){if(v!==e.target)v.pause()})},true)</script><div id="pulsartCred"><style>#pulsartCred{display:block;position:relative;z-index:5;clear:both;box-sizing:border-box;width:100%;margin:0;padding:22px 16px 26px;background:#000;border-top:1px solid rgba(201,160,99,.22);text-align:center;font:300 12.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.06em;color:#a99a7c}#pulsartCred b{font-weight:500;color:#f3d9a4;letter-spacing:.14em}#pulsartCred a{display:block;margin-top:2px;color:#c9a063;text-decoration:none;letter-spacing:.1em}#pulsartCred a:hover{color:#f3d9a4}@media(max-width:640px){#pulsartCred{padding-bottom:88px}}@media print{#pulsartCred{display:none}}</style>Página criada por <b>PULSART</b> • Criatividade e tecnologia<a href="https://www.pulsart.com.br" target="_blank" rel="noopener">www.pulsart.com.br</a></div>
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ini);else ini()})();</script><script>document.addEventListener("play",function(e){[].forEach.call(document.querySelectorAll("video"),function(v){if(v!==e.target)v.pause()})},true)</script><script id="apj">(function(){var all=[].slice.call(document.querySelectorAll(".ap"));function fm(t){t=Math.floor(t||0);return Math.floor(t/60)+":"+("0"+t%60).slice(-2)}
+all.forEach(function(p){var a=p.querySelector("audio"),b=p.querySelector(".apb"),f=p.querySelector(".apf"),c=p.querySelector(".ac"),d=p.querySelector(".ad"),t=p.querySelector(".apt");a.src=p.dataset.src;
+b.onclick=function(){if(a.paused){all.forEach(function(o){if(o!==p){var x=o.querySelector("audio");x.pause()}});document.querySelectorAll("video").forEach(function(v){v.pause()});a.play().catch(function(){})}else a.pause()};
+a.onplay=function(){p.classList.add("on")};a.onpause=a.onended=function(){p.classList.remove("on")};
+a.ontimeupdate=function(){if(a.duration){f.style.width=(a.currentTime/a.duration*100)+"%"}c.textContent=fm(a.currentTime)};
+a.onloadedmetadata=function(){d.textContent=fm(a.duration)};
+t.onclick=function(e){var r=t.getBoundingClientRect();if(a.duration){a.currentTime=a.duration*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))}if(a.paused)b.onclick()}});
+document.addEventListener("play",function(e){if(e.target.tagName==="VIDEO")all.forEach(function(o){o.querySelector("audio").pause()})},true)})();</script>
+<div id="pulsartCred"><style>#pulsartCred{display:block;position:relative;z-index:5;clear:both;box-sizing:border-box;width:100%;margin:0;padding:22px 16px 26px;background:#000;border-top:1px solid rgba(201,160,99,.22);text-align:center;font:300 12.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.06em;color:#a99a7c}#pulsartCred b{font-weight:500;color:#f3d9a4;letter-spacing:.14em}#pulsartCred a{display:block;margin-top:2px;color:#c9a063;text-decoration:none;letter-spacing:.1em}#pulsartCred a:hover{color:#f3d9a4}@media(max-width:640px){#pulsartCred{padding-bottom:88px}}@media print{#pulsartCred{display:none}}</style>Página criada por <b>PULSART</b> • Criatividade e tecnologia<a href="https://www.pulsart.com.br" target="_blank" rel="noopener">www.pulsart.com.br</a></div>
 <script src="https://pulsart.com.br/AGENDAVIDEO/av.js?v=2" defer></script>
 </body></html>
