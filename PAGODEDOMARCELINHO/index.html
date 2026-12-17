@@ -573,16 +573,19 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});
 $("#nome").addEventListener("input",()=>{if($("#nome").value.trim().length>=2)$("#e-nome").style.display="none"});
 $("#pess").addEventListener("input",()=>{if(+$("#pess").value>=1)$("#e-pess").style.display="none"});
 $("#cdev").addEventListener("input",()=>{if($("#cdev").value.trim())$("#e-cd").style.display="none"});
+$("#chips").addEventListener("click",e=>{const c=e.target.closest(".chip2");if(!c)return;esc_=c.dataset.c;chips();$("#e-fmt").style.display="none"});
 $("#frm").addEventListener("submit",e=>{e.preventDefault();
   const nome=$("#nome").value.trim().replace(/\s+/g," "), pess=parseInt($("#pess").value,10); let ok=true;
   $("#e-nome").style.display=nome.length>=2?"none":"block"; if(nome.length<2)ok=false;
   $("#e-pess").style.display=pess>=1?"none":"block"; if(!(pess>=1))ok=false;
   const cd=$("#cdev").value.trim(); $("#e-cd").style.display=cd?"none":"block"; if(!cd)ok=false;
-  if(!ok)return;
+  if(PL.length>1){$("#e-fmt").style.display=esc_?"none":"block";if(!esc_)ok=false}
+  if(!ok){const er=[...document.querySelectorAll(".er2")].find(x=>x.style.display==="block");if(er)er.scrollIntoView({block:"center",behavior:"smooth"});return}
   const d=$("#dtev").value.trim()?`
 Data do evento: ${$("#dtev").value.trim()}`:"";
   const m=`Olá, Pagode do Marcelinho! Meu nome é ${nome} e quero contratar o seu show para o meu evento.
 
+Formato do show: *${esc_}*
 Cidade do evento: *${cd}*
 O evento terá cerca de *${pess} pessoas*.${d}
 
