@@ -570,6 +570,23 @@ footer{border-top:0!important}
 .gdep .tile img{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;display:block}
 @media(min-width:900px){.gdep .tile{flex:0 0 420px}}
 
+.apsec{padding:44px 0 36px}
+.apsec .aps{margin:0 auto}
+.ap{transition:border-color .3s,box-shadow .3s}
+.ap.on{border-color:rgba(232,196,108,.7);box-shadow:0 0 40px -12px rgba(232,196,108,.4)}
+.apb{position:relative;flex:0 0 60px;width:60px;height:60px;background:linear-gradient(145deg,#f9e6aa,#c19a4e 60%,#a67f35);box-shadow:0 10px 26px -10px rgba(232,196,108,.7),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .2s}
+.apb:hover{transform:scale(1.06)}
+.apb:before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(232,196,108,.35)}
+.ap.on .apb:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid #e8c46c;animation:apr 1.6s ease-out infinite}
+@keyframes apr{from{transform:scale(.92);opacity:.9}to{transform:scale(1.35);opacity:0}}
+.apt{height:4px;overflow:visible}
+.apf{position:relative}
+.apf:after{content:"";position:absolute;right:-5px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:#f6dc98;box-shadow:0 0 12px 3px rgba(232,196,108,.8);opacity:0}
+.ap.on .apf,.ap.on .apf:after{opacity:1}
+.ap.on .apf{background:linear-gradient(90deg,#b8924a,#fff0b8,#b8924a,#fff0b8,#b8924a);background-size:200% 100%;animation:apm 1.1s linear infinite}
+@keyframes apm{to{background-position:-200% 0}}
+.ap.on .apt{background:rgba(232,196,108,.28);box-shadow:0 0 16px rgba(232,196,108,.25)}
+
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
 #pn.on{display:block}
@@ -726,6 +743,18 @@ window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrol
   <div class="photo"><div class="ph"><img data-m="hero" alt="Guto Di Done" src="/GUTODIDONE/hero.jpg"></div><i class="p1"></i><div class="eyebrow ftag">Cantor</div></div>
 </div></section>
 
+<section class="apsec" id="palinhas"><div class="wrap"><div class="aps rv">
+<div class="ap" data-src="/GUTODIDONE/a/a1.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><b>Palinha 1</b><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">0:56</em></small></div><audio preload="none"></audio></div>
+<div class="ap" data-src="/GUTODIDONE/a/a2.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><b>Palinha 2</b><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">2:31</em></small></div><audio preload="none"></audio></div>
+<div class="ap" data-src="/GUTODIDONE/a/a3.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><b>Palinha 3</b><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">2:56</em></small></div><audio preload="none"></audio></div>
+</div>
+</div></section>
+
+<section class="bio" id="bio"><div class="biofoto" aria-hidden="true"><img data-m="bio" alt="" loading="lazy" src="/GUTODIDONE/bio.jpg"></div><div class="wrap"><div class="biotx"><div class="shead"><h2 class="st">Quem é o Guto</h2></div>
+<p class="rv">Comecei aos 13 anos fazendo shows em bares da região e hoje já são 20 anos de carreira.</p>
+<p class="rv">Meu show é eclético, 100% envolvente e dançante. Se você quer um show animado e inesquecível, é com a gente mesmo.</p>
+</div></div></section>
+
 <section class="vids" id="astral"><div class="wrap"><div class="shead rv"><h2 class="st">Veja o show</h2></div><div class="vrow rv">
 <div class="vc"><video playsinline preload="none" poster="/GUTODIDONE/v/v1.jpg" src="/GUTODIDONE/v/v1.mp4" aria-label="Vídeo 1"></video><button class="vcp" type="button" aria-label="Assistir vídeo 1"></button></div>
 <div class="vc"><video playsinline preload="none" poster="/GUTODIDONE/v/v2.jpg" src="/GUTODIDONE/v/v2.mp4" aria-label="Vídeo 2"></video><button class="vcp" type="button" aria-label="Assistir vídeo 2"></button></div>
@@ -734,17 +763,7 @@ window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrol
 <div class="vc"><video playsinline preload="none" poster="/GUTODIDONE/v/v5.jpg" src="/GUTODIDONE/v/v5.mp4" aria-label="Vídeo 5"></video><button class="vcp" type="button" aria-label="Assistir vídeo 5"></button></div>
 </div></div></section>
 
-<section class="bio" id="bio"><div class="biofoto" aria-hidden="true"><img data-m="bio" alt="" loading="lazy" src="/GUTODIDONE/bio.jpg"></div><div class="wrap"><div class="biotx"><div class="shead"><h2 class="st">Quem é o Guto</h2></div>
-<p class="rv">Comecei aos 13 anos fazendo shows em bares da região e hoje já são 20 anos de carreira.</p>
-<p class="rv">Meu show é eclético, 100% envolvente e dançante. Se você quer um show animado e inesquecível, é com a gente mesmo.</p>
-</div></div></section>
-
 <section class="pal" id="ouca"><div class="wrap"><div class="shead rv"><h2 class="st"><span class="sr">Ouça o Guto</span></h2></div>
-<div class="aps rv">
-<div class="ap" data-src="/GUTODIDONE/a/a1.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><b>Palinha 1</b><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">0:56</em></small></div><audio preload="none"></audio></div>
-<div class="ap" data-src="/GUTODIDONE/a/a2.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><b>Palinha 2</b><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">2:31</em></small></div><audio preload="none"></audio></div>
-<div class="ap" data-src="/GUTODIDONE/a/a3.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><b>Palinha 3</b><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">2:56</em></small></div><audio preload="none"></audio></div>
-</div>
 <div class="mg">
 <a class="ytc rv" href="https://youtu.be/oA8fSMJjWEk" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/oA8fSMJjWEk/hqdefault.jpg"><span class="pl" aria-hidden="true"></span><b>Assistir no YouTube</b></a>
 <a class="ytc rv" href="https://youtu.be/XMa0FKa7wv8" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/XMa0FKa7wv8/hqdefault.jpg"><span class="pl" aria-hidden="true"></span><b>Assistir no YouTube</b></a>
