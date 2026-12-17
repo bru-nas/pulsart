@@ -599,6 +599,15 @@ footer{border-top:0!important}
 .apsec .apm small{display:block;text-align:center}
 }
 @media(min-width:900px){.apsec .ap{padding-top:44px}}
+/* fundo dos players: foto do celular gravando o show */
+.apsec{position:relative;overflow:hidden;background:#0b0306 url(/GUTODIDONE/bgpl.jpg) 40% center/cover no-repeat!important;padding:70px 0 64px}
+.apsec:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0306 0,rgba(11,3,6,.5) 20%,rgba(11,3,6,.5) 80%,#0b0306 100%);z-index:0;height:auto!important;box-shadow:none!important}
+.apsec .wrap{position:relative;z-index:2}
+.apsec .ap{background:linear-gradient(145deg,rgba(40,6,16,.78),rgba(11,3,6,.82));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.apsec{background-position:50% 30%!important}
+.apsec .ap{background:linear-gradient(145deg,rgba(40,6,16,.5),rgba(11,3,6,.55))!important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.apsec:before{background:linear-gradient(180deg,#0b0306 0,rgba(11,3,6,.35) 22%,rgba(11,3,6,.35) 78%,#0b0306 100%)!important}
+.apsec .ap{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
