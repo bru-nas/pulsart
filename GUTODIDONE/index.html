@@ -707,6 +707,15 @@ main>section.sin+section:before,main>section.sin:before{transform:scaleX(1)}
 .spc b{font-size:1.7rem}
 }
 
+.vlist,.vbtn{display:none}
+@media(min-width:900px){
+.vlist{display:block;list-style:none;margin:30px 0 0;padding:0}
+.vlist li{position:relative;padding:0 0 0 38px;margin:0 0 18px;font-size:1.4rem;line-height:1.4;color:#f6ead6}
+.vlist li:before{content:"";position:absolute;left:0;top:.35em;width:20px;height:11px;border-left:2px solid #e8c46c;border-bottom:2px solid #e8c46c;transform:rotate(-45deg) scale(.9)}
+.vbtn{display:inline-block;margin-top:18px;font-size:1.05rem;padding:20px 40px}
+.vsub{max-width:480px}
+}
+
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
 #pn.on{display:block}
@@ -875,23 +884,15 @@ window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrol
 <p class="rv">Do sertanejo ao pop rock, passando pelo forró e pelo axé, é música para todo mundo cantar junto e não querer sair da pista.</p>
 </div></div></section>
 
-<section class="vids" id="astral"><div class="wrap"><div class="shead rv"><h2 class="st">Veja o show</h2><p class="vsub">Assista a alguns momentos e veja a energia que o seu evento vai ter.</p></div><div class="vrow rv">
+<section class="vids" id="astral"><div class="wrap"><div class="shead rv"><h2 class="st">Veja o show</h2><p class="vsub">Assista a alguns momentos e veja a energia que o seu evento vai ter.</p>
+<ul class="vlist"><li>Repertório eclético para todas as idades</li><li>Pista cheia do começo ao fim</li><li>Do acústico à banda completa</li></ul>
+<button class="btn b1 vbtn" data-open type="button">Quero esse show na minha festa</button></div><div class="vrow rv">
 <div class="vc"><video playsinline preload="none" poster="/GUTODIDONE/v/v1.jpg" src="/GUTODIDONE/v/v1.mp4" aria-label="Vídeo 1"></video><button class="vcp" type="button" aria-label="Assistir vídeo 1"></button></div>
 <div class="vc"><video playsinline preload="none" poster="/GUTODIDONE/v/v2.jpg" src="/GUTODIDONE/v/v2.mp4" aria-label="Vídeo 2"></video><button class="vcp" type="button" aria-label="Assistir vídeo 2"></button></div>
 <div class="vc"><video playsinline preload="none" poster="/GUTODIDONE/v/v3.jpg" src="/GUTODIDONE/v/v3.mp4" aria-label="Vídeo 3"></video><button class="vcp" type="button" aria-label="Assistir vídeo 3"></button></div>
 <div class="vc"><video playsinline preload="none" poster="/GUTODIDONE/v/v4.jpg" src="/GUTODIDONE/v/v4.mp4" aria-label="Vídeo 4"></video><button class="vcp" type="button" aria-label="Assistir vídeo 4"></button></div>
 <div class="vc"><video playsinline preload="none" poster="/GUTODIDONE/v/v5.jpg" src="/GUTODIDONE/v/v5.mp4" aria-label="Vídeo 5"></video><button class="vcp" type="button" aria-label="Assistir vídeo 5"></button></div>
 </div></div></section>
-
-<section class="oshow" id="show"><div class="wrap"><div class="shead rv"><h2 class="st">O show que o seu evento merece</h2></div>
-<div class="osg rv">
-<div class="osc"><i>01</i><h3>Pista cheia do começo ao fim</h3><p>Repertório eclético, energia lá em cima e todo mundo cantando e dançando. É assim que a sua festa vira assunto.</p></div>
-<div class="osc"><i>02</i><h3>Os ritmos que o seu público quer</h3><p>Sertanejo, forró, axé e pop rock, tudo na sequência certa para manter a animação e agradar todas as idades.</p></div>
-<div class="osc"><i>03</i><h3>Do acústico à banda completa</h3><p>Escolha o formato ideal para o seu orçamento e o tamanho do seu evento, do mais intimista ao grande show.</p></div>
-<div class="osc"><i>04</i><h3>Para o seu momento especial</h3><p>Casamentos, aniversários, formaturas e eventos corporativos com show profissional e experiência de sobra no palco.</p></div>
-</div>
-<div class="osb rv"><p>Garanta a data do seu evento antes que ela seja reservada.</p><button class="btn b1" data-open type="button">Quero o show na minha festa</button></div>
-</div></section>
 
 <section class="pal" id="ouca"><div class="wrap"><div class="shead rv"><h2 class="st"><span class="sr">Ouça o Guto</span></h2></div>
 <div class="mg">
