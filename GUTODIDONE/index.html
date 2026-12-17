@@ -479,6 +479,15 @@ h1{filter:drop-shadow(0 6px 30px rgba(232,196,108,.18))}
 .pln.pr{box-shadow:none!important;border-color:#e8c46c!important}
 .pln .preco{font-family:var(--fb);font-weight:300;letter-spacing:.04em;color:#f1e3bf}
 .pln h3{font-family:var(--fb);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem}
+/* vídeos desktop: título grande à esquerda, vídeos à direita */
+@media(min-width:900px){
+.vids .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:56px;align-items:center;max-width:1240px}
+.vids .shead{text-align:left;margin:0}
+.vids .shead .st{text-align:left;font-size:clamp(2.4rem,4vw,3.6rem);line-height:1.15;letter-spacing:.08em}
+.vids .shead .st:after{margin-left:0}
+.vids .vrow{overflow-x:auto;justify-content:flex-start;scroll-snap-type:x mandatory;margin:0;padding:24px 8px 28px;gap:22px}
+.vids .vc{flex:0 0 calc((100% - 44px)/2.6)}
+}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
@@ -620,7 +629,7 @@ h1{filter:drop-shadow(0 6px 30px rgba(232,196,108,.18))}
   <div class="photo"><div class="ph"><img data-m="hero" alt="Guto Di Done" src="/GUTODIDONE/hero.jpg"></div><i class="p1"></i><div class="eyebrow ftag">Cantor</div></div>
 </div></section>
 
-<section class="vids" id="astral"><div class="wrap"><div class="shead rv"><h2 class="st">Veja o show</h2></div><div class="vrow rv">
+<section class="vids" id="astral"><div class="wrap"><div class="shead rv"><h2 class="st">Só uma prévia do que te espera</h2></div><div class="vrow rv">
 <div class="vc"><video playsinline preload="none" poster="/GUTODIDONE/v/v1.jpg" src="/GUTODIDONE/v/v1.mp4" aria-label="Vídeo 1"></video><button class="vcp" type="button" aria-label="Assistir vídeo 1"></button></div>
 <div class="vc"><video playsinline preload="none" poster="/GUTODIDONE/v/v2.jpg" src="/GUTODIDONE/v/v2.mp4" aria-label="Vídeo 2"></video><button class="vcp" type="button" aria-label="Assistir vídeo 2"></button></div>
 <div class="vc"><video playsinline preload="none" poster="/GUTODIDONE/v/v3.jpg" src="/GUTODIDONE/v/v3.mp4" aria-label="Vídeo 3"></video><button class="vcp" type="button" aria-label="Assistir vídeo 3"></button></div>
