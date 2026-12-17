@@ -756,6 +756,10 @@ main>section.sin+section:before,main>section.sin:before{transform:scaleX(1)}
 
 .modal{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.modal .sheet{margin:auto;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:max(28px,env(safe-area-inset-bottom))}
 .chip2 span{display:block;min-width:0;flex:1}.chip2 b{display:block;font-weight:700;line-height:1.25}.chip2 small{display:block;margin-top:3px;font-size:.78rem;line-height:1.3;opacity:.8}.chip2 em{flex:none;white-space:nowrap;font-style:normal;font-weight:700;margin-left:6px}
+footer{padding:26px 20px 14px!important;gap:8px}
+#pulsartCred{background:transparent!important;border-top:1px solid rgba(232,196,108,.28)!important;padding:16px 16px 22px!important;color:#cdbb95!important}
+#pulsartCred b{color:#e8c46c!important}#pulsartCred a{color:#e8c46c!important}
+@media(max-width:640px){#pulsartCred{padding-bottom:92px!important}}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
@@ -1071,7 +1075,7 @@ v.addEventListener("ended",()=>{v.controls=false;c.classList.remove("on");v.load
 const modal=$("#modal");
 const PL=[{"n": "Voz e violão", "sub": "Voz e violão", "p": 1500}, {"n": "Acústico Animado", "sub": "Voz, violão e bateria", "p": 2500}, {"n": "Banda acústica", "sub": "Banda acústica", "p": 3800}, {"n": "Banda completa", "sub": "Banda completa", "p": 6500}];
 let esc_="";
-function chips(){ $("#chips").innerHTML=PL.map(p=>`<button type="button" class="chip2${p.n===esc_?" on":""}" role="radio" aria-checked="${p.n===esc_}" data-c="${p.n}"><span><b>${p.n}</b>${p.sub&&p.sub!==p.n?`<small>${p.sub}</small>`:""}</span>${p.p?`<em>R$ ${p.p.toLocaleString("pt-BR")}</em>`:""}</button>`).join("") }
+function chips(){ $("#chips").innerHTML=PL.map(p=>`<button type="button" class="chip2${p.n===esc_?" on":""}" role="radio" aria-checked="${p.n===esc_}" data-c="${p.n}"><span><b>${p.n}</b>${p.sub&&p.sub!==p.n?`${p.sub&&p.sub!==p.n?`<small>${p.sub}</small>`:""}`:""}</span>${p.p?`<em>R$ ${p.p.toLocaleString("pt-BR")}</em>`:""}</button>`).join("") }
 function abrir(o){ esc_=(o!==""&&o!=null&&PL[+o])?PL[+o].n:""; $("#fmtw").style.display=(o!==""&&o!=null&&PL[+o])?"none":""; chips(); $$(".er2").forEach(e=>e.style.display="none"); modal.classList.add("on"); document.body.style.overflow="hidden" }
 function fechar(){modal.classList.remove("on"); if(!pn.classList.contains("on"))document.body.style.overflow=""}
 document.addEventListener("click",e=>{
