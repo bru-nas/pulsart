@@ -753,6 +753,13 @@ main>section.sin+section:before,main>section.sin:before{transform:scaleX(1)}
 }
 @media(max-width:899px){.st{font-size:clamp(1.7rem,7.2vw,2.2rem)!important}}
 
+/* previa: foto do violao verde + logo preto no canto */
+.apsec{background:#0b0306 url(/GUTODIDONE/bgpl.jpg) 40% 30%/cover no-repeat!important;animation:none!important;padding:150px 0 70px}
+.apsec:before{background:linear-gradient(180deg,rgba(11,3,6,.0) 0,rgba(11,3,6,.0) 55%,rgba(11,3,6,.85) 88%,#0b0306 100%)!important}
+.apl{position:absolute;z-index:3;top:26px;right:22px;width:clamp(120px,32vw,170px);height:auto;filter:none}
+.apsec .ap{background:linear-gradient(145deg,rgba(20,4,10,.72),rgba(11,3,6,.8))!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}
+@media(min-width:900px){.apl{top:44px;right:7%;width:260px}.apsec{padding:170px 0 90px;background-position:50% 22%!important}}
+
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
 #pn.on{display:block}
@@ -908,10 +915,10 @@ window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrol
   <div class="photo"><div class="ph"><img data-m="hero" alt="Guto Di Done" src="/GUTODIDONE/hero.jpg"></div><i class="p1"></i><div class="eyebrow ftag">Cantor</div></div>
 </div></section>
 
-<section class="apsec" id="palinhas"><div class="wrap"><div class="aps rv">
-<div class="ap" data-src="/GUTODIDONE/a/a1.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">0:56</em></small></div><audio preload="none"></audio></div>
-<div class="ap" data-src="/GUTODIDONE/a/a2.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">2:31</em></small></div><audio preload="none"></audio></div>
-<div class="ap" data-src="/GUTODIDONE/a/a3.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">2:56</em></small></div><audio preload="none"></audio></div>
+<section class="apsec" id="palinhas"><img class="apl" alt="Guto di done" src="/GUTODIDONE/logo_preto.png"><div class="wrap"><div class="aps rv">
+<div class="ap" data-src="/GUTODIDONE/a/b1.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">2:31</em></small></div><audio preload="none"></audio></div>
+<div class="ap" data-src="/GUTODIDONE/a/b2.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">2:56</em></small></div><audio preload="none"></audio></div>
+<div class="ap" data-src="/GUTODIDONE/a/b3.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">1:20</em></small></div><audio preload="none"></audio></div>
 </div>
 </div></section>
 
