@@ -1056,9 +1056,10 @@ const infoTrava=(ts,vazio)=>{const t=travaDe(ts);return t?{trv:1,txt:"🔒 Troca
 function desenharPrecos(){
   $("#pr-list").innerHTML=PAGE.precos.map(p=>{const t=ST.precos[p.id]&&ST.precos[p.id].ts,i={trv:0,txt:t?"Última troca em "+fmtData(t):(p.get()?"Valor original do site":"Sem valor no site (aparece \"sob consulta\")")};
     return `<div class="it" data-id="${p.id}" style="display:block"><div><b>${p.label}</b><small class="${i.trv?"trv":"ok"}">${i.txt}</small></div>
-    <div class="row2" style="margin-top:10px"><span style="align-self:center;color:#cfc3aa">R$</span><input type="number" inputmode="numeric" min="1" max="99999" step="1" value="${p.get()||""}" ${i.trv?"disabled":""}><button class="bt o" ${i.trv?"disabled":""}>Salvar</button></div><div class="ex er" style="min-height:0"></div></div>`}).join("")}
+    <div class="row2" style="margin-top:10px"><span style="align-self:center;color:#cfc3aa">R$</span><input type="number" inputmode="numeric" min="1" max="99999" step="1" value="${p.get()||""}" ${i.trv?"disabled":""}><button class="bt o" ${i.trv?"disabled":""}>Salvar</button>${p.get()?`<button class="bt o rmv" ${i.trv?"disabled":""} style="margin-left:6px">Remover valor</button>`:""}</div><div class="ex er" style="min-height:0"></div></div>`}).join("")}
 $("#pr-list").addEventListener("click",async e=>{
   const b=e.target.closest("button"); if(!b||b.disabled)return; const it=b.closest(".it"),p=PAGE.precos.find(x=>x.id===it.dataset.id),inp=$("input",it),er=$(".ex",it);
+  if(b.classList.contains("rmv")){if(!confirm("Remover o valor de "+p.label+"? No site vai aparecer \"valor sob consulta\"."))return;b.disabled=true;er.textContent="";try{await dbPut("precos/"+PAGE.art+"/"+p.id,{v:1,ts:TS,rm:1});p.set(0);ST.precos[p.id]={v:1,rm:1,ts:Date.now()};desenharPrecos()}catch(x){er.textContent=x.status===401||x.status===403?"Não foi possível salvar (sua sessão pode ter expirado). Feche o painel e entre de novo.":"Erro ao salvar. Verifique a internet.";b.disabled=false}return}
   const v=Math.round(+inp.value); er.textContent="";
   if(!(v>=1&&v<=99999)){er.textContent="Digite um valor válido.";return}
   if(v===p.get()){er.textContent="Esse já é o valor atual.";return}
@@ -1271,7 +1272,7 @@ $("#ag-reels").onclick=()=>baixarArte("reels");$("#ag-post").onclick=()=>baixarA
 
 /* ---------- aplicar no site público (todo visitante) ---------- */
 async function aplicarPublico(){
-  try{const P=await dbGet("precos/"+PAGE.art); if(P)PAGE.precos.forEach(p=>{const x=P[p.id];if(x&&x.v>0)p.set(+x.v)})}catch(_){}
+  try{const P=await dbGet("precos/"+PAGE.art); if(P)PAGE.precos.forEach(p=>{const x=P[p.id];if(x&&x.rm)p.set(0);else if(x&&x.v>0)p.set(+x.v)})}catch(_){}
   try{const L=await dbGet("agenda/"+PAGE.art); agendaPublica(Array.isArray(L)?L:(L?Object.values(L):[]))}catch(_){}
   try{const K=await dbGet("midia/"+PAGE.art,"?shallow=true"); if(K)await Promise.all(PAGE.midia.filter(m=>K[m.id]).map(async m=>{
     try{ if(m.tipo==="img"){const v=await dbGet("midia/"+PAGE.art+"/"+m.id+"/v"); if(v)PAGE.aplicar(m.id,{url:v,data:v})}
