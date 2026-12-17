@@ -587,6 +587,19 @@ footer{border-top:0!important}
 @keyframes apm{to{background-position:-200% 0}}
 .ap.on .apt{background:rgba(232,196,108,.28);box-shadow:0 0 16px rgba(232,196,108,.25)}
 
+.apm{display:flex;flex-direction:column;justify-content:center}
+.apm .apt{margin:4px 0 9px}
+@media(min-width:900px){
+.apsec .aps{grid-template-columns:repeat(3,1fr);max-width:900px;gap:24px}
+.apsec .ap{aspect-ratio:1/1;flex-direction:column;justify-content:center;gap:34px;padding:28px;text-align:center}
+.apsec .apb{flex:0 0 84px;width:84px;height:84px}
+.apsec .apb i{border-left-width:21px;border-top-width:14px;border-bottom-width:14px;margin-left:6px}
+.apsec .ap.on .apb i{width:22px;height:26px}
+.apsec .apm{flex:0 0 auto;width:100%}
+.apsec .apm small{display:block;text-align:center}
+}
+@media(min-width:900px){.apsec .ap{padding-top:44px}}
+
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
 #pn.on{display:block}
@@ -744,9 +757,9 @@ window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrol
 </div></section>
 
 <section class="apsec" id="palinhas"><div class="wrap"><div class="aps rv">
-<div class="ap" data-src="/GUTODIDONE/a/a1.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><b>Palinha 1</b><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">0:56</em></small></div><audio preload="none"></audio></div>
-<div class="ap" data-src="/GUTODIDONE/a/a2.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><b>Palinha 2</b><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">2:31</em></small></div><audio preload="none"></audio></div>
-<div class="ap" data-src="/GUTODIDONE/a/a3.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><b>Palinha 3</b><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">2:56</em></small></div><audio preload="none"></audio></div>
+<div class="ap" data-src="/GUTODIDONE/a/a1.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">0:56</em></small></div><audio preload="none"></audio></div>
+<div class="ap" data-src="/GUTODIDONE/a/a2.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">2:31</em></small></div><audio preload="none"></audio></div>
+<div class="ap" data-src="/GUTODIDONE/a/a3.mp3"><button class="apb" type="button" aria-label="Tocar"><i></i></button><div class="apm"><div class="apt"><span class="apf"></span></div><small><em class="ac">0:00</em> / <em class="ad">2:56</em></small></div><audio preload="none"></audio></div>
 </div>
 </div></section>
 
