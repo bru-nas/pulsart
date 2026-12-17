@@ -287,6 +287,18 @@ html.ui .hero .ph{animation:t8bp .8s .15s cubic-bezier(.34,1.56,.64,1) both,t8fl
 @keyframes t8bp{from{opacity:0;transform:translateY(26px) rotate(-1.2deg)}to{opacity:1;transform:rotate(-1.2deg)}}
 html.ui .hero .ph{animation:t8bp .7s .1s cubic-bezier(.2,.8,.2,1) both,t8fl2 5s 1.2s ease-in-out infinite!important}
 
+/* foto principal solo (da cintura pra cima) e galeria com 9 fotos */
+.hero .ph img{aspect-ratio:1556/1250!important;object-position:50% 20%!important}
+.hero .ph{max-width:min(100%,520px)!important}
+#fx .gg,#fx .gg{grid-template-columns:repeat(3,1fr)!important;grid-template-rows:repeat(3,1fr)!important}
+
+/* agenda de shows (preenchida pelo painel) */
+#agenda{background:#0b4f5c;color:#fff6e5;padding:44px 0 54px;margin-top:-2px}
+#agenda h2{color:#ffc93c;font-family:Fredoka,system-ui,sans-serif;font-weight:600}
+#agenda .sh{background:rgba(255,246,229,.08);border:2px solid rgba(255,201,60,.55);border-radius:18px}
+#agenda .dt b{font-family:Fredoka,system-ui,sans-serif;font-weight:600}
+#agenda .lc b{font-family:Fredoka,system-ui,sans-serif;font-weight:500}
+
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#072b33;overflow:auto;display:none;color:#fff6e5;font-family:'Nunito',system-ui,sans-serif}
 #pn.on{display:block}
@@ -440,7 +452,7 @@ html.ui .hero .ph{animation:t8bp .7s .1s cubic-bezier(.2,.8,.2,1) both,t8fl2 5s 
 </div></div></section>
 
 <div id="fxsrc" hidden>
-<div class="vgrp" data-g="gal"><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 1" src="/PAGODEDOMARCELINHO/g/g01.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 2" src="/PAGODEDOMARCELINHO/g/g02.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 3" src="/PAGODEDOMARCELINHO/g/g03.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 4" src="/PAGODEDOMARCELINHO/g/g04.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 5" src="/PAGODEDOMARCELINHO/g/g05.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 6" src="/PAGODEDOMARCELINHO/g/g06.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 7" src="/PAGODEDOMARCELINHO/g/g07.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 8" src="/PAGODEDOMARCELINHO/g/g08.jpg"></div></div>
+<div class="vgrp" data-g="gal"><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 1" src="/PAGODEDOMARCELINHO/g/g01.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 2" src="/PAGODEDOMARCELINHO/g/g02.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 3" src="/PAGODEDOMARCELINHO/g/g03.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 4" src="/PAGODEDOMARCELINHO/g/g04.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 5" src="/PAGODEDOMARCELINHO/g/g05.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 6" src="/PAGODEDOMARCELINHO/g/g06.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 7" src="/PAGODEDOMARCELINHO/g/g07.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 8" src="/PAGODEDOMARCELINHO/g/g08.jpg"></div><div class="vi"><img loading="lazy" decoding="async" alt="Galeria – foto 9" src="/PAGODEDOMARCELINHO/g/g09.jpg"></div></div>
 <div class="vgrp" data-g="solo"><div class="vi"><video controls playsinline preload="none" poster="/PAGODEDOMARCELINHO/v/solo1.jpg" src="/PAGODEDOMARCELINHO/v/solo1.mp4" aria-label="Solo – vídeo 1"></video></div></div>
 <div class="vgrp" data-g="grupo"><div class="vi"><video controls playsinline preload="none" poster="/PAGODEDOMARCELINHO/v/grupo1.jpg" src="/PAGODEDOMARCELINHO/v/grupo1.mp4" aria-label="Grupo completo – vídeo 1"></video></div><div class="vi"><video controls playsinline preload="none" poster="/PAGODEDOMARCELINHO/v/grupo2.jpg" src="/PAGODEDOMARCELINHO/v/grupo2.mp4" aria-label="Grupo completo – vídeo 2"></video></div></div>
 <div class="vgrp" data-g="festa"><div class="vi"><video controls playsinline preload="none" poster="/PAGODEDOMARCELINHO/v/festa1.jpg" src="/PAGODEDOMARCELINHO/v/festa1.mp4" aria-label="Nos eventos – vídeo 1"></video></div><div class="vi"><video controls playsinline preload="none" poster="/PAGODEDOMARCELINHO/v/festa2.jpg" src="/PAGODEDOMARCELINHO/v/festa2.mp4" aria-label="Nos eventos – vídeo 2"></video></div></div>
@@ -850,13 +862,13 @@ function abaPainel(p){$$("#tabs2 button").forEach(b=>b.classList.toggle("on",b.d
 $("#tabs2").addEventListener("click",e=>{const b=e.target.closest("button");if(b)abaPainel(b.dataset.p)});
 
 /* ---------- status de trava (6 meses) ---------- */
-const ST={precos:{},midia:{},agenda:[]};
+const AGENDA_SEED=[{"d": "2026-12-17", "l": "La Carreta Chopp – Manduri/SP"}, {"d": "2026-12-18", "l": "Particular – Taguaí/SP"}, {"d": "2026-12-19", "l": "Cachaçaria Conteiner – Cerqueira César/SP"}, {"d": "2026-12-20", "l": "Particular – Piraju/SP"}, {"d": "2026-12-20", "l": "Lanchonete Tropical – Taguaí/SP"}, {"d": "2026-12-26", "l": "Cachaçaria Conteiner – Cerqueira César/SP"}];const seedAg=()=>AGENDA_SEED.map(x=>Object.assign({},x));const ST={precos:{},midia:{},agenda:[]};
 async function carregarStatus(){
   try{ST.precos=(await dbGet("precos/"+PAGE.art))||{}}catch(_){ST.precos={}}
   ST.midia={};
   try{const k=await dbGet("midia/"+PAGE.art,"?shallow=true");
     await Promise.all(Object.keys(k||{}).map(async id=>{try{ST.midia[id]=await dbGet("midia/"+PAGE.art+"/"+id+"/ts")}catch(_){}}))}catch(_){}
-  try{ST.agenda=(await dbGet("agenda/"+PAGE.art))||[]}catch(_){ST.agenda=[]}
+  try{const _a=await dbGet("agenda/"+PAGE.art);ST.agenda=_a==null?seedAg():_a}catch(_){ST.agenda=seedAg()}
   if(!Array.isArray(ST.agenda))ST.agenda=Object.values(ST.agenda);
   desenharPrecos();desenharMidia();desenharAgendaForm()}
 const travaDe=ts=>0;
@@ -950,7 +962,7 @@ async function trocarMidia(it,file){
 /* ---------- agenda ---------- */
 const MESES3=["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"],DIAS3=["DOM","SEG","TER","QUA","QUI","SEX","SÁB"];
 const hojeISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const futuros=L=>(L||[]).filter(s=>s&&s.d&&s.l&&s.h&&s.d>=hojeISO()).sort((a,b)=>a.d.localeCompare(b.d)||(a.h||"").localeCompare(b.h||""));
+const futuros=L=>(L||[]).filter(s=>s&&s.d&&s.l&&s.d>=hojeISO()).sort((a,b)=>a.d.localeCompare(b.d)||(a.h||"").localeCompare(b.h||""));
 const escH=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function agRow(s){return `<div class="agr"><input class="ad" type="date" value="${s.d||""}"><input class="al" placeholder="Local e cidade (ex.: Bar do Zé — São Paulo)" maxlength="80" value="${escH(s.l||"")}"><button class="x2" aria-label="Remover">×</button><div class="hh"><input class="ah" type="time" value="${s.h||""}"><span class="nota2" style="align-self:center">Horário (obrigatório)</span></div></div>`}
 function desenharAgendaForm(){const L=futuros(ST.agenda);$("#ag-list").innerHTML=L.length?L.map(agRow).join(""):agRow({})}
@@ -961,7 +973,7 @@ $("#ag-save").onclick=async()=>{const e=$("#ag-e"),ok=$("#ag-ok");e.textContent=
   if(L.some(s=>!s.d||!s.l||!s.h)){e.textContent="Preencha data, local e horário de cada show (ou remova a linha).";return}
   if(L.length>30){e.textContent="Máximo de 30 shows.";return}
   const o=futuros(L).map(s=>{const r={d:s.d,l:s.l.slice(0,80)};if(s.h)r.h=s.h;return r});
-  try{await dbPut("agenda/"+PAGE.art,o.length?o:null);ST.agenda=o;ok.textContent=" ✓ Agenda salva";desenharAgendaForm();agendaPublica(o)}catch(x){e.textContent="Erro ao salvar. Verifique a internet e a sessão."}};
+  try{await dbPut("agenda/"+PAGE.art,o.length?o:[{d:"2000-01-01",l:"-"}]);ST.agenda=o;ok.textContent=" ✓ Agenda salva";desenharAgendaForm();agendaPublica(o)}catch(x){e.textContent="Erro ao salvar. Verifique a internet e a sessão."}};
 function agendaPublica(L){
   let s=$("#agenda"); L=futuros(L);
   if(!L.length){if(s)s.remove();return}
@@ -1038,7 +1050,7 @@ $("#ag-reels").onclick=()=>baixarArte("reels");$("#ag-post").onclick=()=>baixarA
 /* ---------- aplicar no site público (todo visitante) ---------- */
 async function aplicarPublico(){
   try{const P=await dbGet("precos/"+PAGE.art); if(P)PAGE.precos.forEach(p=>{const x=P[p.id];if(x&&x.v>0)p.set(+x.v)})}catch(_){}
-  try{const L=await dbGet("agenda/"+PAGE.art); agendaPublica(Array.isArray(L)?L:(L?Object.values(L):[]))}catch(_){}
+  try{const L=await dbGet("agenda/"+PAGE.art); agendaPublica(L==null?seedAg():(Array.isArray(L)?L:Object.values(L)))}catch(_){agendaPublica(seedAg())}
   try{const K=await dbGet("midia/"+PAGE.art,"?shallow=true"); if(K)await Promise.all(PAGE.midia.filter(m=>K[m.id]).map(async m=>{
     try{ if(m.tipo==="img"){const v=await dbGet("midia/"+PAGE.art+"/"+m.id+"/v"); if(v)PAGE.aplicar(m.id,{url:v,data:v})}
       else{ const [p,t]=await Promise.all([m.tipo==="vid"?dbGet("midia/"+PAGE.art+"/"+m.id+"/p"):null,m.tipo==="aud"?dbGet("midia/"+PAGE.art+"/"+m.id+"/t"):null]); PAGE.aplicar(m.id,{lazy:true,poster:p,t:t}) } }catch(_){}}))}catch(_){}}
