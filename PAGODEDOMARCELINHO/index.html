@@ -862,7 +862,7 @@ function abaPainel(p){$$("#tabs2 button").forEach(b=>b.classList.toggle("on",b.d
 $("#tabs2").addEventListener("click",e=>{const b=e.target.closest("button");if(b)abaPainel(b.dataset.p)});
 
 /* ---------- status de trava (6 meses) ---------- */
-const AGENDA_SEED=[{"d": "2026-12-17", "l": "La Carreta Chopp – Manduri/SP"}, {"d": "2026-12-18", "l": "Particular – Taguaí/SP"}, {"d": "2026-12-19", "l": "Cachaçaria Conteiner – Cerqueira César/SP"}, {"d": "2026-12-20", "l": "Particular – Piraju/SP"}, {"d": "2026-12-20", "l": "Lanchonete Tropical – Taguaí/SP"}, {"d": "2026-12-26", "l": "Cachaçaria Conteiner – Cerqueira César/SP"}];const seedAg=()=>AGENDA_SEED.map(x=>Object.assign({},x));const ST={precos:{},midia:{},agenda:[]};
+const AGENDA_SEED=[{"d": "2026-12-17", "l": "La Carreta Chopp – Manduri/SP"}, {"d": "2026-12-18", "l": "Particular – Taguaí/SP"}, {"d": "2026-12-19", "l": "Cachaçaria Conteiner – Cerqueira César/SP"}, {"d": "2026-12-20", "l": "Particular – Piraju/SP"}, {"d": "2026-12-20", "l": "Lanchonete Tropical – Taguaí/SP"}, {"d": "2026-12-26", "l": "Pub Beer – Águas de Santa Bárbara"}];const seedAg=()=>AGENDA_SEED.map(x=>Object.assign({},x));const ST={precos:{},midia:{},agenda:[]};
 async function carregarStatus(){
   try{ST.precos=(await dbGet("precos/"+PAGE.art))||{}}catch(_){ST.precos={}}
   ST.midia={};
