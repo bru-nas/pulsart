@@ -662,6 +662,29 @@ footer img{height:46px!important;width:auto!important;max-width:80%!important;ma
 .polar img{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important;object-position:50% 50%!important}
 .cta .ctaph img{object-position:50% 6%}
 
+/* GALERIA: grade reta, mesmo tamanho */
+.gl{display:grid!important;column-count:auto!important;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:38px}
+.gl .tile,.gl .tile:nth-child(1){margin:0!important;transform:none!important;aspect-ratio:3/4;padding:6px;overflow:hidden!important}
+.gl .tile img{width:100%!important;height:100%!important;object-fit:cover;object-position:50% 20%}
+.gl .tile:nth-child(1) img{object-position:50% 30%}
+.gl .tile:nth-child(2) img{object-position:50% 14%}
+.gl .tile:nth-child(3) img{object-position:50% 10%}
+.gl .tile:nth-child(4) img{object-position:50% 0%}
+.gl .tile:hover{transform:none!important;z-index:2}
+@media(min-width:900px){.gl{grid-template-columns:repeat(4,1fr);gap:20px;max-width:1100px;margin-inline:auto}}
+.vbtn{display:none}
+@media(min-width:900px){
+ .vids .wrap{display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:center;max-width:1080px}
+ .vids .vrow{grid-column:1;grid-row:1;padding-inline:20px;margin:0}
+ .vids .shead{grid-column:2;grid-row:1;text-align:left}
+ .vids .shead .kick{justify-content:flex-start}.vids .shead .kick:before{display:none}
+ .vids .shead .sec-sub{margin-left:0;text-align:left}
+ .vids .vbtn{display:flex;justify-content:flex-start;margin-top:28px}
+ .vids.unha .shead:before{left:0;transform:none;top:-60px;font-size:7rem}
+}
+
+@media(min-width:900px){.vids .shead .st{text-align:left}.vids.unha .shead:before{display:none}}
+
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
 #pn.on{display:block}
@@ -828,7 +851,7 @@ window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrol
   </div>
 </div></section>
 
-<section class="vids" id="acustico"><div class="wrap"><div class="shead rv"><div class="kick">Ao vivo</div><h2 class="st"><em>Acústico</em></h2><p class="sec-sub">Assista a momentos do show e imagine essa música no seu evento.</p></div>
+<section class="vids" id="acustico"><div class="wrap"><div class="shead rv"><div class="kick">Ao vivo</div><h2 class="st"><em>Acústico</em></h2><p class="sec-sub">Assista a momentos do show e imagine essa música no seu evento.</p><div class="btns vbtn"><button class="btn b1" data-open type="button">Quero esse show</button></div></div>
 <div class="vrow rv">
 <div class="vc"><video playsinline preload="none" poster="/JAELSOMIGUEL/v/a1.jpg" src="/JAELSOMIGUEL/v/a1.mp4" aria-label="Vídeo 1"></video><button class="vcp" type="button" aria-label="Assistir vídeo 1"></button></div>
 <div class="vc"><video playsinline preload="none" poster="/JAELSOMIGUEL/v/a2.jpg" src="/JAELSOMIGUEL/v/a2.mp4" aria-label="Vídeo 2"></video><button class="vcp" type="button" aria-label="Assistir vídeo 2"></button></div>
@@ -837,13 +860,12 @@ window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrol
 <section class="gal grao" id="fotos"><div class="wrap"><div class="shead rv"><div class="kick">Galeria</div><h2 class="st">No <em>palco</em></h2></div>
 <div class="gl gmo" data-one>
 <div class="tile"><img loading="lazy" alt="Jaelso Miguel com o violão" src="/JAELSOMIGUEL/g/g1.jpg"></div>
-<div class="tile"><img loading="lazy" alt="Jaelso Miguel com o microfone" src="/JAELSOMIGUEL/g/g2.jpg"></div>
 <div class="tile"><img loading="lazy" alt="Jaelso Miguel com o violão" src="/JAELSOMIGUEL/g/g4.jpg"></div>
 <div class="tile"><img loading="lazy" alt="Jaelso Miguel cantando" src="/JAELSOMIGUEL/g/g5.jpg"></div>
 <div class="tile"><img loading="lazy" alt="Jaelso Miguel" src="/JAELSOMIGUEL/g/g6.jpg"></div>
 </div></div></section>
 
-<section class="vids unha" id="unha"><div class="wrap"><div class="shead rv"><div class="kick">Bastidores</div><h2 class="st">Jaelso na <em>unha</em></h2><p class="sec-sub">Mais momentos do Jaelso, do jeito que acontecem.</p></div>
+<section class="vids unha" id="unha"><div class="wrap"><div class="shead rv"><div class="kick">Bastidores</div><h2 class="st">Jaelso na <em>unha</em></h2><p class="sec-sub">Mais momentos do Jaelso, do jeito que acontecem.</p><div class="btns vbtn"><button class="btn b1" data-open type="button">Quero esse show</button></div></div>
 <div class="vrow rv">
 <div class="vc"><video playsinline preload="none" poster="/JAELSOMIGUEL/v/n1.jpg" src="/JAELSOMIGUEL/v/n1.mp4" aria-label="Vídeo 3"></video><button class="vcp" type="button" aria-label="Assistir vídeo 3"></button></div>
 <div class="vc"><video playsinline preload="none" poster="/JAELSOMIGUEL/v/n2.jpg" src="/JAELSOMIGUEL/v/n2.mp4" aria-label="Vídeo 4"></video><button class="vcp" type="button" aria-label="Assistir vídeo 4"></button></div>
