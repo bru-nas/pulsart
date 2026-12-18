@@ -748,6 +748,17 @@ footer img{height:46px!important;width:auto!important;max-width:80%!important;ma
 .fmt .preco{white-space:nowrap}@media(min-width:900px){.fmt .preco{font-size:3.6rem}.fmt .fm-stats b{font-size:1.15rem}}
 .fmt .fm-pitch{font-size:1.15rem}@media(min-width:900px){.fmt .fm-pitch{font-size:1.25rem}.fmt ul{font-size:1.1rem}}
 
+/* GALERIA: volta a grade reta anterior (4 fotos iguais) */
+.gl .tile,.gl .tile:nth-child(1){padding:6px!important;background:#f1e4c6!important;border-radius:0;aspect-ratio:3/4;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.gl .tile:before,.gl .tile:after{display:none!important}
+.gl .tile img{position:static!important;inset:auto;width:100%!important;height:100%!important;object-fit:cover;transition:none;filter:none}
+.gl .tile:hover img{transform:none}
+.gl .tile:nth-child(1) img{object-position:50% 30%!important}
+.gl .tile:nth-child(2) img{object-position:50% 10%!important}
+.gl .tile:nth-child(3) img{object-position:50% 0%!important}
+.gl .tile:nth-child(4) img{object-position:50% 0%!important}
+@media(min-width:900px){.gl{grid-template-columns:repeat(4,1fr);gap:20px}}
+
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
 #pn.on{display:block}
@@ -922,7 +933,6 @@ window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrol
 
 <section class="gal grao" id="fotos"><div class="wrap"><div class="shead rv"><div class="kick">Galeria</div><h2 class="st">No <em>palco</em></h2></div>
 <div class="gl gmo" data-one>
-<div class="tile feat"><img loading="lazy" alt="Jaelso Miguel com o microfone" src="/JAELSOMIGUEL/g/g2.jpg"></div>
 <div class="tile"><img loading="lazy" alt="Jaelso Miguel com o violão" src="/JAELSOMIGUEL/g/g1.jpg"></div>
 <div class="tile"><img loading="lazy" alt="Jaelso Miguel com o violão" src="/JAELSOMIGUEL/g/g4.jpg"></div>
 <div class="tile"><img loading="lazy" alt="Jaelso Miguel cantando" src="/JAELSOMIGUEL/g/g5.jpg"></div>
