@@ -761,6 +761,7 @@ footer img{height:46px!important;width:auto!important;max-width:80%!important;ma
 
 .gl .tile,.gl .tile:nth-child(1){box-sizing:border-box!important;display:block;overflow:hidden!important}
 .gl .tile img{display:block;width:100%!important;height:100%!important;box-sizing:border-box}
+.fmt .preco.sc{font-size:2.2rem!important;line-height:1.1;white-space:normal;margin:0 0 24px}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
@@ -950,7 +951,7 @@ window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrol
 
 <section class="valor grao" id="valor"><div class="wrap"><div class="shead rv"><div class="kick">Investimento</div><h2 class="st">Formato do <em>show</em></h2><p class="sec-sub">Tudo pronto para o seu evento. É só escolher e chamar no WhatsApp.</p></div>
 <div class="planos2">
-<article class="pln plano fmt rv"><div class="fm-ph"><img loading="lazy" alt="Jaelso Miguel cantando" src="/JAELSOMIGUEL/g/g5.jpg"><span class="fm-tag">Ao vivo no seu evento</span></div><div class="fm-l"><div class="fm-eye">Formato 01</div><div class="pt"><h3>Voz e Violão</h3><p>3 horas de show</p></div><p class="fm-pitch">Voz suave, muito carisma e um clima acolhedor que faz o público ouvir, cantar junto e curtir cada música. Perfeito para deixar o seu evento inesquecível.</p><ul><li>Ideal para bares, restaurantes e eventos privados</li></ul></div><div class="fm-r"><small>Valor do show</small><div class="preco">R$ 800</div><button class="btn b1 pick" data-i="0" type="button">Quero esse show</button></div></article>
+<article class="pln plano fmt rv"><div class="fm-ph"><img loading="lazy" alt="Jaelso Miguel cantando" src="/JAELSOMIGUEL/g/g5.jpg"><span class="fm-tag">Ao vivo no seu evento</span></div><div class="fm-l"><div class="fm-eye">Formato 01</div><div class="pt"><h3>Voz e Violão</h3><p>3 horas de show</p></div><p class="fm-pitch">Voz suave, muito carisma e um clima acolhedor que faz o público ouvir, cantar junto e curtir cada música. Perfeito para deixar o seu evento inesquecível.</p><ul><li>Ideal para bares, restaurantes e eventos privados</li></ul></div><div class="fm-r"><div class="preco sc">Valor a combinar</div><button class="btn b1 pick" data-i="0" type="button">Quero esse show</button></div></article>
 </div></div></section>
 
 <section class="cta" id="contato"><div class="wrap ctagrid"><div class="ctaph rv"><div class="mold"><img data-m="palco" loading="lazy" alt="Jaelso Miguel no palco" src="/JAELSOMIGUEL/g/g3.jpg"></div></div><div class="ctatx"><div class="kick rv">Contratação</div><h2 class="st rv">Vamos fechar o <em>seu show</em>?</h2><p class="sec-sub rv">Chame agora no WhatsApp e garanta a data do seu evento.</p><div class="btns rv"><button class="btn b1" data-open type="button">Chamar no WhatsApp</button><a class="btn b2" href="https://www.instagram.com/jaelsomiguel.oficial" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.3 5.6a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg> @jaelsomiguel.oficial</a></div></div></div></section>
@@ -1015,7 +1016,7 @@ window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrol
    <div class="g2"><div><label>Nome do contratante</label><input id="c-nome"></div><div><label>CPF ou CNPJ do contratante</label><input id="c-cpf" inputmode="numeric"></div></div>
    <label>Local do evento (endereço)</label><input id="c-local">
    <div class="g2"><div><label>Data do evento</label><input id="c-data" type="date"></div><div><label>Horário de início</label><input id="c-hora" type="time"></div></div>
-   <div class="g2"><div><label>Duração do show (horas)</label><input id="c-dur" type="number" min="1" step="0.5" value="3"></div><div><label>Formato</label><select id="c-fmt"><option value="Voz e Violão|3h de show acústico|800">Voz e Violão — 3h de show acústico</option></select></div></div>
+   <div class="g2"><div><label>Duração do show (horas)</label><input id="c-dur" type="number" min="1" step="0.5" value="3"></div><div><label>Formato</label><select id="c-fmt"><option value="Voz e Violão|3h de show acústico|0">Voz e Violão — 3h de show acústico</option></select></div></div>
    <label>Valor do show (R$) — pode alterar</label><input id="c-val" type="number" min="0" step="0.01" inputmode="decimal">
    <div class="g2"><div><label>Custo extra (R$, opcional)</label><input id="c-ext" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div><div><label>Motivo do custo extra</label><select id="c-mot"><option>Deslocamento</option><option>Hospedagem</option><option>Alimentação</option><option>Hora extra</option><option>Equipamento ou som adicional</option><option>Outro</option></select></div></div>
    <label>Complemento do motivo (opcional)</label><input id="c-comp" placeholder="Ex.: evento em Pirenópolis, 120 km">
@@ -1040,7 +1041,7 @@ window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrol
 
 <script>
 const MEUZAP="5561981285401", LOGOD="/JAELSOMIGUEL/img11.png", $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const FORMATOS={"Voz e Violão": 800};
+const FORMATOS={"Voz e Violão": 0};
 const NOME_ART="Jaelso Miguel";
 
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});
@@ -1054,7 +1055,7 @@ v.addEventListener("play",()=>{c.classList.add("on");v.controls=true});
 v.addEventListener("ended",()=>{v.controls=false;c.classList.remove("on");v.load()})});
 
 const modal=$("#modal");
-const PL=[{"n": "Voz e Violão", "sub": "3h de show acústico", "p": 800}];
+const PL=[{"n": "Voz e Violão", "sub": "3h de show acústico", "p": 0}];
 let esc_="";
 function chips(){ $("#chips").innerHTML=PL.map(p=>`<button type="button" class="chip2${p.n===esc_?" on":""}" role="radio" aria-checked="${p.n===esc_}" data-c="${p.n}"><span><b>${p.n}</b>${p.sub&&p.sub!==p.n?`${p.sub&&p.sub!==p.n?`<small>${p.sub}</small>`:""}`:""}</span>${p.p?`<em>R$ ${p.p.toLocaleString("pt-BR")}</em>`:""}</button>`).join("") }
 function abrir(o){ esc_=(o!==""&&o!=null&&PL[+o])?PL[+o].n:""; $("#fmtw").style.display=(o!==""&&o!=null&&PL[+o])?"none":""; chips(); $$(".er2").forEach(e=>e.style.display="none"); modal.classList.add("on"); document.body.style.overflow="hidden" }
@@ -1104,8 +1105,8 @@ function entrar(){ const s=load(), d=s.d||{};
   $("#d-nome").value=d.nome||"";$("#d-cpf").value=d.cpf||"";$("#d-banco").value=d.banco||"";$("#d-pix").value=d.pix||"";$("#d-sinal").value=d.sinal??50;$("#d-foro").value=d.foro||"";
   setVal(); view("v-app")}
 /*ADAPTER_BEGIN*/
-const PAGE_DATA={"precos": [{"id": "p0", "label": "Voz e Violão (R$ 800)", "i": 0}], "midia": [{"id": "hero", "tipo": "img", "label": "Foto principal (topo do site)", "grupo": "Fotos"}, {"id": "bio", "tipo": "img", "label": "Foto do Jaelso (sobre)", "grupo": "Fotos"}, {"id": "palco", "tipo": "img", "label": "Foto da chamada final (contratação)", "grupo": "Fotos"}]};
-function setPreco(i,v){PL[i].p=v;FORMATOS[PL[i].n]=v;const pl=$$(".plano .preco")[i];if(pl){pl.textContent=v?"R$ "+v.toLocaleString("pt-BR"):"Valor sob consulta";pl.classList.toggle("sc",!v)}
+const PAGE_DATA={"precos": [{"id": "p0", "label": "Voz e Violão", "i": 0}], "midia": [{"id": "hero", "tipo": "img", "label": "Foto principal (topo do site)", "grupo": "Fotos"}, {"id": "bio", "tipo": "img", "label": "Foto do Jaelso (sobre)", "grupo": "Fotos"}, {"id": "palco", "tipo": "img", "label": "Foto da chamada final (contratação)", "grupo": "Fotos"}]};
+function setPreco(i,v){PL[i].p=v;FORMATOS[PL[i].n]=v;const pl=$$(".plano .preco")[i];if(pl){pl.textContent=v?"R$ "+v.toLocaleString("pt-BR"):"Valor a combinar";pl.classList.toggle("sc",!v)}
   const o=$("#c-fmt")&&$("#c-fmt").options[i];if(o){const a=o.value.split("|");a[2]=v||"";o.value=a.join("|")}}
 const PAGE={art:"jaelsomiguel",agendaAntes:"#valor",
  precos:PAGE_DATA.precos.map(p=>({id:p.id,label:p.label,get:()=>PL[p.i].p,set:v=>setPreco(p.i,v)})),
