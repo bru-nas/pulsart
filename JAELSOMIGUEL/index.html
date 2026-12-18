@@ -623,6 +623,31 @@ section{padding:68px 0}
 .photo .ph img{object-position:42% 14%}
 .photo .ph:after{display:none}
 @media(min-width:900px){.photo .ph{border-radius:0}}
+/* ===== TOPO v2: foto de ponta a ponta, inteira, nome entra por cima da base ===== */
+.hero{padding:0!important;min-height:0;display:block;background:#1a0d08!important;overflow:hidden}
+.hero:before,.hero:after,.hero .fa,.hero .fb{display:none!important}
+.hero-in{display:flex!important;flex-direction:column;position:relative;z-index:2;padding:0 26px 54px!important;min-height:0}
+.hero .photo{position:relative!important;inset:auto;width:calc(100% + 52px)!important;margin:0 -26px!important;order:-1!important;z-index:1}
+.hero .photo .sol,.hero .photo .selo,.hero .photo:before,.hero .photo:after{display:none!important}
+.hero .photo .ph{position:relative!important;width:100%;height:auto;aspect-ratio:1/1.12!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;background:#120a06}
+.hero .photo .ph img{width:100%;height:100%;object-fit:cover;object-position:56% 0}
+.hero .photo .ph:after{display:block!important;content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,13,8,0) 45%,rgba(26,13,8,.8) 78%,#1a0d08 100%)}
+.hero .txt{position:relative;z-index:3;margin-top:-92px;padding:0!important;text-align:center;width:100%}
+.hero .eyebrow{margin:0 0 4px!important}
+h1 .hlogo{width:min(340px,86vw);margin:0 auto}
+.hero .sub{text-shadow:0 2px 14px rgba(0,0,0,.7)}
+@media(min-width:900px){
+ .hero{min-height:calc(100vh - 62px)}
+ .hero-in{display:flex!important;flex-direction:row;align-items:center;max-width:none;width:100%;min-height:calc(100vh - 62px);padding:0 0 0 max(40px,calc((100vw - 1200px)/2))!important}
+ .hero .photo{position:absolute!important;right:0;top:0;bottom:0;left:auto;width:50%!important;margin:0!important}
+ .hero .photo .ph{position:absolute!important;inset:0;height:100%;aspect-ratio:auto!important}
+ .hero .photo .ph img{object-position:50% 0}
+ .hero .photo .ph:after{background:linear-gradient(90deg,#1a0d08 0%,rgba(26,13,8,.5) 26%,rgba(26,13,8,0) 55%),linear-gradient(180deg,rgba(26,13,8,.55) 0%,rgba(26,13,8,0) 14%,rgba(26,13,8,0) 80%,#1a0d08 100%)}
+ .hero .txt{width:48%;margin:0;text-align:left;padding-right:20px!important}
+ .eyebrow{justify-content:flex-start}
+ h1 .hlogo{width:min(540px,100%);margin:6px 0 0}
+ .hero .btns{flex-direction:row;justify-content:flex-start}
+}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
