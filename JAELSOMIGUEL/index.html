@@ -618,6 +618,11 @@ section{padding:68px 0}
 .faixa ul{justify-items:center;gap:12px 6px;padding:20px 0}
 .faixa li{white-space:nowrap;font-size:.74rem;letter-spacing:.13em;text-align:center}
 @media(min-width:700px){.faixa li{font-size:.84rem;letter-spacing:.18em}}
+/* foto do topo: volta moldura reta, foto inteira */
+.photo .ph{aspect-ratio:4/5;border-radius:0;outline-offset:8px}
+.photo .ph img{object-position:42% 14%}
+.photo .ph:after{display:none}
+@media(min-width:900px){.photo .ph{border-radius:0}}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
