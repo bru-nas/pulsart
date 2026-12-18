@@ -759,6 +759,9 @@ footer img{height:46px!important;width:auto!important;max-width:80%!important;ma
 .gl .tile:nth-child(4) img{object-position:50% 0%!important}
 @media(min-width:900px){.gl{grid-template-columns:repeat(4,1fr);gap:20px}}
 
+.gl .tile,.gl .tile:nth-child(1){box-sizing:border-box!important;display:block;overflow:hidden!important}
+.gl .tile img{display:block;width:100%!important;height:100%!important;box-sizing:border-box}
+
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
 #pn.on{display:block}
