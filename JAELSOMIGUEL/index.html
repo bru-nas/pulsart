@@ -582,6 +582,42 @@ h1 .hlogo{display:block;width:min(360px,88vw);height:auto;margin:6px auto 0;filt
 .modal{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .modal .sheet{margin:auto;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:max(28px,env(safe-area-inset-bottom))}
 .chip2 span{display:block;min-width:0;flex:1}.chip2 b{display:block;font-weight:700;line-height:1.25}.chip2 small{display:block;margin-top:3px;line-height:1.3}.chip2 em{flex:none;white-space:nowrap;font-style:normal;font-weight:700;margin-left:6px}
+/* ===== acabamento: margens e foto ===== */
+.wrap{padding:0 26px}
+@media(min-width:900px){.wrap{padding:0 40px}}
+section{padding:68px 0}
+.hero{padding:34px 0 100px}
+.photo{width:min(318px,80vw)}
+.photo .ph{aspect-ratio:4/5.1;border-radius:170px 170px 6px 6px;border-width:3px;outline-offset:9px;box-shadow:0 34px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4)}
+.photo .ph img{object-position:46% 8%}
+.photo .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(90,34,10,.45));pointer-events:none}
+.selo{left:-10px;bottom:-14px}
+.hero .txt{padding-top:6px}
+.hero .sub{margin-top:18px;padding:0 4px}
+.hero .btns{margin-top:24px;flex-direction:column;align-items:center;gap:12px}
+.hero .btns .btn{width:min(100%,280px)}
+.eyebrow{margin-top:26px}
+@media(min-width:900px){
+ .photo{width:min(470px,100%)}
+ .photo .ph{border-radius:230px 230px 6px 6px}
+ .hero .btns{flex-direction:row;align-items:center}
+ .hero .btns .btn{width:auto}
+ .eyebrow{margin-top:0}
+}
+.bio .mold{border-radius:6px;max-width:340px}
+.biotx{padding:0 4px}
+.vrow{padding:34px 26px;margin:6px -26px 0}
+.vc{flex-basis:min(70vw,262px)}
+.gl{column-gap:14px}
+.gl .tile{outline-offset:-7px}
+.planos2{padding:0 2px}
+.pln.plano{padding:44px 26px 32px}
+.ctaph .mold{max-width:290px}
+.cta{padding:72px 0 80px}
+.top{padding:10px 22px}
+.faixa ul{justify-items:center;gap:12px 6px;padding:20px 0}
+.faixa li{white-space:nowrap;font-size:.74rem;letter-spacing:.13em;text-align:center}
+@media(min-width:700px){.faixa li{font-size:.84rem;letter-spacing:.18em}}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
