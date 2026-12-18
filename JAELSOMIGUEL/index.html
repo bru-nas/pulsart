@@ -729,6 +729,24 @@ footer img{height:46px!important;width:auto!important;max-width:80%!important;ma
 }
 .fmt:before{display:none}.fmt .fm-l{box-shadow:inset 0 0 0 8px #1a0f09,inset 0 0 0 9px rgba(240,181,98,.16)}
 
+/* FORMATO v3: preenche o desktop */
+.fmt .fm-ph{display:none}
+.fmt .fm-pitch{font-family:Lora,Georgia,serif;font-size:1.08rem;line-height:1.65;color:#dccdaa;margin:22px 0 0}
+.fmt ul{margin-top:22px!important;padding-top:22px!important}
+.fmt .fm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px;padding-top:24px;border-top:1px solid rgba(240,181,98,.22)}
+.fmt .fm-stats b{display:block;font-family:var(--fh);font-weight:600;font-size:1.35rem;color:#f0b562;line-height:1.1}
+.fmt .fm-stats span{display:block;margin-top:4px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#bda985;font-family:var(--fh)}
+@media(min-width:900px){
+ .pln.plano.fmt{width:min(100%,1180px)!important;max-width:1180px!important;grid-template-columns:.8fr 1.25fr .8fr!important}
+ .fmt .fm-ph{display:block;position:relative;min-height:560px}
+ .fmt .fm-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+ .fmt .fm-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#1a0f09),linear-gradient(180deg,transparent 60%,rgba(14,8,5,.8))}
+ .fmt .fm-tag{position:absolute;left:24px;bottom:24px;z-index:2;font-family:var(--fh);font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:#f0b562;border-left:2px solid #d98a3c;padding-left:12px}
+ .fmt .fm-l{padding:56px 44px;box-shadow:none}
+ .fmt .fm-r{padding:48px 38px}
+}
+.fmt .preco{white-space:nowrap}@media(min-width:900px){.fmt .preco{font-size:3.6rem}.fmt .fm-stats b{font-size:1.15rem}}
+
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#0e0d0c;overflow:auto;display:none;color:#e8dcc3;font-family:'Oswald',system-ui,sans-serif}
 #pn.on{display:block}
@@ -918,7 +936,7 @@ window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrol
 
 <section class="valor grao" id="valor"><div class="wrap"><div class="shead rv"><div class="kick">Investimento</div><h2 class="st">Formato do <em>show</em></h2><p class="sec-sub">Tudo pronto para o seu evento. É só escolher e chamar no WhatsApp.</p></div>
 <div class="planos2">
-<article class="pln plano fmt rv"><div class="fm-l"><div class="fm-eye">Nº 01 · Show acústico</div><div class="pt"><h3>Voz e Violão</h3><p>3h de show acústico</p></div><ul><li>Voz suave e muito carisma</li><li>Ideal para bares, restaurantes e eventos privados</li></ul></div><div class="fm-r"><small>Valor do show</small><div class="preco">R$ 800</div><button class="btn b1 pick" data-i="0" type="button">Quero esse show</button><span class="fm-note">Atendimento direto pelo WhatsApp</span></div></article>
+<article class="pln plano fmt rv"><div class="fm-ph"><img loading="lazy" alt="Jaelso Miguel cantando" src="/JAELSOMIGUEL/g/g5.jpg"><span class="fm-tag">Ao vivo no seu evento</span></div><div class="fm-l"><div class="fm-eye">Nº 01 · Show acústico</div><div class="pt"><h3>Voz e Violão</h3><p>3h de show acústico</p></div><p class="fm-pitch">Voz suave, muito carisma e um clima acolhedor que faz o público ouvir, cantar junto e curtir cada música. Perfeito para deixar o seu evento inesquecível.</p><ul><li>Voz suave e muito carisma</li><li>Ideal para bares, restaurantes e eventos privados</li><li>Show acústico de 3 horas</li></ul><div class="fm-stats"><div><b>3h</b><span>de show</span></div><div><b>5 anos</b><span>de estrada</span></div><div><b>Voz + violão</b><span>acústico</span></div></div></div><div class="fm-r"><small>Valor do show</small><div class="preco">R$ 800</div><button class="btn b1 pick" data-i="0" type="button">Quero esse show</button><span class="fm-note">Atendimento direto pelo WhatsApp</span></div></article>
 </div></div></section>
 
 <section class="cta" id="contato"><div class="wrap ctagrid"><div class="ctaph rv"><div class="mold"><img data-m="palco" loading="lazy" alt="Jaelso Miguel no palco" src="/JAELSOMIGUEL/g/g3.jpg"></div></div><div class="ctatx"><div class="kick rv">Contratação</div><h2 class="st rv">Vamos fechar o <em>seu show</em>?</h2><p class="sec-sub rv">Chame agora no WhatsApp e garanta a data do seu evento.</p><div class="btns rv"><button class="btn b1" data-open type="button">Chamar no WhatsApp</button><a class="btn b2" href="https://www.instagram.com/jaelsomiguel.oficial" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.3 5.6a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg> @jaelsomiguel.oficial</a></div></div></div></section>
