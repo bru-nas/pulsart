@@ -1419,8 +1419,12 @@ async function imgComprimir(file,max,q){
 async function posterDe(v,W){const cv=document.createElement("canvas"),s=W/v.videoWidth;cv.width=W;cv.height=Math.round(v.videoHeight*s);cv.getContext("2d").drawImage(v,0,0,cv.width,cv.height);return cv.toDataURL("image/jpeg",.7)}
 let wake=null;
 async function manterTela(on){try{if(on&&navigator.wakeLock){wake=await navigator.wakeLock.request("screen")}else if(wake){await wake.release();wake=null}}catch(e){}}
+async function tocar(v){ try{await v.play();return}catch(e){}
+  await new Promise(ok=>{const b=document.createElement("button");b.type="button";b.textContent="Toque aqui para continuar";b.style.cssText="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;padding:18px 26px;font:600 16px sans-serif;border:0;border-radius:12px;background:#f0b562;color:#111;box-shadow:0 10px 40px rgba(0,0,0,.6)";b.onclick=()=>{b.remove();ok()};document.body.appendChild(b)});
+  await v.play()}
 async function gravar(file,eVideo,onp){
   const url=URL.createObjectURL(file),v=document.createElement(eVideo?"video":"audio"); v.src=url; v.preload="auto"; v.playsInline=true;
+  v.muted=true; try{const _u=v.play(); if(_u&&_u.then)_u.then(()=>{v.pause();v.muted=false}).catch(()=>{v.muted=false})}catch(e){v.muted=false}
   await new Promise((ok,er)=>{v.onloadedmetadata=ok;v.onerror=()=>er(new Error("Não consegui abrir esse arquivo."))});
   const dur=v.duration,MAX=eVideo?90:420; if(!isFinite(dur)||dur<=0)throw new Error("Não consegui ler a duração do arquivo.");
   if(dur>MAX)throw new Error("Muito longo: máximo de "+(eVideo?"90 segundos":"7 minutos")+" (este tem "+Math.round(dur)+"s).");
@@ -1438,7 +1442,7 @@ async function gravar(file,eVideo,onp){
   const rec=new MediaRecorder(stream,opt),chunks=[]; rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
   const fim=new Promise(r=>rec.onstop=r); await manterTela(true);
   try{ rec.start(1000); await AC.resume(); let raf=0; const tick=()=>{ if(eVideo)cx.drawImage(v,0,0,W,H); onp(Math.min(.99,v.currentTime/dur)); raf=requestAnimationFrame(tick)};
-    const ended=new Promise(r=>v.onended=r); await v.play(); tick(); await ended; cancelAnimationFrame(raf);
+    const ended=new Promise(r=>v.onended=r); await tocar(v); tick(); await ended; cancelAnimationFrame(raf);
   }finally{ await manterTela(false) }
   rec.stop(); await fim; try{AC.close()}catch(e){}
   const tipo=(mt||(eVideo?"video/webm":"audio/webm")).split(";")[0], blob=new Blob(chunks,{type:tipo});
