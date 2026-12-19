@@ -1178,7 +1178,7 @@ async function gravar(file,eVideo,onp){
   await new Promise((ok,er)=>{v.onloadedmetadata=ok;v.onerror=()=>er(new Error("Não consegui abrir esse arquivo. O formato pode não ser aceito pelo celular. Tente outro vídeo (MP4) ou grave de novo."))});
   const dur=v.duration,MAX=eVideo?90:420; if(!isFinite(dur)||dur<=0)throw new Error("Não consegui ler a duração do arquivo. Ele pode estar corrompido. Tente outro arquivo (MP4 para vídeo, MP3 para áudio).");
   if(dur>MAX)throw new Error("Vídeo muito longo: o máximo é "+(eVideo?"90 segundos":"7 minutos")+" e este tem "+Math.round(dur)+" segundos. Corte o "+(eVideo?"vídeo":"áudio")+" para ficar menor e tente de novo.");
-  if(file.size*1.37<=9000000&&/^(video\/(mp4|webm)|audio\/(mpeg|mp3|mp4|aac|x-m4a|webm|ogg))/i.test(file.type||"")){ let poster=null; if(eVideo){ try{v.currentTime=Math.min(1,dur/3);await new Promise(r=>{v.onseeked=r;setTimeout(r,2500)});poster=await posterDe(v,480)}catch(e){} } onp(1); return {blob:file,poster:poster} }
+  if(file.size*1.3334+200<=9700000&&(/^(video\/(mp4|webm)|audio\/(mpeg|mp3|mp4|aac|x-m4a|webm|ogg))/i.test(file.type||"")||/\.(mp4|webm|m4a|mp3)$/i.test(file.name||""))){ let poster=null; if(eVideo){ try{v.currentTime=Math.min(1,dur/3);await new Promise(r=>{v.onseeked=r;setTimeout(r,2500)});poster=await posterDe(v,480)}catch(e){} } onp(1); return {blob:file,poster:poster} }
   const LIM=5200000, bps=Math.floor(LIM*8/dur), ab=eVideo?64000:56000, vb=Math.max(200000,Math.min(950000,bps-ab));
   let poster=null,cv,cx,W,H,stream;
   if(eVideo){ const sc=Math.min(1,854/Math.max(v.videoWidth,v.videoHeight)); W=Math.max(2,Math.round(v.videoWidth*sc/2)*2);H=Math.max(2,Math.round(v.videoHeight*sc/2)*2);
