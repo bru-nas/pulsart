@@ -908,6 +908,7 @@ async function gravar(file,eVideo,onp){
   await new Promise((ok,er)=>{v.onloadedmetadata=ok;v.onerror=()=>er(new Error("Não consegui abrir esse arquivo. O formato pode não ser aceito pelo celular. Tente outro vídeo (MP4) ou grave de novo."))});
   const dur=v.duration,MAX=eVideo?90:420; if(!isFinite(dur)||dur<=0)throw new Error("Não consegui ler a duração do arquivo. Ele pode estar corrompido. Tente outro arquivo (MP4 para vídeo, MP3 para áudio).");
   if(dur>MAX)throw new Error("Vídeo muito longo: o máximo é "+(eVideo?"90 segundos":"7 minutos")+" e este tem "+Math.round(dur)+" segundos. Corte o "+(eVideo?"vídeo":"áudio")+" para ficar menor e tente de novo.");
+  if(file.size*1.37<=9000000&&/^(video\/(mp4|webm)|audio\/(mpeg|mp3|mp4|aac|x-m4a|webm|ogg))/i.test(file.type||"")){ let poster=null; if(eVideo){ try{v.currentTime=Math.min(1,dur/3);await new Promise(r=>{v.onseeked=r;setTimeout(r,2500)});poster=await posterDe(v,480)}catch(e){} } onp(1); return {blob:file,poster:poster} }
   const LIM=5200000, bps=Math.floor(LIM*8/dur), ab=eVideo?64000:56000, vb=Math.max(200000,Math.min(950000,bps-ab));
   let poster=null,cv,cx,W,H,stream;
   if(eVideo){ const sc=Math.min(1,854/Math.max(v.videoWidth,v.videoHeight)); W=Math.max(2,Math.round(v.videoWidth*sc/2)*2);H=Math.max(2,Math.round(v.videoHeight*sc/2)*2);
@@ -922,15 +923,15 @@ async function gravar(file,eVideo,onp){
   const rec=new MediaRecorder(stream,opt),chunks=[]; rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
   const fim=new Promise(r=>rec.onstop=r); await manterTela(true);
   try{ rec.start(1000); await AC.resume(); let raf=0; const tick=()=>{ if(eVideo)cx.drawImage(v,0,0,W,H); onp(Math.min(.99,v.currentTime/dur)); raf=requestAnimationFrame(tick)};
-    const ended=new Promise(r=>v.onended=r); await tocar(v); tick(); await ended; cancelAnimationFrame(raf);
-  }finally{ await manterTela(false) }
+    const ended=new Promise(r=>v.onended=r); await tocar(v); tick(); let wd=0; const stall=new Promise((_,er)=>{let lt=-1,ls=Date.now(),t0=Date.now(); wd=setInterval(()=>{const n=Date.now(); if(Math.abs(v.currentTime-lt)>0.05){lt=v.currentTime;ls=n} if(n-ls>12000)er(new Error("A compressão travou. Deixe a tela ligada e o site aberto até terminar, ou escolha um vídeo mais curto ou mais leve e tente de novo.")); else if(n-t0>dur*3000+40000)er(new Error("A compressão está demorando demais. Escolha um vídeo mais curto ou de qualidade menor e tente de novo."))},1000)}); try{ await Promise.race([ended,stall]) }finally{ clearInterval(wd); cancelAnimationFrame(raf) }
+  }catch(e){ try{rec.stop()}catch(_){} try{v.pause()}catch(_){} try{AC.close()}catch(_){} throw e }finally{ await manterTela(false) }
   rec.stop(); await fim; try{AC.close()}catch(e){}
   const tipo=(mt||(eVideo?"video/webm":"audio/webm")).split(";")[0], blob=new Blob(chunks,{type:tipo});
   if(blob.size*1.37>9500000)throw new Error("Arquivo grande demais ("+(blob.size/1e6).toFixed(1)+" MB depois de comprimir). Use um "+(eVideo?"vídeo":"áudio")+" mais curto ou de qualidade menor (grave em 720p em vez de 4K) e tente de novo.");
   return {blob:blob,poster:poster}}
 async function trocarMidia(it,file){
   const id=it.dataset.id, m=PAGE.midia.find(x=>x.id===id), ex=$(".ex",it); ex.innerHTML="";
-  const msg=t=>ex.innerHTML=`<p class="nota2">${t}</p><div class="prog"><i></i></div>`, prog=f=>{const i=$(".prog i",ex);if(i)i.style.width=Math.round(f*100)+"%"};
+  const msg=t=>ex.innerHTML=`<p class="nota2">${t}</p><div class="prog"><i></i></div>`, prog=f=>{const i=$(".prog i",ex);if(i)i.style.width=Math.round(f*100)+"%";const nn=$(".nota2",ex);if(nn){if(!nn.dataset.b)nn.dataset.b=nn.textContent;nn.textContent=nn.dataset.b+" "+Math.round(f*100)+"%"}};
   try{
     let data,poster=null,blob=null,url;
     if(m.tipo==="img"){ msg("Reduzindo a foto…"); data=await imgComprimir(file,id==="hero"||id==="capa"?1600:1400,.82); url=data }
