@@ -1573,7 +1573,7 @@ function desenharMidia(){
 const pickMime=L=>L.find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||"";
 const lerBlob=b=>new Promise((ok,er)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=er;r.readAsDataURL(b)});
 async function imgComprimir(file,max,q){
-  let bmp; try{bmp=await createImageBitmap(file)}catch(e){bmp=await new Promise((ok,er)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>er(new Error("Não consegui abrir essa imagem."));i.src=URL.createObjectURL(file)})}
+  let bmp; try{bmp=await createImageBitmap(file)}catch(e){bmp=await new Promise((ok,er)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>er(new Error("Não consegui abrir essa foto. Use uma foto JPG ou PNG."));i.src=URL.createObjectURL(file)})}
   const w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight,s=Math.min(1,max/Math.max(w,h)),cv=document.createElement("canvas");cv.width=Math.round(w*s);cv.height=Math.round(h*s);
   const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(bmp,0,0,cv.width,cv.height);
   let qq=q,d=cv.toDataURL("image/jpeg",qq); while(d.length>1800000&&qq>.45){qq-=.1;d=cv.toDataURL("image/jpeg",qq)}
@@ -1587,9 +1587,9 @@ async function tocar(v){ try{await v.play();return}catch(e){}
 async function gravar(file,eVideo,onp){
   const url=URL.createObjectURL(file),v=document.createElement(eVideo?"video":"audio"); v.src=url; v.preload="auto"; v.playsInline=true;
   v.muted=true; try{const _u=v.play(); if(_u&&_u.then)_u.then(()=>{v.pause();v.muted=false}).catch(()=>{v.muted=false})}catch(e){v.muted=false}
-  await new Promise((ok,er)=>{v.onloadedmetadata=ok;v.onerror=()=>er(new Error("Não consegui abrir esse arquivo."))});
-  const dur=v.duration,MAX=eVideo?90:420; if(!isFinite(dur)||dur<=0)throw new Error("Não consegui ler a duração do arquivo.");
-  if(dur>MAX)throw new Error("Muito longo: máximo de "+(eVideo?"90 segundos":"7 minutos")+" (este tem "+Math.round(dur)+"s).");
+  await new Promise((ok,er)=>{v.onloadedmetadata=ok;v.onerror=()=>er(new Error("Não consegui abrir esse arquivo. O formato pode não ser aceito pelo celular. Tente outro vídeo (MP4) ou grave de novo."))});
+  const dur=v.duration,MAX=eVideo?90:420; if(!isFinite(dur)||dur<=0)throw new Error("Não consegui ler a duração do arquivo. Ele pode estar corrompido. Tente outro arquivo (MP4 para vídeo, MP3 para áudio).");
+  if(dur>MAX)throw new Error("Vídeo muito longo: o máximo é "+(eVideo?"90 segundos":"7 minutos")+" e este tem "+Math.round(dur)+" segundos. Corte o "+(eVideo?"vídeo":"áudio")+" para ficar menor e tente de novo.");
   const LIM=5200000, bps=Math.floor(LIM*8/dur), ab=eVideo?64000:56000, vb=Math.max(200000,Math.min(950000,bps-ab));
   let poster=null,cv,cx,W,H,stream;
   if(eVideo){ const sc=Math.min(1,854/Math.max(v.videoWidth,v.videoHeight)); W=Math.max(2,Math.round(v.videoWidth*sc/2)*2);H=Math.max(2,Math.round(v.videoHeight*sc/2)*2);
@@ -1599,7 +1599,7 @@ async function gravar(file,eVideo,onp){
   const AC=new (window.AudioContext||window.webkitAudioContext)(), srcN=AC.createMediaElementSource(v), dest=AC.createMediaStreamDestination(); srcN.connect(dest);
   if(!eVideo)stream=dest.stream; else dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
   const mt=eVideo?pickMime(["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"]):pickMime(["audio/mp4;codecs=mp4a.40.2","audio/webm;codecs=opus","audio/webm"]);
-  if(!window.MediaRecorder)throw new Error("Este navegador não consegue comprimir. Use o Chrome.");
+  if(!window.MediaRecorder)throw new Error("Este navegador não consegue preparar o arquivo. Abra o site direto no Chrome (Android) ou no Safari (iPhone), fora do WhatsApp/Instagram, e tente de novo.");
   const opt={audioBitsPerSecond:ab}; if(mt)opt.mimeType=mt; if(eVideo)opt.videoBitsPerSecond=vb;
   const rec=new MediaRecorder(stream,opt),chunks=[]; rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
   const fim=new Promise(r=>rec.onstop=r); await manterTela(true);
@@ -1608,7 +1608,7 @@ async function gravar(file,eVideo,onp){
   }finally{ await manterTela(false) }
   rec.stop(); await fim; try{AC.close()}catch(e){}
   const tipo=(mt||(eVideo?"video/webm":"audio/webm")).split(";")[0], blob=new Blob(chunks,{type:tipo});
-  if(blob.size*1.37>9500000)throw new Error("Ficou grande demais ("+(blob.size/1e6).toFixed(1)+" MB). Use um arquivo mais curto.");
+  if(blob.size*1.37>9500000)throw new Error("Arquivo grande demais ("+(blob.size/1e6).toFixed(1)+" MB depois de comprimir). Use um "+(eVideo?"vídeo":"áudio")+" mais curto ou de qualidade menor (grave em 720p em vez de 4K) e tente de novo.");
   return {blob:blob,poster:poster}}
 async function trocarMidia(it,file){
   const id=it.dataset.id, m=PAGE.midia.find(x=>x.id===id), ex=$(".ex",it); ex.innerHTML="";
@@ -1624,8 +1624,8 @@ async function trocarMidia(it,file){
       try{const o={v:data,ts:TS}; if(poster)o.p=poster; const tt=$(".tt",ex); if(tt&&tt.value.trim())o.t=tt.value.trim().slice(0,80);
         await dbPut("midia/"+PAGE.art+"/"+id,o); if(blob)mediaCache[id]={blob:blob,url:url,data:data};
         PAGE.aplicar(id,{url:url,poster:poster,t:o.t,data:data}); ST.midia[id]=Date.now(); desenharMidia()}
-      catch(x){er.textContent=x.status===401||x.status===403?"Não foi possível salvar (a sessão pode ter expirado). Feche o painel e entre de novo.":"Erro ao enviar. Verifique a internet.";b.disabled=false}}
-  }catch(x){ex.innerHTML=`<div class="er">${x.message||"Não deu certo."}</div>`}}
+      catch(x){er.textContent=x.status===401||x.status===403?"Não foi possível salvar: a sessão expirou ou este item está bloqueado. Feche o painel e entre de novo com sua senha.":x.status===413?"Arquivo grande demais para salvar. Escolha um arquivo menor ou de qualidade menor.":"Erro ao enviar (sem internet ou arquivo pesado). Verifique a conexão e tente de novo"+(x.status?" (código "+x.status+")":"")+".";b.disabled=false}}
+  }catch(x){const nm=(x&&x.name)||"",ms=String((x&&x.message)||""); let t=ms; if(/user gesture|NotAllowed/i.test(nm+ms))t="O celular bloqueou a leitura do vídeo. Toque em Trocar de novo e deixe a tela ligada até terminar."; else if(/NotSupported|decode|codec/i.test(nm+ms))t="O celular não conseguiu ler esse formato. Use outro "+(m.tipo==="img"?"arquivo (JPG ou PNG)":m.tipo==="vid"?"vídeo (MP4)":"áudio (MP3)")+"."; else if(/memory|quota|allocation/i.test(ms))t="O celular ficou sem memória. Feche outros apps ou escolha um arquivo menor."; else if(!ms)t="Não deu certo. Tente um arquivo menor ou de outro formato."; ex.innerHTML=`<div class="er">${t}</div>`}}
 
 
 /* ---------- pedidos pendentes (nome + data gravados ao ir para o WhatsApp) ---------- */
