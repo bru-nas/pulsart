@@ -85,7 +85,7 @@ h2.st span{color:var(--m)}
 .vbox video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .vplay{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--y);color:#06183f;font-size:34px;display:grid;place-items:center;padding-left:6px;box-shadow:0 0 0 10px rgba(255,213,0,.25);animation:pp 2s ease-in-out infinite;z-index:3}
 @keyframes pp{50%{transform:scale(1.08)}}
-.vbox.on .vplay{display:none}
+.vbox.on:not(.pa) .vplay{display:none}
 /* sobre */
 .bio{padding:0;overflow:hidden;background:#0b2a5c}
 .bio .bgp{position:absolute;inset:0;z-index:0}
@@ -114,7 +114,7 @@ h2.st span{color:var(--m)}
 .it.c{box-shadow:0 0 0 4px rgba(47,140,255,.55),0 24px 50px -12px rgba(0,0,0,.8)}
 .it video{width:100%;height:100%;object-fit:cover;display:block}
 .it .vplay{width:64px;height:64px;margin:-32px 0 0 -32px;font-size:26px}
-.it.on .vplay{display:none}.it:not(.c) .vplay{display:none}
+.it.on:not(.pa) .vplay{display:none}.it:not(.c) .vplay{display:none}
 .cfn{display:flex;gap:14px;justify-content:center;margin-top:20px;align-items:center}
 .cfn button{width:52px;height:52px;border-radius:50%;background:var(--y);color:#06183f;font-size:1.7rem;line-height:1;font-weight:800}
 .cfn span{min-width:60px;text-align:center;font-weight:800;color:var(--mut)}
@@ -242,6 +242,13 @@ html #pulsartCred{background:#030b20;border-top:1px solid rgba(47,140,255,.35);c
 #vlb .vx{position:absolute;right:14px;top:14px;width:50px;height:50px;border-radius:50%;background:#ffd500;color:#06183f;font-size:24px;font-weight:800;z-index:2}
 #vlb .vn{position:absolute;right:14px;top:50%;margin-top:-28px;width:56px;height:56px;border-radius:50%;background:#ffd500;color:#06183f;font-size:2.2rem;line-height:1;font-weight:800;z-index:2;padding-bottom:5px}
 #vlb.um .vn{display:none}
+.cb{display:none;position:absolute;left:0;right:0;bottom:0;z-index:5;align-items:center;gap:8px;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.on .cb,#vlb .cb{display:flex}
+.cb input[type=range]{accent-color:#ffd500;height:22px;margin:0;cursor:pointer}
+.cb .sk{flex:1;min-width:0}.cb .vo{width:64px;flex:none}
+.cb .mu{flex:none;width:34px;height:34px;font-size:18px;line-height:1;color:#fff;border-radius:50%;background:rgba(6,18,46,.6)}
+.it .cb{padding:20px 8px 8px;gap:5px}.it .cb .vo{width:46px}
+#vlb .cb{left:4vw;right:4vw;bottom:18px;padding:12px;border-radius:16px;background:rgba(6,18,46,.75)}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#050f26;overflow:auto;display:none;color:#ffffff;font-family:'Nunito',system-ui,sans-serif}
@@ -384,7 +391,7 @@ html #pulsartCred{background:#030b20;border-top:1px solid rgba(47,140,255,.35);c
 </section>
 
 <section class="dest" id="destaque"><div class="wrap cen"><div class="eb rv">Ao vivo</div><h2 class="st rv">Veja o <span>show</span></h2>
-<div class="vbox rv" id="vdest"><video controls controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/destaque.jpg" src="/RUAMDUANNY/v/destaque.mp4" aria-label="Show em destaque"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div></div></section>
+<div class="vbox rv" id="vdest"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/destaque.jpg" src="/RUAMDUANNY/v/destaque.mp4" aria-label="Show em destaque"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div></div></section>
 
 <section class="bio" id="sobre"><div class="bgp" aria-hidden="true"><picture><source media="(min-width:800px)" srcset="/RUAMDUANNY/bgh.jpg"><img loading="lazy" alt="" src="/RUAMDUANNY/bgv.jpg"></picture></div>
 <span class="nt" style="left:6%;bottom:8%">♪</span><span class="nt" style="right:8%;bottom:14%;animation-delay:2.4s">♫</span><span class="nt" style="left:48%;bottom:4%;animation-delay:4.6s;color:#2ec5ff">♪</span>
@@ -398,11 +405,11 @@ html #pulsartCred{background:#030b20;border-top:1px solid rgba(47,140,255,.35);c
 
 <section class="pla sec" id="plateia"><div class="wrap cen"><div class="eb rv">Direto do palco</div><h2 class="st rv">O que você vê <span>da plateia</span></h2></div>
 <div class="cf" id="cf">
-<div class="it"><video controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p1.jpg" src="/RUAMDUANNY/v/p1.mp4" aria-label="Plateia – vídeo 1"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
-<div class="it"><video controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p2.jpg" src="/RUAMDUANNY/v/p2.mp4" aria-label="Plateia – vídeo 2"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
-<div class="it"><video controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p3.jpg" src="/RUAMDUANNY/v/p3.mp4" aria-label="Plateia – vídeo 3"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
-<div class="it"><video controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p4.jpg" src="/RUAMDUANNY/v/p4.mp4" aria-label="Plateia – vídeo 4"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
-<div class="it"><video controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p5.jpg" src="/RUAMDUANNY/v/p5.mp4" aria-label="Plateia – vídeo 5"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="it"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p1.jpg" src="/RUAMDUANNY/v/p1.mp4" aria-label="Plateia – vídeo 1"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="it"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p2.jpg" src="/RUAMDUANNY/v/p2.mp4" aria-label="Plateia – vídeo 2"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="it"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p3.jpg" src="/RUAMDUANNY/v/p3.mp4" aria-label="Plateia – vídeo 3"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="it"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p4.jpg" src="/RUAMDUANNY/v/p4.mp4" aria-label="Plateia – vídeo 4"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="it"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p5.jpg" src="/RUAMDUANNY/v/p5.mp4" aria-label="Plateia – vídeo 5"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
 </div>
 <div class="cfn"><button type="button" id="cfp" aria-label="Anterior">‹</button><span id="cfc">1 / 5</span><button type="button" id="cfx" aria-label="Próximo">›</button></div></section>
 
@@ -1156,19 +1163,37 @@ $$(".bc").forEach(function(e){io2.observe(e)});
 /* foto principal: o desktop acompanha a troca feita no painel */
 var h=$('[data-m="hero"]'),hd=$('[data-m="heroD"]');
 if(h&&hd)new MutationObserver(function(){hd.src=h.src}).observe(h,{attributes:true,attributeFilter:["src"]});
+
+/* barra própria: só a linha do vídeo e o volume (sem baixar, sem tela cheia do navegador) */
+function mkBar(v,host){
+  var cb=D.createElement("div");cb.className="cb";
+  cb.innerHTML='<input class="sk" type="range" min="0" max="1000" value="0" step="1" aria-label="Posição do vídeo"><button type="button" class="mu" aria-label="Som">&#x1F50A;</button><input class="vo" type="range" min="0" max="100" value="100" aria-label="Volume">';
+  host.appendChild(cb);
+  var sk=$(".sk",cb),mu=$(".mu",cb),vo=$(".vo",cb),drag=false;
+  ["click","touchstart","pointerdown","mousedown"].forEach(function(t){cb.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+  cb.addEventListener("click",function(e){e.stopPropagation()});
+  v.addEventListener("timeupdate",function(){if(!drag&&v.duration)sk.value=v.currentTime/v.duration*1000});
+  sk.addEventListener("input",function(){drag=true;if(v.duration)v.currentTime=sk.value/1000*v.duration});
+  sk.addEventListener("change",function(){drag=false});
+  mu.addEventListener("click",function(){v.muted=!v.muted;if(!v.muted&&v.volume===0)v.volume=.7});
+  vo.addEventListener("input",function(){v.volume=vo.value/100;v.muted=v.volume===0});
+  v.addEventListener("volumechange",function(){mu.innerHTML=(v.muted||v.volume===0)?"&#x1F507;":"&#x1F50A;";vo.value=v.muted?0:Math.round(v.volume*100)});
+  v.addEventListener("click",function(e){if(host.classList.contains("it")&&!host.classList.contains("c"))return;if(host.classList.contains("on")||host.id==="vlb"){e.stopPropagation();v.paused?v.play():v.pause()}});
+}
 /* vídeo em destaque */
 function bindPlay(box,v,b){
-  function go(){pauseAll(v);box.classList.add("on");v.controls=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  function go(){pauseAll(v);box.classList.add("on");var p=v.play();if(p&&p.catch)p.catch(function(){})}
   b.addEventListener("click",function(e){e.stopPropagation();go()});
-  v.addEventListener("play",function(){box.classList.add("on");v.controls=true});
-  v.addEventListener("ended",function(){box.classList.remove("on");v.controls=false;v.currentTime=0});
+  v.addEventListener("play",function(){box.classList.add("on");box.classList.remove("pa")});
+  v.addEventListener("pause",function(){if(!v.ended&&box.classList.contains("on"))box.classList.add("pa")});
+  v.addEventListener("ended",function(){box.classList.remove("on","pa");v.currentTime=0});
   return go}
-var vd=$("#vdest");if(vd){var v0=$("video",vd);v0.controls=false;bindPlay(vd,v0,$(".vplay",vd));v0.addEventListener("click",function(){if(!vd.classList.contains("on"))v0.play()})}
+var vd=$("#vdest");if(vd){var v0=$("video",vd);v0.controls=false;bindPlay(vd,v0,$(".vplay",vd));mkBar(v0,vd);v0.addEventListener("click",function(){if(!vd.classList.contains("on"))v0.play()})}
 /* carrossel infinito de vídeos da plateia */
 var cf=$("#cf");if(cf){
   var its=$$(".it",cf),n=its.length,cur=0,cn=$("#cfc");
   its.forEach(function(it,i){var v=$("video",it);v.controls=false;
-    var go=bindPlay(it,v,$(".vplay",it));
+    var go=bindPlay(it,v,$(".vplay",it));mkBar(v,it);
     var eb=D.createElement("button");eb.type="button";eb.className="fsb";eb.setAttribute("aria-label","Aumentar vídeo");eb.innerHTML="&#x26F6;";
     eb.addEventListener("click",function(e){e.stopPropagation();abrir(i)});it.appendChild(eb);
     it.addEventListener("click",function(e){
@@ -1176,8 +1201,8 @@ var cf=$("#cf");if(cf){
       if(i!==cur){e.preventDefault();irPara(i);return}
       if(!it.classList.contains("on"))go()});
     v.addEventListener("ended",function(){it.classList.remove("on")})});
-  var lb=D.createElement("div");lb.id="vlb";lb.innerHTML='<button type="button" class="vx" aria-label="Fechar">&#x2715;</button><video playsinline controls controlslist="nofullscreen noremoteplayback" disablepictureinpicture></video><button type="button" class="vn" aria-label="Próximo vídeo">&#x203A;</button>';
-  D.body.appendChild(lb);var lv=$("video",lb);
+  var lb=D.createElement("div");lb.id="vlb";lb.innerHTML='<button type="button" class="vx" aria-label="Fechar">&#x2715;</button><video playsinline controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture></video><button type="button" class="vn" aria-label="Próximo vídeo">&#x203A;</button>';
+  D.body.appendChild(lb);var lv=$("video",lb);mkBar(lv,lb);
   function toca(i){cur=(i%n+n)%n;lay();lv.src=$("video",its[cur]).getAttribute("src");lv.poster=$("video",its[cur]).getAttribute("poster")||"";var p=lv.play();if(p&&p.catch)p.catch(function(){})}
   function abrir(i){pauseAll(lv);lb.classList.add("on");D.documentElement.classList.add("lock");toca(i)}
   function fechar(){lb.classList.remove("on","um");D.documentElement.classList.remove("lock");try{lv.pause()}catch(e){}lv.removeAttribute("src");lv.load()}
@@ -1192,12 +1217,12 @@ var cf=$("#cf");if(cf){
     it.style.setProperty("--o",o);it.style.setProperty("--s",a===0?1:a===1?.76:.6);
     it.style.setProperty("--op",a<=1?1:0);it.style.setProperty("--br",a===0?1:.5);it.style.setProperty("--z",10-a);
     it.style.pointerEvents=a<=1?"auto":"none";it.classList.toggle("c",a===0);
-    if(a!==0){var v=$("video",it);try{v.pause()}catch(e){}it.classList.remove("on");v.controls=false}});
+    if(a!==0){var v=$("video",it);try{v.pause()}catch(e){}it.classList.remove("on","pa");v.controls=false}});
     cn.textContent=(cur+1)+" / "+n}
   function irPara(i){cur=(i%n+n)%n;lay()}
   $("#cfp").addEventListener("click",function(){irPara(cur-1)});
   $("#cfx").addEventListener("click",function(){irPara(cur+1)});
-  function sw(el,fn){var sx=null,sy=0;el.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  function sw(el,fn){var sx=null,sy=0;el.addEventListener("touchstart",function(e){if(e.target.closest&&e.target.closest(".cb")){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
     el.addEventListener("touchend",function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){fn(dx<0?1:-1);el._sw=Date.now()}})}
   sw(cf,function(d){irPara(cur+d)});sw(lb,function(d){if(!lb.classList.contains("um"))toca(cur+d)});
   its.forEach(function(it){it.addEventListener("click",function(e){if(cf._sw&&Date.now()-cf._sw<400)e.stopImmediatePropagation()},true)});
