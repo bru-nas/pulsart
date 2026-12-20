@@ -241,6 +241,7 @@ html #pulsartCred{background:#030b20;border-top:1px solid rgba(47,140,255,.35);c
 #vlb video{max-width:92vw;max-height:84vh;border-radius:14px;background:#000}
 #vlb .vx{position:absolute;right:14px;top:14px;width:50px;height:50px;border-radius:50%;background:#ffd500;color:#06183f;font-size:24px;font-weight:800;z-index:2}
 #vlb .vn{position:absolute;right:14px;top:50%;margin-top:-28px;width:56px;height:56px;border-radius:50%;background:#ffd500;color:#06183f;font-size:2.2rem;line-height:1;font-weight:800;z-index:2;padding-bottom:5px}
+#vlb.um .vn{display:none}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#050f26;overflow:auto;display:none;color:#ffffff;font-family:'Nunito',system-ui,sans-serif}
@@ -383,7 +384,7 @@ html #pulsartCred{background:#030b20;border-top:1px solid rgba(47,140,255,.35);c
 </section>
 
 <section class="dest" id="destaque"><div class="wrap cen"><div class="eb rv">Ao vivo</div><h2 class="st rv">Veja o <span>show</span></h2>
-<div class="vbox rv" id="vdest"><video controls playsinline preload="none" poster="/RUAMDUANNY/v/destaque.jpg" src="/RUAMDUANNY/v/destaque.mp4" aria-label="Show em destaque"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div></div></section>
+<div class="vbox rv" id="vdest"><video controls controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/destaque.jpg" src="/RUAMDUANNY/v/destaque.mp4" aria-label="Show em destaque"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div></div></section>
 
 <section class="bio" id="sobre"><div class="bgp" aria-hidden="true"><picture><source media="(min-width:800px)" srcset="/RUAMDUANNY/bgh.jpg"><img loading="lazy" alt="" src="/RUAMDUANNY/bgv.jpg"></picture></div>
 <span class="nt" style="left:6%;bottom:8%">♪</span><span class="nt" style="right:8%;bottom:14%;animation-delay:2.4s">♫</span><span class="nt" style="left:48%;bottom:4%;animation-delay:4.6s;color:#2ec5ff">♪</span>
@@ -1179,10 +1180,11 @@ var cf=$("#cf");if(cf){
   D.body.appendChild(lb);var lv=$("video",lb);
   function toca(i){cur=(i%n+n)%n;lay();lv.src=$("video",its[cur]).getAttribute("src");lv.poster=$("video",its[cur]).getAttribute("poster")||"";var p=lv.play();if(p&&p.catch)p.catch(function(){})}
   function abrir(i){pauseAll(lv);lb.classList.add("on");D.documentElement.classList.add("lock");toca(i)}
-  function fechar(){lb.classList.remove("on");D.documentElement.classList.remove("lock");try{lv.pause()}catch(e){}lv.removeAttribute("src");lv.load()}
+  function fechar(){lb.classList.remove("on","um");D.documentElement.classList.remove("lock");try{lv.pause()}catch(e){}lv.removeAttribute("src");lv.load()}
   $(".vx",lb).addEventListener("click",fechar);
   $(".vn",lb).addEventListener("click",function(){toca(cur+1)});
-  lv.addEventListener("ended",function(){toca(cur+1)});
+  lv.addEventListener("ended",function(){if(!lb.classList.contains("um"))toca(cur+1)});
+  window.__abrirUm=function(src,poster){pauseAll(lv);lb.classList.add("on","um");D.documentElement.classList.add("lock");lv.src=src;lv.poster=poster||"";var p=lv.play();if(p&&p.catch)p.catch(function(){})};
   lb.addEventListener("click",function(e){if(e.target===lb)fechar()});
   D.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")fechar();if(e.key==="ArrowRight")toca(cur+1)});
   function lay(){its.forEach(function(it,i){
@@ -1197,7 +1199,7 @@ var cf=$("#cf");if(cf){
   $("#cfx").addEventListener("click",function(){irPara(cur+1)});
   function sw(el,fn){var sx=null,sy=0;el.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
     el.addEventListener("touchend",function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){fn(dx<0?1:-1);el._sw=Date.now()}})}
-  sw(cf,function(d){irPara(cur+d)});sw(lb,function(d){toca(cur+d)});
+  sw(cf,function(d){irPara(cur+d)});sw(lb,function(d){if(!lb.classList.contains("um"))toca(cur+d)});
   its.forEach(function(it){it.addEventListener("click",function(e){if(cf._sw&&Date.now()-cf._sw<400)e.stopImmediatePropagation()},true)});
   lay()}
 /* músicas */
@@ -1231,11 +1233,7 @@ var fv=$(".vbg video");if(fv){fv.muted=true;try{fv.playbackRate=1}catch(e){}
   $$(".vbox video").forEach(function(v){
     var box=v.parentNode,b=D.createElement("button");b.type="button";b.className="fsb";b.setAttribute("aria-label","Tela cheia");b.innerHTML="&#x26F6;";
     b.addEventListener("click",function(e){e.stopPropagation();last=window.pageYOffset||0;sv();
-      v.controls=true;
-      var f=v.requestFullscreen||v.webkitRequestFullscreen||v.msRequestFullscreen;
-      if(f){var p=f.call(v);if(p&&p.catch)p.catch(function(){if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()})}
-      else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
-      var q=v.play();if(q&&q.catch)q.catch(function(){})});
+      if(window.__abrirUm){try{v.pause()}catch(x){}window.__abrirUm(v.getAttribute("src"),v.getAttribute("poster"))}});
     box.appendChild(b)});
   window.addEventListener("pagehide",function(){if(fsEl())sv()});
 })();
