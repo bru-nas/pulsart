@@ -397,11 +397,11 @@ html #pulsartCred{background:#030b20;border-top:1px solid rgba(47,140,255,.35);c
 
 <section class="pla sec" id="plateia"><div class="wrap cen"><div class="eb rv">Direto do palco</div><h2 class="st rv">O que você vê <span>da plateia</span></h2></div>
 <div class="cf" id="cf">
-<div class="it"><video playsinline preload="none" poster="/RUAMDUANNY/v/p1.jpg" src="/RUAMDUANNY/v/p1.mp4" aria-label="Plateia – vídeo 1"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
-<div class="it"><video playsinline preload="none" poster="/RUAMDUANNY/v/p2.jpg" src="/RUAMDUANNY/v/p2.mp4" aria-label="Plateia – vídeo 2"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
-<div class="it"><video playsinline preload="none" poster="/RUAMDUANNY/v/p3.jpg" src="/RUAMDUANNY/v/p3.mp4" aria-label="Plateia – vídeo 3"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
-<div class="it"><video playsinline preload="none" poster="/RUAMDUANNY/v/p4.jpg" src="/RUAMDUANNY/v/p4.mp4" aria-label="Plateia – vídeo 4"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
-<div class="it"><video playsinline preload="none" poster="/RUAMDUANNY/v/p5.jpg" src="/RUAMDUANNY/v/p5.mp4" aria-label="Plateia – vídeo 5"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="it"><video controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p1.jpg" src="/RUAMDUANNY/v/p1.mp4" aria-label="Plateia – vídeo 1"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="it"><video controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p2.jpg" src="/RUAMDUANNY/v/p2.mp4" aria-label="Plateia – vídeo 2"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="it"><video controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p3.jpg" src="/RUAMDUANNY/v/p3.mp4" aria-label="Plateia – vídeo 3"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="it"><video controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p4.jpg" src="/RUAMDUANNY/v/p4.mp4" aria-label="Plateia – vídeo 4"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="it"><video controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p5.jpg" src="/RUAMDUANNY/v/p5.mp4" aria-label="Plateia – vídeo 5"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
 </div>
 <div class="cfn"><button type="button" id="cfp" aria-label="Anterior">‹</button><span id="cfc">1 / 5</span><button type="button" id="cfx" aria-label="Próximo">›</button></div></section>
 
@@ -1175,7 +1175,7 @@ var cf=$("#cf");if(cf){
       if(i!==cur){e.preventDefault();irPara(i);return}
       if(!it.classList.contains("on"))go()});
     v.addEventListener("ended",function(){it.classList.remove("on")})});
-  var lb=D.createElement("div");lb.id="vlb";lb.innerHTML='<button type="button" class="vx" aria-label="Fechar">&#x2715;</button><video playsinline controls></video><button type="button" class="vn" aria-label="Próximo vídeo">&#x203A;</button>';
+  var lb=D.createElement("div");lb.id="vlb";lb.innerHTML='<button type="button" class="vx" aria-label="Fechar">&#x2715;</button><video playsinline controls controlslist="nofullscreen noremoteplayback" disablepictureinpicture></video><button type="button" class="vn" aria-label="Próximo vídeo">&#x203A;</button>';
   D.body.appendChild(lb);var lv=$("video",lb);
   function toca(i){cur=(i%n+n)%n;lay();lv.src=$("video",its[cur]).getAttribute("src");lv.poster=$("video",its[cur]).getAttribute("poster")||"";var p=lv.play();if(p&&p.catch)p.catch(function(){})}
   function abrir(i){pauseAll(lv);lb.classList.add("on");D.documentElement.classList.add("lock");toca(i)}
