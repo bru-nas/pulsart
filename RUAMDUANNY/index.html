@@ -1153,6 +1153,53 @@ $("#r-copy").onclick=async()=>{try{await navigator.clipboard.writeText(TXT);$("#
 $("#r-zap").onclick=()=>{const a=document.createElement("a");a.href="https://wa.me/?text="+encodeURIComponent(TXT);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()};
 
 
+</script><script id="mnome">(function(){
+ if(window.__mnome)return;window.__mnome=1;
+ var Q=function(s,r){return(r||document).querySelector(s)},QA=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+ var NOPAN="#v-app,#v-login,#v-ctr,#pn,.nopr";
+ function noTexto(h){var n=h,i,k;for(var d=0;d<4&&n;d++){var ts=[].filter.call(n.childNodes,function(x){return x.nodeType===3&&x.textContent.trim()});
+   if(ts.length===1){var resto=[].filter.call(n.children,function(c){return c.textContent.trim()});if(!resto.length)return ts[0];return null}
+   if(ts.length>1)return null;var ce=[].filter.call(n.children,function(c){return c.textContent.trim()});if(ce.length!==1)return null;n=ce[0]}return null}
+ function ok(h){return h&&!h.closest(NOPAN)&&!h.closest("button,audio,select")&&h.textContent.trim().length>0&&!!noTexto(h)}
+ function achaTit(id){
+   var e=Q('[data-m="'+id+'"]');if(!e||e.tagName!=="AUDIO")return null;
+   var c=e.closest("li,.cl,.card,.item,.faixa,.trk,.track,figure,div"),h;
+   if(c&&QA("audio",c).length===1){h=Q("h3,h4,b,strong,.t,.nm",c);if(ok(h))return h}
+   var a=e.parentElement,n=0;
+   while(a&&a!==document.body&&n<5&&QA("audio",a).length===1){
+     h=Q("h2,h3,h4,h5,b,strong,.t,.nm,.ttl,.title,.name,.tit,.nome",a);if(ok(h))return h;a=a.parentElement;n++}
+   return null}
+ function tituloAtual(id){var t=achaTit(id),n=t&&noTexto(t);return n?n.textContent.trim():""}
+ function setTit(id,nome){var t=achaTit(id),n=t&&noTexto(t);if(n&&nome)n.textContent=nome}
+ /* aplica o nome salvo (ao abrir o site e logo depois de salvar) */
+ var ap=PAGE.aplicar;
+ PAGE.aplicar=function(id,m){ap.apply(this,arguments);if(m&&m.t){var x=PAGE.midia.find(function(k){return k.id===id});if(x&&x.tipo==="aud")setTit(id,m.t)}};
+ /* o campo de nome que aparece depois de escolher um arquivo novo vem com o nome atual */
+ PAGE.midia.forEach(function(m){if(m.tipo==="aud"&&(!m.titulo||!m.titulo()))m.titulo=function(){return tituloAtual(m.id)}});
+ /* campo "Nome da música" em cada áudio da aba Áudios */
+ var dm=desenharMidia;
+ desenharMidia=function(){dm.apply(this,arguments);
+   QA("#au-list .it").forEach(function(it){var id=it.dataset.id;if(Q(".nmr",it)||!achaTit(id))return;
+     var d=document.createElement("div");d.className="nmr";d.style.cssText="grid-column:1/-1";
+     d.innerHTML='<label>Nome da música (aparece no site)</label><div class="row2"><input class="nmi" maxlength="80"><button type="button" class="bt o snm">Salvar nome</button></div><div class="er nme" style="min-height:0"></div>';
+     Q(".nmi",d).value=tituloAtual(id);it.appendChild(d)})};
+ document.addEventListener("click",async function(ev){
+   var b=ev.target.closest&&ev.target.closest("button.snm");if(!b||b.disabled)return;
+   var it=b.closest(".it"),id=it.dataset.id,inp=Q(".nmi",it),er=Q(".nme",it),nome=inp.value.trim().slice(0,80);er.style.color="";er.textContent="";
+   if(!nome){er.textContent="Digite o nome da música.";return}
+   if(nome===tituloAtual(id)){er.textContent="Esse já é o nome atual.";return}
+   b.disabled=true;var tx=b.textContent;b.textContent="Salvando…";
+   try{
+     var v=mediaCache[id]&&mediaCache[id].data;
+     if(!v){try{v=await dbGet("midia/"+PAGE.art+"/"+id+"/v")}catch(_){v=null}}
+     if(!v){var e=Q('[data-m="'+id+'"]'),src=e&&(e.currentSrc||e.src||(Q("source",e)||{}).src);if(!src)throw new Error("sem arquivo");
+       var r=await fetch(src);if(!r.ok)throw new Error("fetch");var bl=await r.blob();if(bl.size>6500000)throw new Error("grande");v=await lerBlob(bl)}
+     await dbPut("midia/"+PAGE.art+"/"+id,{v:v,ts:TS,t:nome});
+     setTit(id,nome);var mm=PAGE.midia.find(function(k){return k.id===id});if(mm)mm.label=nome;ST.midia[id]=Date.now();desenharMidia();
+     var n2=Q('#au-list .it[data-id="'+id+'"] .nme');if(n2){n2.style.color="#7fd18b";n2.textContent="✓ Nome salvo no site."}
+   }catch(x){b.disabled=false;b.textContent=tx;er.textContent=x&&(x.status===401||x.status===403)?"Não foi possível salvar (sua sessão pode ter expirado). Feche o painel e entre de novo.":"Não consegui salvar o nome. Verifique a internet e tente de novo."}
+ });
+})();
 </script>
 <script>(function(){
 var D=document,$=function(s,r){return(r||D).querySelector(s)},$$=function(s,r){return[].slice.call((r||D).querySelectorAll(s))};
