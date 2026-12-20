@@ -835,21 +835,20 @@ html.ui2 .hero .in>*{transition-duration:.9s}
 <main>
 <section class="hero" id="inicio"><div class="ph"><img data-m="hero" alt="Breno Henrique cantando" src="/BRENOHENRIQUE/img3z.jpg"></div><div class="wrap in"><a class="brand lgo" href="#inicio"><img alt="Breno Henrique" src="/BRENOHENRIQUE/img1.png"></a><span class="kick">Sertanejo · Eventos</span><h1 class="sr">Breno Henrique</h1><div class="big">O Cantor dos Casamentos</div><p class="sub">Sertanejo para casamentos, formaturas, 15 anos e eventos sociais e corporativos, com repertório personalizado para cada evento.</p><div class="btns"><button class="btn b1" data-open type="button">Contratar show</button><a class="btn b2" href="#depoimentos">Ver depoimentos</a></div><div class="stats"><div class="g"><b>2h</b><span>de show</span></div><div class="g"><b>Banda</b><span>nível nacional</span></div><div class="g"><b>Contrato</b><span>em todo evento</span></div></div></div></section>
 <div class="wrap statsrow"><div class="stats"><div class="g"><b>2h</b><span>de show</span></div><div class="g"><b>Banda</b><span>nível nacional</span></div><div class="g"><b>Contrato</b><span>em todo evento</span></div></div></div>
-<section class="dep bgs" id="depoimentos"><div class="bgi" aria-hidden="true"><img decoding="async" alt="" src="/BRENOHENRIQUE/bg6.jpg"></div><div class="wrap"><div class="rv"><div class="eb">Quem já contratou</div><h2 class="st">O que as pessoas <span>dizem de cada show</span></h2></div>
+<section class="dep bgs" id="depoimentos"><div class="bgi" aria-hidden="true"><img loading="lazy" alt="" src="/BRENOHENRIQUE/bg6.jpg"></div><div class="wrap"><div class="rv"><div class="eb">Quem já contratou</div><h2 class="st">O que as pessoas <span>dizem de cada show</span></h2></div>
 <div class="prints gl" data-one>
-<div class="tile"><img decoding="async" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img21.jpg"></div>
-<div class="tile"><img decoding="async" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img22.jpg"></div>
-<div class="tile"><img decoding="async" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img23.jpg"></div>
-<div class="tile"><img decoding="async" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img24.jpg"></div>
-<div class="tile"><img decoding="async" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img25.jpg"></div>
-<div class="tile"><img decoding="async" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img26.jpg"></div>
-<div class="tile"><img decoding="async" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img27.jpg"></div>
-<div class="tile"><img decoding="async" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img28.jpg"></div>
-<div class="tile"><img decoding="async" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img29.jpg"></div>
-<div class="tile"><img decoding="async" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img30.jpg"></div>
-<div class="tile"><img decoding="async" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img31.jpg"></div>
-</div></div></section><style id="dfix2">#depoimentos .prints .tile{transition:none!important;will-change:transform,opacity;backface-visibility:hidden}#depoimentos .prints{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-behavior:auto}#depoimentos .prints .tile img{display:block}</style>
-<style id="dfix">@media(max-width:899px){#depoimentos .prints{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);width:100vw;max-width:100vw;box-sizing:border-box;padding-left:0!important;padding-right:0!important}}</style>
+<div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img21.jpg"></div>
+<div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img22.jpg"></div>
+<div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img23.jpg"></div>
+<div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img24.jpg"></div>
+<div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img25.jpg"></div>
+<div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img26.jpg"></div>
+<div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img27.jpg"></div>
+<div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img28.jpg"></div>
+<div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img29.jpg"></div>
+<div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img30.jpg"></div>
+<div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img31.jpg"></div>
+</div></div></section><style id="dfix">@media(max-width:899px){#depoimentos .prints{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);width:100vw;max-width:100vw;box-sizing:border-box;padding-left:0!important;padding-right:0!important}}</style>
 <script>
 (function(){var tr=document.querySelector('#depoimentos .prints');if(!tr)return;
 var orig=[].slice.call(tr.children),n=orig.length;
@@ -859,11 +858,11 @@ var all=[].slice.call(tr.children),busy=false;
 function setW(){return all[2*n].offsetLeft-all[n].offsetLeft}
 function center(i){return all[i].offsetLeft-(tr.clientWidth-all[i].offsetWidth)/2}
 function jump(d){busy=true;tr.style.scrollSnapType="none";tr.scrollLeft+=d;requestAnimationFrame(function(){requestAnimationFrame(function(){tr.style.scrollSnapType="";busy=false;fx()})})}
-var fxp=0,offs=null;function fx(){if(fxp)return;fxp=requestAnimationFrame(function(){fxp=0;var mid=tr.scrollLeft+tr.clientWidth/2,vw=tr.clientWidth;if(!offs||offs.length!==all.length)offs=all.map(function(t){return[t.offsetLeft+t.offsetWidth/2,t.offsetWidth]});all.forEach(function(t,i){var c=offs[i][0],dd=Math.abs(c-mid);if(dd>vw*1.3+offs[i][1]){if(t._f!==2){t.style.transform="scale(.82)";t.style.opacity=".5";t._f=2}return}t._f=1;var d=Math.min(1,dd/(offs[i][1]*1.1));t.style.transform="scale("+(1-.18*d).toFixed(3)+") translateZ(0)";t.style.opacity=(1-.5*d).toFixed(3)})})}function fxr(){offs=null;fx()}
+function fx(){var mid=tr.scrollLeft+tr.clientWidth/2;all.forEach(function(t){var c=t.offsetLeft+t.offsetWidth/2,d=Math.min(1,Math.abs(c-mid)/(t.offsetWidth*1.1));t.style.transform="scale("+(1-.18*d).toFixed(3)+")";t.style.opacity=(1-.5*d).toFixed(3)})}
 function loop(){if(busy)return;var w=setW(),s=tr.scrollLeft,c0=center(n);if(s<c0-w*.5)jump(w);else if(s>c0+w*.5)jump(-w)}
 var tm;tr.addEventListener("scroll",function(){fx();clearTimeout(tm);tm=setTimeout(loop,90)},{passive:true});
 function init(){tr.style.scrollSnapType="none";tr.scrollLeft=center(n);requestAnimationFrame(function(){tr.style.scrollSnapType="";fx()})}
-init();window.addEventListener("load",function(){fxr();init()});window.addEventListener("resize",function(){fxr();init()});
+init();window.addEventListener("load",init);window.addEventListener("resize",init);
 })();
 </script>
 
