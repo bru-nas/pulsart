@@ -849,33 +849,20 @@ html.ui2 .hero .in>*{transition-duration:.9s}
 <div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img30.jpg"></div>
 <div class="tile"><img loading="lazy" alt="Depoimento de cliente" src="/BRENOHENRIQUE/img31.jpg"></div>
 </div></div></section><style id="dfix">@media(max-width:899px){#depoimentos .prints{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);width:100vw;max-width:100vw;box-sizing:border-box;padding-left:0!important;padding-right:0!important}}</style>
-<script id="dloop">
+<script>
 (function(){var tr=document.querySelector('#depoimentos .prints');if(!tr)return;
 var orig=[].slice.call(tr.children),n=orig.length;
 function mk(){var f=document.createDocumentFragment();orig.forEach(function(t){var c=t.cloneNode(true);c.setAttribute("aria-hidden","true");f.appendChild(c)});return f}
 tr.insertBefore(mk(),tr.firstChild);tr.appendChild(mk());
-tr.style.scrollSnapType="none";tr.style.scrollBehavior="auto";
-var all=[].slice.call(tr.children);
+var all=[].slice.call(tr.children),busy=false;
 function setW(){return all[2*n].offsetLeft-all[n].offsetLeft}
 function center(i){return all[i].offsetLeft-(tr.clientWidth-all[i].offsetWidth)/2}
+function jump(d){busy=true;tr.style.scrollSnapType="none";tr.scrollLeft+=d;requestAnimationFrame(function(){requestAnimationFrame(function(){tr.style.scrollSnapType="";busy=false;fx()})})}
 function fx(){var mid=tr.scrollLeft+tr.clientWidth/2;all.forEach(function(t){var c=t.offsetLeft+t.offsetWidth/2,d=Math.min(1,Math.abs(c-mid)/(t.offsetWidth*1.1));t.style.transform="scale("+(1-.18*d).toFixed(3)+")";t.style.opacity=(1-.5*d).toFixed(3)})}
-var pos=0,last=0,pauseUntil=0,vis=true,hover=false,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-function wrap(){var w=setW(),c0=center(n),s=tr.scrollLeft;if(s>=c0+w){tr.scrollLeft=s-w;return true}if(s<c0){tr.scrollLeft=s+w;return true}return false}
-function init(){pos=center(n);tr.scrollLeft=pos;last=tr.scrollLeft;fx()}
-var wt;tr.addEventListener("scroll",function(){fx();clearTimeout(wt);wt=setTimeout(wrap,160)},{passive:true});
-["touchstart","pointerdown","wheel"].forEach(function(e){tr.addEventListener(e,function(){pauseUntil=Date.now()+3000},{passive:true})});
-tr.addEventListener("mouseenter",function(){hover=true});tr.addEventListener("mouseleave",function(){hover=false;pauseUntil=Date.now()+800});
-document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".dpb"))pauseUntil=Date.now()+3500});
-if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(tr);
-var t0=0;
-function frame(ts){var dt=t0?Math.min(50,ts-t0):16;t0=ts;
- var cur=tr.scrollLeft;
- if(Math.abs(cur-last)>2){pauseUntil=Math.max(pauseUntil,Date.now()+2500);pos=cur}
- if(vis&&!hover&&!rm&&Date.now()>pauseUntil&&!document.hidden){pos+=dt*0.045;tr.scrollLeft=pos;var r=tr.scrollLeft;if(wrap()){pos=tr.scrollLeft}last=tr.scrollLeft}
- else{pos=cur;last=cur}
- requestAnimationFrame(frame)}
+function loop(){if(busy)return;var w=setW(),s=tr.scrollLeft,c0=center(n);if(s<c0-w*.5)jump(w);else if(s>c0+w*.5)jump(-w)}
+var tm;tr.addEventListener("scroll",function(){fx();clearTimeout(tm);tm=setTimeout(loop,90)},{passive:true});
+function init(){tr.style.scrollSnapType="none";tr.scrollLeft=center(n);requestAnimationFrame(function(){tr.style.scrollSnapType="";fx()})}
 init();window.addEventListener("load",init);window.addEventListener("resize",init);
-requestAnimationFrame(frame);
 })();
 </script>
 
