@@ -92,7 +92,7 @@ h2.st span{color:var(--m)}
 .bio .bgp img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .bio .bgp:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,18,46,.35),rgba(6,18,46,.1) 40%,rgba(6,18,46,.4))}
 .bio .wrap{position:relative;z-index:2;padding-top:64px;padding-bottom:70px}
-.bt{display:grid;gap:18px;margin-top:26px}
+.bcs{display:grid;gap:18px;margin-top:26px}
 .bc{display:flex;flex-direction:column;justify-content:center;position:relative;padding:22px 22px 24px;border-radius:26px;background:rgba(8,26,61,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.28);box-shadow:0 18px 40px -16px rgba(0,0,0,.7)}
 .bc h3{font-size:1.5rem;color:var(--y);margin-bottom:6px}
 .bc p{color:#e6eeff;font-size:1.08rem}
@@ -106,15 +106,15 @@ h2.st span{color:var(--m)}
 @keyframes bf{50%{transform:translateY(-6px)}}
 .bio .nt{position:absolute;z-index:1;font-size:2rem;color:var(--y);text-shadow:0 0 12px var(--m);animation:nt2 7s ease-in infinite;opacity:0;pointer-events:none}
 @keyframes nt2{0%{transform:translateY(60px) rotate(-10deg);opacity:0}15%{opacity:.95}100%{transform:translateY(-320px) rotate(18deg);opacity:0}}
-@media(min-width:900px){.bt{grid-template-columns:1fr 1fr;gap:22px}.bio .wrap{padding-top:90px;padding-bottom:100px}.bc{padding:28px 28px 30px}.bc p{font-size:1.25rem;line-height:1.55}.bc h3{font-size:1.7rem}}
+@media(min-width:900px){.bcs{grid-template-columns:1fr 1fr;gap:22px}.bio .wrap{padding-top:90px;padding-bottom:100px}.bc{padding:28px 28px 30px}.bc p{font-size:1.25rem;line-height:1.55}.bc h3{font-size:1.7rem}}
 /* plateia */
 .pla{background:linear-gradient(#081a3d,#0b2a5c 60%,#081a3d);overflow:hidden}
 .cf{position:relative;--w:min(52vw,290px);height:calc(var(--w)*16/9 + 6px);margin:28px auto 0;max-width:1000px}
-.it{position:absolute;left:50%;top:0;width:var(--w);margin-left:calc(var(--w)/-2);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;border:3px solid rgba(255,255,255,.85);transition:transform .55s cubic-bezier(.3,.8,.2,1),opacity .45s,filter .45s;transform:translateX(calc(var(--o)*var(--w)*.9)) scale(var(--s));opacity:var(--op);z-index:var(--z);filter:brightness(var(--br))}
-.it.c{box-shadow:0 0 0 4px rgba(47,140,255,.55),0 24px 50px -12px rgba(0,0,0,.8)}
-.it video{width:100%;height:100%;object-fit:cover;display:block}
-.it .vplay{width:64px;height:64px;margin:-32px 0 0 -32px;font-size:26px}
-.it.on:not(.pa) .vplay{display:none}.it:not(.c) .vplay{display:none}
+.pv{position:absolute;left:50%;top:0;width:var(--w);margin-left:calc(var(--w)/-2);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;border:3px solid rgba(255,255,255,.85);transition:transform .55s cubic-bezier(.3,.8,.2,1),opacity .45s,filter .45s;transform:translateX(calc(var(--o)*var(--w)*.9)) scale(var(--s));opacity:var(--op);z-index:var(--z);filter:brightness(var(--br))}
+.pv.c{box-shadow:0 0 0 4px rgba(47,140,255,.55),0 24px 50px -12px rgba(0,0,0,.8)}
+.pv video{width:100%;height:100%;object-fit:cover;display:block}
+.pv .vplay{width:64px;height:64px;margin:-32px 0 0 -32px;font-size:26px}
+.pv.on:not(.pa) .vplay{display:none}.pv:not(.c) .vplay{display:none}
 .cfn{display:flex;gap:14px;justify-content:center;margin-top:20px;align-items:center}
 .cfn button{width:52px;height:52px;border-radius:50%;background:var(--y);color:#06183f;font-size:1.7rem;line-height:1;font-weight:800}
 .cfn span{min-width:60px;text-align:center;font-weight:800;color:var(--mut)}
@@ -234,7 +234,7 @@ html #pulsartCred{background:#030b20;border-top:1px solid rgba(47,140,255,.35);c
 .wv,.wv.t{animation:none!important}
 .nota-v{margin-top:22px;text-align:center;font-weight:800;font-size:1.05rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 .fsb{position:absolute;right:10px;top:10px;z-index:6;width:42px;height:42px;border-radius:12px;background:rgba(6,18,46,.7);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;border:2px solid rgba(255,255,255,.7)}
-.it:not(.c) .fsb{display:none}.it .fsb{width:38px;height:38px;font-size:20px}
+.pv:not(.c) .fsb{display:none}.pv .fsb{width:38px;height:38px;font-size:20px}
 @media(min-width:900px){.yg .y1{grid-column:1/-1}}
 #vlb{position:fixed;inset:0;z-index:3000;background:rgba(3,8,24,.94);display:none;align-items:center;justify-content:center}
 #vlb.on{display:flex}
@@ -247,7 +247,7 @@ html #pulsartCred{background:#030b20;border-top:1px solid rgba(47,140,255,.35);c
 .cb input[type=range]{accent-color:#ffd500;height:22px;margin:0;cursor:pointer}
 .cb .sk{flex:1;min-width:0}.cb .vo{width:64px;flex:none}
 .cb .mu{flex:none;width:34px;height:34px;font-size:18px;line-height:1;color:#fff;border-radius:50%;background:rgba(6,18,46,.6)}
-.it .cb{padding:20px 8px 8px;gap:5px}.it .cb .vo{width:46px}
+.pv .cb{padding:20px 8px 8px;gap:5px}.pv .cb .vo{width:46px}
 #vlb .cb{left:4vw;right:4vw;bottom:18px;padding:12px;border-radius:16px;background:rgba(6,18,46,.75)}
 
 /* ===== painel escondido ===== */
@@ -396,7 +396,7 @@ html #pulsartCred{background:#030b20;border-top:1px solid rgba(47,140,255,.35);c
 <section class="bio" id="sobre"><div class="bgp" aria-hidden="true"><picture><source media="(min-width:800px)" srcset="/RUAMDUANNY/bgh.jpg"><img loading="lazy" alt="" src="/RUAMDUANNY/bgv.jpg"></picture></div>
 <span class="nt" style="left:6%;bottom:8%">♪</span><span class="nt" style="right:8%;bottom:14%;animation-delay:2.4s">♫</span><span class="nt" style="left:48%;bottom:4%;animation-delay:4.6s;color:#2ec5ff">♪</span>
 <div class="wrap"><div class="cen"><div class="eb rv">Muito prazer</div><h2 class="st rv">Quem é o <span>Ruam Duanny</span></h2></div>
-<div class="bt">
+<div class="bcs">
 <div class="bc l"><h3>De São Luís para o seu evento</h3><p>Ruam Duanny é cantor e compositor maranhense, de São Luís. Multi-instrumentista, tem formação em música pela Universidade Estadual do Maranhão (UEMA).</p></div>
 <div class="bc r"><h3>Eclético de verdade</h3><p>Do romântico ao forró, o repertório passa por vários estilos.</p><div class="chips"><span>MPB</span><span>Sertanejo</span><span>Pop</span><span>Reggae</span><span>Forró</span><span>Seresta</span><span>Samba</span><span>Música romântica</span></div></div>
 <div class="bc l"><h3>15 anos de estrada</h3><p>Já tocou em igrejas, festivais de música, palcos de eventos e em shows no Carnaval e no São João. Também em bares e nos festejos da igreja católica.</p></div>
@@ -405,11 +405,11 @@ html #pulsartCred{background:#030b20;border-top:1px solid rgba(47,140,255,.35);c
 
 <section class="pla sec" id="plateia"><div class="wrap cen"><div class="eb rv">Direto do palco</div><h2 class="st rv">O que você vê <span>da plateia</span></h2></div>
 <div class="cf" id="cf">
-<div class="it"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p1.jpg" src="/RUAMDUANNY/v/p1.mp4" aria-label="Plateia – vídeo 1"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
-<div class="it"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p2.jpg" src="/RUAMDUANNY/v/p2.mp4" aria-label="Plateia – vídeo 2"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
-<div class="it"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p3.jpg" src="/RUAMDUANNY/v/p3.mp4" aria-label="Plateia – vídeo 3"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
-<div class="it"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p4.jpg" src="/RUAMDUANNY/v/p4.mp4" aria-label="Plateia – vídeo 4"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
-<div class="it"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p5.jpg" src="/RUAMDUANNY/v/p5.mp4" aria-label="Plateia – vídeo 5"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="pv"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p1.jpg" src="/RUAMDUANNY/v/p1.mp4" aria-label="Plateia – vídeo 1"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="pv"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p2.jpg" src="/RUAMDUANNY/v/p2.mp4" aria-label="Plateia – vídeo 2"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="pv"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p3.jpg" src="/RUAMDUANNY/v/p3.mp4" aria-label="Plateia – vídeo 3"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="pv"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p4.jpg" src="/RUAMDUANNY/v/p4.mp4" aria-label="Plateia – vídeo 4"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="pv"><video controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/RUAMDUANNY/v/p5.jpg" src="/RUAMDUANNY/v/p5.mp4" aria-label="Plateia – vídeo 5"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
 </div>
 <div class="cfn"><button type="button" id="cfp" aria-label="Anterior">‹</button><span id="cfc">1 / 5</span><button type="button" id="cfx" aria-label="Próximo">›</button></div></section>
 
@@ -1178,7 +1178,7 @@ function mkBar(v,host){
   mu.addEventListener("click",function(){v.muted=!v.muted;if(!v.muted&&v.volume===0)v.volume=.7});
   vo.addEventListener("input",function(){v.volume=vo.value/100;v.muted=v.volume===0});
   v.addEventListener("volumechange",function(){mu.innerHTML=(v.muted||v.volume===0)?"&#x1F507;":"&#x1F50A;";vo.value=v.muted?0:Math.round(v.volume*100)});
-  v.addEventListener("click",function(e){if(host.classList.contains("it")&&!host.classList.contains("c"))return;if(host.classList.contains("on")||host.id==="vlb"){e.stopPropagation();v.paused?v.play():v.pause()}});
+  v.addEventListener("click",function(e){if(host.classList.contains("pv")&&!host.classList.contains("c"))return;if(host.classList.contains("on")||host.id==="vlb"){e.stopPropagation();v.paused?v.play():v.pause()}});
 }
 /* vídeo em destaque */
 function bindPlay(box,v,b){
@@ -1191,7 +1191,7 @@ function bindPlay(box,v,b){
 var vd=$("#vdest");if(vd){var v0=$("video",vd);v0.controls=false;bindPlay(vd,v0,$(".vplay",vd));mkBar(v0,vd);v0.addEventListener("click",function(){if(!vd.classList.contains("on"))v0.play()})}
 /* carrossel infinito de vídeos da plateia */
 var cf=$("#cf");if(cf){
-  var its=$$(".it",cf),n=its.length,cur=0,cn=$("#cfc");
+  var its=$$(".pv",cf),n=its.length,cur=0,cn=$("#cfc");
   its.forEach(function(it,i){var v=$("video",it);v.controls=false;
     var go=bindPlay(it,v,$(".vplay",it));mkBar(v,it);
     var eb=D.createElement("button");eb.type="button";eb.className="fsb";eb.setAttribute("aria-label","Aumentar vídeo");eb.innerHTML="&#x26F6;";
