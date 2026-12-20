@@ -241,7 +241,6 @@ html #pulsartCred{background:#030b20;border-top:1px solid rgba(47,140,255,.35);c
 #vlb video{max-width:92vw;max-height:84vh;border-radius:14px;background:#000}
 #vlb .vx{position:absolute;right:14px;top:14px;width:50px;height:50px;border-radius:50%;background:#ffd500;color:#06183f;font-size:24px;font-weight:800;z-index:2}
 #vlb .vn{position:absolute;right:14px;top:50%;margin-top:-28px;width:56px;height:56px;border-radius:50%;background:#ffd500;color:#06183f;font-size:2.2rem;line-height:1;font-weight:800;z-index:2;padding-bottom:5px}
-.it .vplay{display:grid!important}.it:not(.c) .vplay{display:none!important}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#050f26;overflow:auto;display:none;color:#ffffff;font-family:'Nunito',system-ui,sans-serif}
@@ -1167,8 +1166,15 @@ var vd=$("#vdest");if(vd){var v0=$("video",vd);v0.controls=false;bindPlay(vd,v0,
 /* carrossel infinito de vídeos da plateia */
 var cf=$("#cf");if(cf){
   var its=$$(".it",cf),n=its.length,cur=0,cn=$("#cfc");
-  its.forEach(function(it,i){var v=$("video",it);v.controls=false;v.removeAttribute("controls");
-    it.addEventListener("click",function(e){e.preventDefault();if(i!==cur){irPara(i);return}abrir(i)})});
+  its.forEach(function(it,i){var v=$("video",it);v.controls=false;
+    var go=bindPlay(it,v,$(".vplay",it));
+    var eb=D.createElement("button");eb.type="button";eb.className="fsb";eb.setAttribute("aria-label","Aumentar vídeo");eb.innerHTML="&#x26F6;";
+    eb.addEventListener("click",function(e){e.stopPropagation();abrir(i)});it.appendChild(eb);
+    it.addEventListener("click",function(e){
+      if(e.target.closest(".vplay")||e.target.closest(".fsb"))return;
+      if(i!==cur){e.preventDefault();irPara(i);return}
+      if(!it.classList.contains("on"))go()});
+    v.addEventListener("ended",function(){it.classList.remove("on")})});
   var lb=D.createElement("div");lb.id="vlb";lb.innerHTML='<button type="button" class="vx" aria-label="Fechar">&#x2715;</button><video playsinline controls></video><button type="button" class="vn" aria-label="Próximo vídeo">&#x203A;</button>';
   D.body.appendChild(lb);var lv=$("video",lb);
   function toca(i){cur=(i%n+n)%n;lay();lv.src=$("video",its[cur]).getAttribute("src");lv.poster=$("video",its[cur]).getAttribute("poster")||"";var p=lv.play();if(p&&p.catch)p.catch(function(){})}
