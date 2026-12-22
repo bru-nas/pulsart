@@ -1237,7 +1237,7 @@ if(mt&&mq){
  function lay(){its.forEach(function(it,i){var d=(i-ci+N)%N;it.classList.toggle("c",d===0);if(d!==0)prev(it,it.firstChild);it.classList.toggle("p",d===N-1);it.classList.toggle("n",d===1);
   var v=it.firstChild,on=vis&&(d===0||d===1||d===N-1);
   if(on){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})}
- function go(k){ci=(ci+k+N)%N;lay()}
+ function go(k){ci=(ci+k+N)%N;lay();var c=its[ci];tocaCom(c,c.firstChild)}
  document.getElementById("mqp").addEventListener("click",function(){go(-1)});
  document.getElementById("mqn").addEventListener("click",function(){go(1)});
  its.forEach(function(it,i){it.addEventListener("click",function(){if(it.classList.contains("p"))go(-1);else if(it.classList.contains("n"))go(1)})});
