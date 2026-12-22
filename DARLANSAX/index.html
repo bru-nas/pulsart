@@ -491,7 +491,7 @@ html.glo{overflow:hidden}
    <input type="email" id="rec-em" autocomplete="email" inputmode="email" placeholder="voce@gmail.com"><div class="er" id="rec-e"></div><button class="bt" id="rec-b">Salvar e-mail</button></div>
   <div class="tabs2 nopr" id="tabs2"><button data-p="ag" class="on">Agenda</button><button data-p="pr">Preços</button><button data-p="ft">Fotos</button><button data-p="ctr">Contratos</button></div>
   <div class="pane on" data-p="ag">
-   <div class="box" id="pd-box"><h3>Pedidos pendentes</h3><p class="h">Quem escolheu uma data no calendário e foi para o WhatsApp aparece aqui, com o nome, e o dia já fica ocupado no site. Se a pessoa fechar, toque em <b>Confirmar</b> (a data continua fechada no site e a sua agenda de shows não muda). Se não fechar, toque em <b>Excluir</b> e a data volta a ficar livre.</p><div id="pd-list"></div><div class="er" id="pd-e"></div><button class="bt o" id="pd-rf">Atualizar lista</button></div>
+   <div class="box" id="pd-box"><h3>Pedidos pendentes</h3><p class="h">Quem escolheu uma data no calendário e foi para o WhatsApp aparece aqui, com o nome, e o dia já fica ocupado no site. Se a pessoa fechar, toque em <b>Confirmar</b> (o painel pergunta se você quer colocar o show na agenda de shows do site; a data continua fechada de qualquer jeito). Se não fechar, toque em <b>Excluir</b> e a data volta a ficar livre.</p><div id="pd-list"></div><div class="er" id="pd-e"></div><button class="bt o" id="pd-rf">Atualizar lista</button></div>
    <div class="box"><h3>Agenda de shows</h3><p class="h">Aparece no site. Os shows que já passaram saem sozinhos da lista.</p>
     <div id="ag-list"></div>
     <button class="bt o" id="ag-add">+ Adicionar show</button>
@@ -1324,7 +1324,17 @@ D.addEventListener("click",async function(e){
   var dd=x.d.split("-").reverse().join("/");
   try{
     if(b.dataset.a==="del"){if(!confirm("Excluir o pedido de "+x.n+" ("+dd+")? A data volta a ficar livre no site."))return;b.disabled=true;await dbPut("pedidos/"+PAGE.art+"/"+k,null);await dbPut("reservas/"+PAGE.art+"/"+k,null)}
-    else{b.disabled=true;var o=Object.assign({},x);delete o.k;o.ok=1;await dbPut("pedidos/"+PAGE.art+"/"+k,o)}
+    else{
+      var addAg=confirm("Confirmar o show de "+x.n+" em "+dd+".\n\nColocar este show também na agenda de shows do site?\n\nOK = sim, colocar na agenda\nCancelar = não, só confirmar a data");
+      var o=Object.assign({},x);delete o.k;o.ok=1;
+      if(addAg){
+        var h=prompt("Horário do show (ex.: 16:00). Deixe vazio se não quiser mostrar horário:","");if(h===null)return;h=h.trim();
+        if(h&&!/^([01]?\d|2[0-3]):[0-5]\d$/.test(h)){er.textContent="Horário inválido. Use o formato 16:00.";return}if(h.length===4)h="0"+h;
+        var cnt=futuros(ST.agenda||[]).filter(function(s){return s.d===x.d}).length;if(cnt>=2){er.textContent="O dia "+dd+" já tem 2 lançamentos na agenda.";return}
+        b.disabled=true;
+        var lista=futuros((ST.agenda||[]).concat([{d:x.d,l:(x.n+(x.c?" — "+x.c:"")).slice(0,80),h:h}])).map(function(s){var r={d:s.d,l:s.l.slice(0,80)};if(s.h)r.h=s.h;return r}).sort(function(a,c){return a.d.localeCompare(c.d)||(a.h||"").localeCompare(c.h||"")});
+        await dbPut("agenda/"+PAGE.art,lista);ST.agenda=lista;desenharAgendaForm()}
+      b.disabled=true;await dbPut("pedidos/"+PAGE.art+"/"+k,o)}
     await desenharPedidos();await recarregaRes()
   }catch(_){er.textContent="Erro. Verifique a internet e a sessão.";b.disabled=false}});
 var _df=desenharAgendaForm;desenharAgendaForm=function(){_df.apply(this,arguments);desenharPedidos()};
