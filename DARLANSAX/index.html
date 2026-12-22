@@ -268,6 +268,10 @@ html.glo{overflow:hidden}
 
 .mqi:not(.c) .vplay,.mqi.on .vplay,.gv.on .vplay{display:none}
 
+.mqx{display:none;position:absolute;top:10px;right:10px;z-index:6;width:46px;height:46px;border:1px solid var(--g);background:rgba(0,0,0,.7);color:var(--g2);font-size:1.1rem}
+.mqi.on .mqx,.gv.on .mqx{display:grid;place-items:center}
+.mqa{width:58px;height:58px;margin-top:-29px;font-size:2rem;background:rgba(0,0,0,.7)}
+
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#070708;overflow:auto;display:none;color:#f6efdc;font-family:'Nunito',system-ui,sans-serif}
 #pn.on{display:block}
@@ -409,7 +413,7 @@ html.glo{overflow:hidden}
 </section>
 
 <section class="dest" id="destaque"><div class="wrap"><div class="cen"><div class="eb rv">Em destaque</div><h2 class="st rv">Experiência <em>Darlan Sax</em></h2><div class="orn rv"><i></i></div></div></div>
-<div class="mq rv" id="mq"><div class="mqt" id="mqt"><div class="mqi"><video data-m="destaque" muted loop playsinline preload="auto" src="/DARLANSAX/v/exp1.mp4" aria-hidden="true"></video><button class="vplay" type="button" aria-label="Tocar com som">▶</button></div><div class="mqi"><video muted loop playsinline preload="auto" src="/DARLANSAX/v/exp4.mp4" aria-hidden="true"></video><button class="vplay" type="button" aria-label="Tocar com som">▶</button></div><div class="mqi"><video muted loop playsinline preload="auto" src="/DARLANSAX/v/exp5.mp4" aria-hidden="true"></video><button class="vplay" type="button" aria-label="Tocar com som">▶</button></div><div class="mqi"><video muted loop playsinline preload="auto" src="/DARLANSAX/v/exp6.mp4" aria-hidden="true"></video><button class="vplay" type="button" aria-label="Tocar com som">▶</button></div><div class="mqi"><video muted loop playsinline preload="auto" src="/DARLANSAX/v/exp3.mp4" aria-hidden="true"></video><button class="vplay" type="button" aria-label="Tocar com som">▶</button></div><div class="mqi"><video muted loop playsinline preload="auto" src="/DARLANSAX/v/exp7.mp4" aria-hidden="true"></video><button class="vplay" type="button" aria-label="Tocar com som">▶</button></div></div><button type="button" class="mqa l" id="mqp" aria-label="Vídeo anterior">&#8249;</button><button type="button" class="mqa r" id="mqn" aria-label="Próximo vídeo">&#8250;</button></div>
+<div class="mq rv" id="mq"><div class="mqt" id="mqt"><div class="mqi"><video data-m="destaque" muted loop playsinline preload="auto" src="/DARLANSAX/v/exp1.mp4" aria-hidden="true"></video><button class="vplay" type="button" aria-label="Tocar com som">▶</button><button class="mqx" type="button" aria-label="Fechar o vídeo">&#10005;</button></div><div class="mqi"><video muted loop playsinline preload="auto" src="/DARLANSAX/v/exp4.mp4" aria-hidden="true"></video><button class="vplay" type="button" aria-label="Tocar com som">▶</button><button class="mqx" type="button" aria-label="Fechar o vídeo">&#10005;</button></div><div class="mqi"><video muted loop playsinline preload="auto" src="/DARLANSAX/v/exp5.mp4" aria-hidden="true"></video><button class="vplay" type="button" aria-label="Tocar com som">▶</button><button class="mqx" type="button" aria-label="Fechar o vídeo">&#10005;</button></div><div class="mqi"><video muted loop playsinline preload="auto" src="/DARLANSAX/v/exp6.mp4" aria-hidden="true"></video><button class="vplay" type="button" aria-label="Tocar com som">▶</button><button class="mqx" type="button" aria-label="Fechar o vídeo">&#10005;</button></div><div class="mqi"><video muted loop playsinline preload="auto" src="/DARLANSAX/v/exp3.mp4" aria-hidden="true"></video><button class="vplay" type="button" aria-label="Tocar com som">▶</button><button class="mqx" type="button" aria-label="Fechar o vídeo">&#10005;</button></div><div class="mqi"><video muted loop playsinline preload="auto" src="/DARLANSAX/v/exp7.mp4" aria-hidden="true"></video><button class="vplay" type="button" aria-label="Tocar com som">▶</button><button class="mqx" type="button" aria-label="Fechar o vídeo">&#10005;</button></div></div><button type="button" class="mqa l" id="mqp" aria-label="Vídeo anterior">&#8249;</button><button type="button" class="mqa r" id="mqn" aria-label="Próximo vídeo">&#8250;</button></div>
 <div class="wrap"><div class="btns rv dbm"><button class="btn b1" data-open type="button">Contratar show</button></div></div></section>
 
 <section class="bio" id="sobre"><div class="bgp" aria-hidden="true"><img data-m="bio" alt="" src="/DARLANSAX/bgsobre.webp"></div>
@@ -442,7 +446,7 @@ html.glo{overflow:hidden}
 
 <section class="gal sec" id="galeria"><div class="wrap cen"><div class="eb rv">Galeria</div><h2 class="st rv">Momentos <em>inesquecíveis</em></h2><div class="orn rv"><i></i></div></div>
 <button type="button" class="gcard rv" id="gabrir" aria-label="Abrir a galeria de fotos"><span class="gc3"><img alt="" src="/DARLANSAX/g/g2.webp"><img alt="" src="/DARLANSAX/g/g5.webp"><img alt="" src="/DARLANSAX/g/g8.webp"></span><span class="gct"><b>Ver galeria</b><small>8 fotos</small></span></button>
-<div class="vh gv rv" id="vcer"><video data-m="cerimonia" controlslist="nodownload" muted loop playsinline preload="auto" poster="/DARLANSAX/v/cerimonia.jpg" src="/DARLANSAX/v/cerimonia.mp4" aria-label="Cerimônia de casamento"></video><button class="vplay" type="button" aria-label="Tocar com som">▶</button></div>
+<div class="vh gv rv" id="vcer"><video data-m="cerimonia" controlslist="nodownload" muted loop playsinline preload="auto" poster="/DARLANSAX/v/cerimonia.jpg" src="/DARLANSAX/v/cerimonia.mp4" aria-label="Cerimônia de casamento"></video><button class="vplay" type="button" aria-label="Tocar com som">▶</button><button class="mqx" type="button" aria-label="Fechar o vídeo">&#10005;</button></div>
 <div id="glm" role="dialog" aria-modal="true" aria-label="Galeria de fotos"><button type="button" class="gx" id="gfechar" aria-label="Fechar galeria">&#10005;</button><h3>Momentos <em>inesquecíveis</em></h3><p class="gdica">Toque em uma foto para ampliar</p>
 <div class="gl" data-one>
 <button class="tile" type="button" style="--ar:0.667" aria-label="Foto 1"><img data-m="g1" decoding="async" alt="Darlan Sax – foto 1" src="/DARLANSAX/g/g1.webp"></button><button class="tile" type="button" style="--ar:1.078" aria-label="Foto 2"><img data-m="g2" decoding="async" alt="Darlan Sax – foto 2" src="/DARLANSAX/g/g2.webp"></button><i class="br m"></i><button class="tile" type="button" style="--ar:0.588" aria-label="Foto 3"><img data-m="g3" decoding="async" alt="Darlan Sax – foto 3" src="/DARLANSAX/g/g3.webp"></button><button class="tile" type="button" style="--ar:0.563" aria-label="Foto 4"><img data-m="g4" decoding="async" alt="Darlan Sax – foto 4" src="/DARLANSAX/g/g4.webp"></button><i class="br m d"></i><button class="tile" type="button" style="--ar:0.666" aria-label="Foto 5"><img data-m="g5" decoding="async" alt="Darlan Sax – foto 5" src="/DARLANSAX/g/g5.webp"></button><button class="tile" type="button" style="--ar:0.46" aria-label="Foto 6"><img data-m="g6" decoding="async" alt="Darlan Sax – foto 6" src="/DARLANSAX/g/g6.webp"></button><i class="br m"></i><button class="tile" type="button" style="--ar:0.5625" aria-label="Foto 7"><img data-m="g7" decoding="async" alt="Darlan Sax – foto 7" src="/DARLANSAX/g/g7.webp"></button><button class="tile" type="button" style="--ar:0.5617" aria-label="Foto 8"><img data-m="g8" decoding="async" alt="Darlan Sax – foto 8" src="/DARLANSAX/g/g8.webp"></button>
@@ -1223,7 +1227,8 @@ addEventListener("scroll",pg,{passive:true});pg();
 /* toque no vídeo: começa do início, com som e controles; ao terminar volta à prévia muda */
 function prev(box,v){box.classList.remove("on");v.controls=false;v.muted=true;v.loop=true}
 function tocaCom(box,v){pauseAll(v);$$(".mqi.on,.gv.on").forEach(function(o){if(o!==box)prev(o,o.querySelector("video"))});box.classList.add("on");v.controls=true;v.loop=false;v.muted=false;v.currentTime=0;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.muted=true;v.play()})}
-function arma(box){var v=box.querySelector("video"),b=box.querySelector(".vplay");if(!v||!b)return;
+function arma(box){var v=box.querySelector("video"),b=box.querySelector(".vplay"),x=box.querySelector(".mqx");if(!v||!b)return;
+ if(x)x.addEventListener("click",function(e){e.stopPropagation();prev(box,v);v.currentTime=0;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})});
  b.addEventListener("click",function(e){e.stopPropagation();tocaCom(box,v)});
  v.addEventListener("click",function(){if(!box.classList.contains("on")&&(!box.classList.contains("mqi")||box.classList.contains("c")))tocaCom(box,v)});
  v.addEventListener("ended",function(){prev(box,v);v.currentTime=0;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})})}
@@ -1241,11 +1246,15 @@ if(mt&&mq){
  document.getElementById("mqp").addEventListener("click",function(){go(-1)});
  document.getElementById("mqn").addEventListener("click",function(){go(1)});
  its.forEach(function(it,i){it.addEventListener("click",function(){if(it.classList.contains("p"))go(-1);else if(it.classList.contains("n"))go(1)})});
- var sx=null;mq.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
- mq.addEventListener("touchend",function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>40)go(d<0?1:-1)});
  new IntersectionObserver(function(es){vis=es[0].isIntersecting;lay()},{rootMargin:"150px"}).observe(mq);
  lay()}
 
+
+/* só um vídeo com som por vez: quando um toca com som, todos os outros ficam mudos e os de fora param */
+document.addEventListener("play",function(e){var t=e.target;if(!t||t.tagName!=="VIDEO"||t.muted)return;
+ [].forEach.call(document.querySelectorAll("video"),function(o){if(o===t)return;o.muted=true;if(!o.closest(".mqi.p,.mqi.n"))o.pause()})},true);
+document.addEventListener("volumechange",function(e){var t=e.target;if(!t||t.tagName!=="VIDEO"||t.muted)return;
+ [].forEach.call(document.querySelectorAll("video"),function(o){if(o!==t)o.muted=true})},true);
 })();
 </script>
 <script>(function(){
