@@ -158,12 +158,11 @@ html.sc #fab{opacity:1;pointer-events:auto;transform:none}
 .splash{position:fixed;inset:0;z-index:2000;background:transparent}
 .tvs{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,#1d1a12,#0a0a0b 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;clip-path:inset(0 50% 0 0);animation:dl .8s cubic-bezier(.7,0,.2,1) 2.3s forwards}
 .tvs.r{clip-path:inset(0 0 0 50%);animation-name:dr}
-.lw{position:relative;width:min(78vw,440px);animation:gl .7s ease-in-out 1.95s both}
-.lw img{display:block;width:100%;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 48%,transparent 52%);mask-image:linear-gradient(90deg,#000 0,#000 48%,transparent 52%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;animation:wr 1.7s linear .35s forwards;filter:drop-shadow(0 0 16px rgba(212,175,55,.45))}
-.lw .bm{position:absolute;top:-30%;bottom:-30%;left:-50%;width:3px;margin-left:-1px;background:linear-gradient(transparent,#fff6d6 30%,#fff 50%,#fff6d6 70%,transparent);box-shadow:0 0 18px 6px rgba(241,217,138,.85),0 0 60px 22px rgba(212,175,55,.45);border-radius:3px;opacity:0;animation:bw 1.7s linear .35s forwards}
-@keyframes wr{to{-webkit-mask-position:0 0;mask-position:0 0}}
-@keyframes bw{0%{left:-50%;opacity:0}6%{opacity:1}92%{opacity:1}100%{left:150%;opacity:0}}
-@keyframes gl{0%,100%{transform:none;filter:none}50%{transform:scale(1.045);filter:brightness(1.35) drop-shadow(0 0 24px rgba(241,217,138,.6))}}
+.lw{position:relative;width:min(78vw,440px)}
+.lw img{display:block;width:100%;clip-path:inset(0 100% 0 0);animation:wr 1.7s linear .35s forwards}
+.lw .bm{position:absolute;top:-30%;bottom:-30%;left:0;width:2px;margin-left:-1px;background:linear-gradient(transparent,#fff6d6 30%,#fff 50%,#fff6d6 70%,transparent);box-shadow:0 0 14px 3px rgba(241,217,138,.8);border-radius:2px;opacity:0;animation:bw 1.7s linear .35s forwards}
+@keyframes wr{to{clip-path:inset(0 0 0 0)}}
+@keyframes bw{0%{left:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:100%;opacity:0}}
 @keyframes dl{to{transform:translateX(-100%)}}@keyframes dr{to{transform:translateX(100%)}}
 html.go .splash{pointer-events:none}
 /* pedido de orcamento */
@@ -441,7 +440,7 @@ html.glo{overflow:hidden}
 
 <section class="gal sec" id="galeria"><div class="wrap cen"><div class="eb rv">Galeria</div><h2 class="st rv">Momentos <em>inesquecíveis</em></h2><div class="orn rv"><i></i></div></div>
 <button type="button" class="gcard rv" id="gabrir" aria-label="Abrir a galeria de fotos"><span class="gc3"><img alt="" loading="lazy" src="/DARLANSAX/g/g2.webp"><img alt="" loading="lazy" src="/DARLANSAX/g/g5.webp"><img alt="" loading="lazy" src="/DARLANSAX/g/g8.webp"></span><span class="gct"><b>Ver galeria</b><small>8 fotos</small></span></button>
-<div class="vh gv rv" id="vcer"><video data-m="cerimonia" muted loop playsinline preload="metadata" poster="/DARLANSAX/v/cerimonia.jpg" src="/DARLANSAX/v/cerimonia.mp4" aria-label="Cerimônia de casamento"></video><button class="vsom" type="button" aria-label="Ligar o som">&#128263;</button></div>
+<div class="vh gv rv" id="vcer"><video data-m="cerimonia" controls controlslist="nodownload" muted loop playsinline preload="metadata" poster="/DARLANSAX/v/cerimonia.jpg" src="/DARLANSAX/v/cerimonia.mp4" aria-label="Cerimônia de casamento"></video></div>
 <div id="glm" role="dialog" aria-modal="true" aria-label="Galeria de fotos"><button type="button" class="gx" id="gfechar" aria-label="Fechar galeria">&#10005;</button><h3>Momentos <em>inesquecíveis</em></h3><p class="gdica">Toque em uma foto para ampliar</p>
 <div class="gl" data-one>
 <button class="tile" type="button" style="--ar:0.667" aria-label="Foto 1"><img data-m="g1" loading="lazy" decoding="async" alt="Darlan Sax – foto 1" src="/DARLANSAX/g/g1.webp"></button><button class="tile" type="button" style="--ar:1.078" aria-label="Foto 2"><img data-m="g2" loading="lazy" decoding="async" alt="Darlan Sax – foto 2" src="/DARLANSAX/g/g2.webp"></button><i class="br m"></i><button class="tile" type="button" style="--ar:0.588" aria-label="Foto 3"><img data-m="g3" loading="lazy" decoding="async" alt="Darlan Sax – foto 3" src="/DARLANSAX/g/g3.webp"></button><button class="tile" type="button" style="--ar:0.563" aria-label="Foto 4"><img data-m="g4" loading="lazy" decoding="async" alt="Darlan Sax – foto 4" src="/DARLANSAX/g/g4.webp"></button><i class="br m d"></i><button class="tile" type="button" style="--ar:0.666" aria-label="Foto 5"><img data-m="g5" loading="lazy" decoding="async" alt="Darlan Sax – foto 5" src="/DARLANSAX/g/g5.webp"></button><button class="tile" type="button" style="--ar:0.46" aria-label="Foto 6"><img data-m="g6" loading="lazy" decoding="async" alt="Darlan Sax – foto 6" src="/DARLANSAX/g/g6.webp"></button><i class="br m"></i><button class="tile" type="button" style="--ar:0.5625" aria-label="Foto 7"><img data-m="g7" loading="lazy" decoding="async" alt="Darlan Sax – foto 7" src="/DARLANSAX/g/g7.webp"></button><button class="tile" type="button" style="--ar:0.5617" aria-label="Foto 8"><img data-m="g8" loading="lazy" decoding="async" alt="Darlan Sax – foto 8" src="/DARLANSAX/g/g8.webp"></button>
@@ -1223,7 +1222,7 @@ var mt=document.getElementById("mqt"),mq=document.getElementById("mq");
 if(mt&&mq){
  var its=[].slice.call(mt.children),N=its.length,ci=0,vis=false;
  its.forEach(function(it){it.firstChild.muted=true});
- function lay(){its.forEach(function(it,i){var d=(i-ci+N)%N;it.classList.toggle("c",d===0);it.classList.toggle("p",d===N-1);it.classList.toggle("n",d===1);
+ function lay(){its.forEach(function(it,i){var d=(i-ci+N)%N;it.classList.toggle("c",d===0);it.firstChild.controls=(d===0);if(d!==0)it.firstChild.muted=true;it.classList.toggle("p",d===N-1);it.classList.toggle("n",d===1);
   var v=it.firstChild,on=vis&&(d===0||d===1||d===N-1);
   if(on){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})}
  function go(k){ci=(ci+k+N)%N;lay()}
@@ -1236,10 +1235,11 @@ if(mt&&mq){
  lay()}
 
 var gv=document.getElementById("vcer");
-if(gv){var gvv=gv.querySelector("video"),gs=gv.querySelector(".vsom");gvv.muted=true;
- new IntersectionObserver(function(es){if(es[0].isIntersecting){var pr=gvv.play();if(pr&&pr.catch)pr.catch(function(){})}else gvv.pause()},{threshold:.25}).observe(gv);
- function som(){gvv.muted=!gvv.muted;gs.innerHTML=gvv.muted?"&#128263;":"&#128266;";gs.setAttribute("aria-label",gvv.muted?"Ligar o som":"Desligar o som")}
- gs.addEventListener("click",som);gvv.addEventListener("click",som)}
+if(gv){var gvv=gv.querySelector("video");
+ new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!gvv.dataset.u){var pr=gvv.play();if(pr&&pr.catch)pr.catch(function(){})}}else gvv.pause()},{threshold:.25}).observe(gv);
+ gvv.addEventListener("pause",function(){if(gvv.dataset.vis!=="0")gvv.dataset.u=gvv.ended?"":"1"});
+ gvv.addEventListener("play",function(){gvv.dataset.u=""});
+ gvv.addEventListener("volumechange",function(){pauseAll(gvv)})}
 })();
 </script>
 <script>(function(){
