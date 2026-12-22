@@ -46,7 +46,7 @@ html.ui .top{opacity:1;transform:none}
 .top nav{pointer-events:auto;display:flex;align-items:center;gap:26px;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:#d9ceb6}
 .top .lgs{pointer-events:auto}
 .topcta{padding:10px 20px;font-size:.68rem}
-@media(max-width:760px){.top nav a{display:none}}
+@media(max-width:760px){.top nav a{display:none}.top .lgs{opacity:0;transition:.4s}html.sc .top .lgs{opacity:1}}
 /* hero: a foto toma o topo */
 .hero{position:relative;min-height:100svh;overflow:hidden;background:#0a0a0b;display:flex;align-items:flex-end}
 .hero .ph{position:absolute;inset:0}
@@ -56,19 +56,21 @@ html.ui .top{opacity:1;transform:none}
 .hero:before{content:"";position:absolute;inset:14px;z-index:4;border:1px solid rgba(212,175,55,.5);pointer-events:none}
 .hero:after{content:"";position:absolute;inset:22px;z-index:4;border:1px solid rgba(212,175,55,.16);pointer-events:none}
 .hero .hin{position:relative;z-index:5;width:100%;padding:0 28px 78px;text-align:center}
-.hero .logo{width:min(80vw,460px);margin:0 auto;filter:drop-shadow(0 4px 22px rgba(0,0,0,.8))}
+.hero .hlg{position:absolute;z-index:6;right:4vw;top:64px}
+.hero .logo{width:min(58vw,300px);filter:drop-shadow(0 4px 22px rgba(0,0,0,.85))}
 .hero .tag{margin-top:14px;font-family:var(--fh);font-style:italic;font-size:clamp(1.25rem,4.6vw,1.8rem);color:#f2e6c4;text-shadow:0 2px 18px rgba(0,0,0,.9)}
 .hero .btns{margin-top:26px}
 .hero .logo,.hero .tag,.hero .btns{opacity:0;transform:translateY(20px);transition:opacity 1.2s .2s,transform 1.2s .2s}
 html.ui .hero .logo,html.ui .hero .tag,html.ui .hero .btns{opacity:1;transform:none}
 html.ui .hero .tag{transition-delay:.5s}html.ui .hero .btns{transition-delay:.8s}
 @media(min-width:900px){
- .hero .ph{right:auto;width:60%;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 100%);mask-image:linear-gradient(90deg,#000 62%,transparent 100%)}
+ .hero .ph{right:auto;left:7%;width:56%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 62%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 62%,transparent 100%)}
  .hero .ph img{object-position:50% 16%}
  .hero .ph:after{background:linear-gradient(180deg,rgba(10,10,11,.45) 0,rgba(10,10,11,0) 20%,rgba(10,10,11,0) 84%,#0a0a0b 100%)}
- .hero .hin{padding:0 5vw 0 0;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;position:absolute;inset:0;text-align:right}
- .hero .logo{width:min(36vw,600px);margin:0}
- .hero .btns{justify-content:flex-end}
+ .hero .hin{padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:absolute;top:0;bottom:0;left:49%;right:7%;width:auto;text-align:center;padding-bottom:17vh}
+ .hero .hlg{left:49%;right:7%;top:50%;transform:translateY(-92%);display:flex;justify-content:center}
+ .hero .logo{width:min(34vw,620px)}
+ .hero .btns{justify-content:center}
 }
 /* destaque */
 .dest{background:radial-gradient(90% 70% at 50% 40%,#1a1710,#0a0a0b 70%);padding:80px 0 90px}
@@ -101,7 +103,9 @@ html.ui .hero .tag{transition-delay:.5s}html.ui .hero .btns{transition-delay:.8s
 .vhn{max-width:860px;margin:16px auto 0;text-align:center}
 .vhn h3{font-size:1.9rem;color:var(--g2)}
 .vhn p{color:#dcd2bb;margin-top:4px}
-.fmts{display:grid;gap:16px;margin-top:34px}
+.fmts{display:grid;gap:16px;margin-top:80px}
+.fmt .plano.rv,.fmt .estr.rv{transform:translateY(60px);transition:opacity 1.8s cubic-bezier(.2,.8,.2,1) .7s,transform 1.8s cubic-bezier(.2,.8,.2,1) .7s}
+.fmt .plano.rv.in,.fmt .estr.rv.in{transform:none}
 .plano{padding:30px 24px;background:rgba(14,13,11,.72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid var(--ln);text-align:center;box-shadow:0 24px 50px -22px #000;position:relative}
 .plano:before{content:"";position:absolute;inset:6px;border:1px solid rgba(212,175,55,.14);pointer-events:none}
 .plano small{display:block;color:#d9ceb6;font-size:.95rem;line-height:1.5;margin-top:6px}
@@ -115,11 +119,13 @@ html.ui .hero .tag{transition-delay:.5s}html.ui .hero .btns{transition-delay:.8s
 @media(min-width:900px){.fmts{grid-template-columns:repeat(3,1fr);gap:22px}}
 /* galeria */
 .gal{background:#0a0a0b}
-.gl{column-count:2;column-gap:10px;max-width:1120px;margin:30px auto 0;padding:0 22px}
-.gl .tile{display:block;width:100%;margin:0 0 10px;break-inside:avoid;position:relative;overflow:hidden;border:1px solid var(--ln);background:#131211;padding:0}
+.gl{display:flex;flex-wrap:wrap;gap:10px;max-width:1120px;margin:30px auto 0;padding:0 22px}
+.gl .br{display:none;flex-basis:100%;height:0}
+.gl .br.m{display:block}
+.gl .tile{flex:var(--ar) 1 0px;min-width:0;position:relative;overflow:hidden;border:1px solid var(--ln);background:#131211;padding:0;display:block}
 .gl .tile img{width:100%;height:auto;transition:transform .7s}
 .gl .tile:hover img{transform:scale(1.04)}
-@media(min-width:900px){.gl{column-count:4;column-gap:14px}.gl .tile{margin-bottom:14px}}
+@media(min-width:900px){.gl{gap:14px}.gl .br.m{display:none}.gl .br.d{display:block}}
 /* redes */
 .red{background:linear-gradient(#0a0a0b,#14120d)}
 .rcs{display:grid;gap:12px;margin-top:30px;max-width:720px;margin-left:auto;margin-right:auto}
@@ -176,18 +182,82 @@ html.go .splash{pointer-events:none}
 .chips2,#chips{display:grid;gap:8px}
 .chip2{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px 14px;border:1px solid #4a3f22;background:#1c1912;color:#fff}
 .chip2 small{display:block;font-size:.8rem;opacity:.75}.chip2.on{background:rgba(212,175,55,.2);border-color:var(--g)}
-/* agenda: vídeo atrás do calendário */
-#agenda{position:relative;overflow:hidden;background:#0a0a0b;color:var(--tx);padding:90px 0 96px}
-#agenda .agv{position:absolute;inset:0;z-index:0}
-#agenda .agv video{width:100%;height:100%;object-fit:cover;display:block}
-#agenda .agv:after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0b 0,rgba(10,10,11,.66) 22%,rgba(10,10,11,.7) 78%,#0a0a0b 100%)}
+/* agenda normal */
+#agenda{position:relative;background:#0a0a0b;color:var(--tx);padding:80px 0 80px}
 #agenda .wrap{position:relative;z-index:2}
 #agenda h2{font-family:var(--fh);font-weight:500;color:#f6efdc;text-align:center;font-size:clamp(2.2rem,6.4vw,3.6rem);margin-bottom:26px}
-#agenda .sh{background:rgba(14,13,11,.74);border:1px solid var(--ln);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#agenda .sh{background:rgba(255,255,255,.03);border:1px solid var(--ln)}
 #agenda .dt b{font-family:var(--fh);font-weight:600;color:var(--g2)}#agenda .lc b{font-family:var(--fh);font-weight:500}
+/* calendário de datas: vídeo atrás, calendário fosco */
+.cal{overflow:hidden;background:#0a0a0b;padding:100px 0 110px}
+.cal .agv{position:absolute;inset:0;z-index:0}
+.cal .agv video{width:100%;height:100%;object-fit:cover;display:block}
+.cal .agv:after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0b 0,rgba(10,10,11,.34) 24%,rgba(10,10,11,.34) 76%,#0a0a0b 100%)}
+.cal .wrap{position:relative;z-index:2}
+.cp2{max-width:560px;margin:14px auto 0;color:#e6dcc4;font-size:1.05rem;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.calbox{max-width:560px;margin:30px auto 0;border:1px solid rgba(212,175,55,.55);background:rgba(12,11,9,.42);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);padding:18px 14px 16px;position:relative;box-shadow:0 30px 70px -30px #000}
+.calbox:before,.calbox:after{content:"";position:absolute;width:16px;height:16px;pointer-events:none}
+.calbox:before{left:-1px;top:-1px;border-left:1px solid var(--g2);border-top:1px solid var(--g2)}
+.calbox:after{right:-1px;bottom:-1px;border-right:1px solid var(--g2);border-bottom:1px solid var(--g2)}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.calh b{font-family:var(--fh);font-weight:600;font-size:1.75rem;color:var(--g2);text-transform:capitalize}
+.calh button{width:44px;height:44px;border:1px solid rgba(212,175,55,.6);background:rgba(0,0,0,.35);color:var(--g2);font-size:1.6rem;line-height:1;display:grid;place-items:center;transition:.2s}
+.calh button:hover:not(:disabled){background:var(--g);color:#000}
+.calh button:disabled{opacity:.25;cursor:default}
+.calw,.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.calw span{text-align:center;font-size:.6rem;letter-spacing:.14em;color:var(--g);font-weight:500;padding:4px 0 8px}
+.calg i{display:block}
+.calg .d{aspect-ratio:1;display:grid;place-items:center;padding:0;border:1px solid rgba(212,175,55,.32);background:rgba(0,0,0,.28);color:var(--tx);font-family:var(--fb);font-size:.95rem;font-weight:400;transition:.2s}
+.calg .d.o:hover{background:rgba(212,175,55,.25);border-color:var(--g2)}
+.calg .d.u,.lg .k.u{background:linear-gradient(135deg,rgba(0,0,0,.3) 52%,rgba(212,175,55,.55) 52%);border-color:var(--g)}
+.calg .d.p{opacity:.25;border-color:transparent}
+.calg .d.c,.lg .k.c{background:repeating-linear-gradient(45deg,rgba(40,34,18,.7) 0 4px,rgba(10,9,5,.7) 4px 8px);color:#7c7450;border-color:rgba(90,78,36,.7);text-decoration:line-through;cursor:not-allowed}
+.calg .d.s,.lg .k.s{background:linear-gradient(120deg,#a67c1a,#f1d98a 50%,#d4af37);color:#000;border-color:var(--g2);font-weight:600}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:14px;font-size:.7rem;color:#d9ceb6;letter-spacing:.04em}
+.lg span{display:inline-flex;align-items:center;gap:7px}
+.lg .k{display:inline-block;width:14px;height:14px;border:1px solid rgba(212,175,55,.5);background:rgba(0,0,0,.3)}
+.calsel{max-width:560px;margin:22px auto 0;text-align:center}
+.calsel p{color:#f1e6c6;font-size:1.05rem;margin:0 0 14px;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.calsel p b{font-family:var(--fh);font-size:1.4rem;font-weight:600;color:var(--g2)}
+#dtev[readonly]{opacity:.85}
+#trocar{display:none;margin-top:8px;font-size:.8rem;color:var(--g2);text-decoration:underline;letter-spacing:.06em}
 html #pulsartCred{background:#050506;border-top:1px solid rgba(212,175,55,.3);color:#b9ad93}html #pulsartCred b{color:#d4af37}html #pulsartCred a{color:#f1d98a}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .ph img{animation:none}}
 .vph.on .cbx,.vh.on .cbx{display:none}
+
+/* galeria em card */
+.gcard{display:block;position:relative;width:min(92vw,560px);margin:30px auto 0;border:1px solid rgba(212,175,55,.55);background:#0e0d0b;padding:0;overflow:hidden;text-align:left;cursor:pointer;transition:transform .5s,border-color .3s}
+.gcard:hover{transform:translateY(-4px);border-color:var(--g2)}
+.gc3{display:grid;grid-template-columns:1.4fr 1fr 1fr;height:230px;gap:3px}
+.gc3 img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform 1s}
+.gcard:hover .gc3 img{transform:scale(1.06)}
+.gc3:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,10,11,.92))}
+.gct{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px;z-index:2}
+.gct b{font-family:var(--fh);font-weight:600;font-size:1.7rem;color:var(--g2)}
+.gct small{letter-spacing:.2em;text-transform:uppercase;font-size:.68rem;color:#e6dcc4}
+#glm{position:fixed;inset:0;z-index:9500;background:#08080a;overflow-y:auto;padding:70px 0 50px;display:none}
+#glm.on{display:block;animation:glin .45s ease}
+@keyframes glin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+#glm h3{font-family:var(--fh);font-weight:500;font-size:clamp(1.9rem,5vw,2.8rem);color:#f6efdc;text-align:center;margin:0}
+#glm h3 em{color:var(--g2)}
+.gdica{text-align:center;color:#b9ad92;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin:8px 0 0}
+.gx{position:fixed;top:16px;right:16px;z-index:3;width:46px;height:46px;border:1px solid var(--g);background:rgba(0,0,0,.6);color:var(--g2);font-size:1.1rem}
+html.glo{overflow:hidden}
+.gal .gl{margin-top:26px}
+
+/* experiência: vídeo à esquerda, texto grande e botão à direita (desktop) */
+.dtx{text-align:center}
+.dbg{display:none}
+@media(min-width:900px){
+ .dest{padding:110px 0}
+ .dest .dgrid{grid-template-columns:auto 1fr;gap:7vw;align-items:center;max-width:1100px;margin:0 auto;justify-items:start}
+ .dest .vph{order:-1;width:min(30vw,400px)}
+ .dtx{text-align:left;order:0}
+ .dest .st{font-size:clamp(3.6rem,6.4vw,6.4rem);line-height:1.02;text-align:left}
+ .dest .orn{justify-content:flex-start;margin:22px 0 38px}
+ .dbg{display:inline-block;font-size:1.05rem;padding:26px 62px;letter-spacing:.2em}
+ .dbm{display:none}
+}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#070708;overflow:auto;display:none;color:#f6efdc;font-family:'Nunito',system-ui,sans-serif}
@@ -325,12 +395,14 @@ html #pulsartCred{background:#050506;border-top:1px solid rgba(212,175,55,.3);co
 <main>
 <section class="hero" id="inicio">
  <div class="ph"><img data-m="hero" alt="Darlan Sax" src="/DARLANSAX/hero.webp"></div>
- <div class="hin"><img class="logo" alt="Darlan Sax" src="/DARLANSAX/logo.png"><p class="tag">A trilha sonora dos momentos inesquecíveis</p><div class="btns"><button class="btn b1" data-open type="button">Contratar show</button><a class="btn b2" href="#destaque">Ver o show</a></div></div>
+ <a class="lgo hlg" href="#inicio"><img class="logo" alt="Darlan Sax" src="/DARLANSAX/logo.png"></a>
+ <div class="hin"><p class="tag">A trilha sonora dos momentos inesquecíveis</p><div class="btns"><button class="btn b1" data-open type="button">Contratar show</button><a class="btn b2" href="#destaque">Ver o show</a></div></div>
 </section>
 
-<section class="dest" id="destaque"><div class="wrap"><div class="cen"><div class="eb rv">Em destaque</div><h2 class="st rv">Experiência <em>Darlan Sax</em></h2><div class="orn rv"><i></i></div></div>
-<div class="dgrid"><div class="vph rv" id="vdest"><video data-m="destaque" controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/DARLANSAX/v/destaque.jpg" src="/DARLANSAX/v/destaque.mp4" aria-label="Experiência Darlan Sax"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
-<div class="btns rv"><button class="btn b1" data-open type="button">Contratar show</button></div></div></div></section>
+<section class="dest" id="destaque"><div class="wrap"><div class="dgrid">
+<div class="dtx"><div class="eb rv">Em destaque</div><h2 class="st rv">Experiência <em>Darlan Sax</em></h2><div class="orn rv"><i></i></div><button class="btn b1 dbg rv" data-open type="button">Contratar show</button></div>
+<div class="vph rv" id="vdest"><video data-m="destaque" controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/DARLANSAX/v/destaque.jpg" src="/DARLANSAX/v/destaque.mp4" aria-label="Experiência Darlan Sax"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
+<div class="btns rv dbm"><button class="btn b1" data-open type="button">Contratar show</button></div></div></div></section>
 
 <section class="bio" id="sobre"><div class="bgp" aria-hidden="true"><img data-m="bio" loading="lazy" alt="" src="/DARLANSAX/bgsobre.webp"></div>
 <div class="wrap"><div class="cen"><div class="eb rv">Sobre</div><h2 class="st rv">Darlan <em>Sax</em></h2><div class="orn rv"><i></i></div></div>
@@ -342,8 +414,14 @@ html #pulsartCred{background:#050506;border-top:1px solid rgba(212,175,55,.3);co
 <p class="rv fim">Da emoção do primeiro acorde na cerimônia à energia máxima da pista de dança, cada momento merece uma trilha sonora inesquecível.</p>
 </div></div></section>
 
+<section class="cal" id="calendario"><div class="agv" aria-hidden="true"><video muted loop playsinline preload="metadata" src="/DARLANSAX/v/fundo.mp4"></video></div><div class="wrap"><div class="cen"><div class="eb rv">Datas</div><h2 class="st rv">Escolha a data do seu <em>evento</em></h2><div class="orn rv"><i></i></div><p class="cp2 rv">Toque em um dia disponível. Depois, escolha o formato e fale com o Darlan pelo WhatsApp.</p></div>
+<div class="calbox rv"><div class="calh"><button type="button" id="cal-p" aria-label="Mês anterior">&#8249;</button><b id="cal-t"></b><button type="button" id="cal-n" aria-label="Próximo mês">&#8250;</button></div>
+<div class="calw"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span></div><div class="calg" id="cal-g"></div>
+<div class="lg"><span><i class="k o"></i>Disponível</span><span><i class="k u"></i>1 vaga restante</span><span><i class="k c"></i>Dia fechado</span><span><i class="k s"></i>Data escolhida</span></div></div>
+<div class="calsel" id="cal-sel" hidden><p id="cal-st"></p><div class="btns"><a class="btn b1" href="#formatos">Escolher o formato</a><button class="btn b2" id="cal-troca" type="button">Trocar data</button></div></div></div></section>
+
 <section class="fmt" id="formatos"><div class="bgp" aria-hidden="true"><img data-m="fmt" loading="lazy" alt="" src="/DARLANSAX/bgfmt.webp"></div>
-<div class="wrap"><div class="cen"><div class="eb rv">Formatos</div><h2 class="st rv">Escolha a <em>experiência</em></h2><div class="orn rv"><i></i></div></div>
+<div class="wrap"><div class="cen"><h2 class="st rv">Formatos</h2><div class="orn rv"><i></i></div></div>
 <div class="vh rv" id="vcer"><video data-m="cerimonia" controlslist="nodownload noremoteplayback" disablepictureinpicture playsinline preload="none" poster="/DARLANSAX/v/cerimonia.jpg" src="/DARLANSAX/v/cerimonia.mp4" aria-label="Cerimônia de casamento"></video><button class="vplay" type="button" aria-label="Tocar vídeo">▶</button></div>
 
 <div class="fmts">
@@ -355,9 +433,11 @@ html #pulsartCred{background:#050506;border-top:1px solid rgba(212,175,55,.3);co
 </div></section>
 
 <section class="gal sec" id="galeria"><div class="wrap cen"><div class="eb rv">Galeria</div><h2 class="st rv">Momentos <em>inesquecíveis</em></h2><div class="orn rv"><i></i></div></div>
+<button type="button" class="gcard rv" id="gabrir" aria-label="Abrir a galeria de fotos"><span class="gc3"><img alt="" loading="lazy" src="/DARLANSAX/g/g2.webp"><img alt="" loading="lazy" src="/DARLANSAX/g/g5.webp"><img alt="" loading="lazy" src="/DARLANSAX/g/g8.webp"></span><span class="gct"><b>Ver galeria</b><small>8 fotos</small></span></button>
+<div id="glm" role="dialog" aria-modal="true" aria-label="Galeria de fotos"><button type="button" class="gx" id="gfechar" aria-label="Fechar galeria">&#10005;</button><h3>Momentos <em>inesquecíveis</em></h3><p class="gdica">Toque em uma foto para ampliar</p>
 <div class="gl" data-one>
-<button class="tile" type="button" aria-label="Foto 1"><img data-m="g1" loading="lazy" decoding="async" alt="Darlan Sax – foto 1" src="/DARLANSAX/g/g1.webp"></button><button class="tile" type="button" aria-label="Foto 2"><img data-m="g2" loading="lazy" decoding="async" alt="Darlan Sax – foto 2" src="/DARLANSAX/g/g2.webp"></button><button class="tile" type="button" aria-label="Foto 3"><img data-m="g3" loading="lazy" decoding="async" alt="Darlan Sax – foto 3" src="/DARLANSAX/g/g3.webp"></button><button class="tile" type="button" aria-label="Foto 4"><img data-m="g4" loading="lazy" decoding="async" alt="Darlan Sax – foto 4" src="/DARLANSAX/g/g4.webp"></button><button class="tile" type="button" aria-label="Foto 5"><img data-m="g5" loading="lazy" decoding="async" alt="Darlan Sax – foto 5" src="/DARLANSAX/g/g5.webp"></button><button class="tile" type="button" aria-label="Foto 6"><img data-m="g6" loading="lazy" decoding="async" alt="Darlan Sax – foto 6" src="/DARLANSAX/g/g6.webp"></button><button class="tile" type="button" aria-label="Foto 7"><img data-m="g7" loading="lazy" decoding="async" alt="Darlan Sax – foto 7" src="/DARLANSAX/g/g7.webp"></button><button class="tile" type="button" aria-label="Foto 8"><img data-m="g8" loading="lazy" decoding="async" alt="Darlan Sax – foto 8" src="/DARLANSAX/g/g8.webp"></button>
-</div></section>
+<button class="tile" type="button" style="--ar:0.667" aria-label="Foto 1"><img data-m="g1" loading="lazy" decoding="async" alt="Darlan Sax – foto 1" src="/DARLANSAX/g/g1.webp"></button><button class="tile" type="button" style="--ar:1.078" aria-label="Foto 2"><img data-m="g2" loading="lazy" decoding="async" alt="Darlan Sax – foto 2" src="/DARLANSAX/g/g2.webp"></button><i class="br m"></i><button class="tile" type="button" style="--ar:0.588" aria-label="Foto 3"><img data-m="g3" loading="lazy" decoding="async" alt="Darlan Sax – foto 3" src="/DARLANSAX/g/g3.webp"></button><button class="tile" type="button" style="--ar:0.563" aria-label="Foto 4"><img data-m="g4" loading="lazy" decoding="async" alt="Darlan Sax – foto 4" src="/DARLANSAX/g/g4.webp"></button><i class="br m d"></i><button class="tile" type="button" style="--ar:0.666" aria-label="Foto 5"><img data-m="g5" loading="lazy" decoding="async" alt="Darlan Sax – foto 5" src="/DARLANSAX/g/g5.webp"></button><button class="tile" type="button" style="--ar:0.46" aria-label="Foto 6"><img data-m="g6" loading="lazy" decoding="async" alt="Darlan Sax – foto 6" src="/DARLANSAX/g/g6.webp"></button><i class="br m"></i><button class="tile" type="button" style="--ar:0.5625" aria-label="Foto 7"><img data-m="g7" loading="lazy" decoding="async" alt="Darlan Sax – foto 7" src="/DARLANSAX/g/g7.webp"></button><button class="tile" type="button" style="--ar:0.5617" aria-label="Foto 8"><img data-m="g8" loading="lazy" decoding="async" alt="Darlan Sax – foto 8" src="/DARLANSAX/g/g8.webp"></button>
+</div></div></section>
 
 <section class="red sec" id="redes"><div class="wrap"><div class="cen"><div class="eb rv">Redes</div><h2 class="st rv">Acompanhe o <em>Darlan</em></h2><div class="orn rv"><i></i></div></div>
 <div class="rcs"><a class="rc rv" href="https://www.instagram.com/darlansaxoficial" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></i><span><b>Instagram</b><small>@darlansaxoficial</small></span></a>
@@ -373,7 +453,7 @@ html #pulsartCred{background:#050506;border-top:1px solid rgba(212,175,55,.3);co
  <label for="nome">Seu nome</label><input id="nome" placeholder="Como podemos te chamar?"><div class="er2" id="e-nome">Digite seu nome.</div>
  <label for="pess">Quantidade de pessoas no evento</label><input id="pess" type="number" min="1" inputmode="numeric" placeholder="Ex.: 80"><div class="er2" id="e-pess">Digite quantas pessoas, aproximadamente.</div>
  <label for="cdev">Cidade do evento</label><input id="cdev" placeholder="Ex.: São Paulo - SP"><div class="er2" id="e-cd">Digite a cidade do evento.</div>
- <label for="dtev">Data do evento (se já souber)</label><input id="dtev" placeholder="Ex.: 18/12">
+ <label for="dtev">Data do evento (se já souber)</label><input id="dtev" placeholder="Ex.: 18/12"><a href="#calendario" id="trocar" class="tr">Trocar data</a>
  <button class="btn go b1" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.46-9.44 2.52 0 4.9.99 6.68 2.77a9.4 9.4 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.43 9.45zM20.1 3.9A11.4 11.4 0 0 0 12.04.5C5.74.5.6 5.63.6 11.93c0 2.02.53 3.98 1.53 5.72L.5 23.5l6.02-1.58a11.4 11.4 0 0 0 5.52 1.4h.01c6.3 0 11.44-5.13 11.44-11.43 0-3.05-1.19-5.92-3.4-8.09z"/></svg> Enviar pelo WhatsApp</button></form></div></div>
 
 
@@ -399,6 +479,7 @@ html #pulsartCred{background:#050506;border-top:1px solid rgba(212,175,55,.3);co
    <input type="email" id="rec-em" autocomplete="email" inputmode="email" placeholder="voce@gmail.com"><div class="er" id="rec-e"></div><button class="bt" id="rec-b">Salvar e-mail</button></div>
   <div class="tabs2 nopr" id="tabs2"><button data-p="ag" class="on">Agenda</button><button data-p="pr">Preços</button><button data-p="ft">Fotos</button><button data-p="ctr">Contratos</button></div>
   <div class="pane on" data-p="ag">
+   <div class="box" id="pd-box"><h3>Pedidos pendentes</h3><p class="h">Quem escolheu uma data no calendário e foi para o WhatsApp aparece aqui, com o nome, e o dia já fica ocupado no site. Se a pessoa fechar, toque em <b>Confirmar</b> (vira lançamento na agenda). Se não fechar, toque em <b>Excluir</b> e a data volta a ficar livre.</p><div id="pd-list"></div><div class="er" id="pd-e"></div><button class="bt o" id="pd-rf">Atualizar lista</button></div>
    <div class="box"><h3>Agenda de shows</h3><p class="h">Aparece no site. Os shows que já passaram saem sozinhos da lista.</p>
     <div id="ag-list"></div>
     <button class="bt o" id="ag-add">+ Adicionar show</button>
@@ -494,7 +575,7 @@ Cidade do evento: *${cd}*
 O evento terá cerca de *${pess} pessoas*.${d}
 
 Gostaria de combinar os detalhes.`;
-  fechar(); window.location.href="https://wa.me/"+MEUZAP+"?text="+encodeURIComponent(m)});
+  fechar(); const _u="https://wa.me/"+MEUZAP+"?text="+encodeURIComponent(m); const _g=()=>{window.location.href=_u}; if(window.__dsReserva){window.__dsReserva(nome,cd,pess,esc_).then(_g,_g)}else _g()});
 
 /* ================= PAINEL DO ARTISTA ================= */
 const KEY="darlansax_painel_v1";
@@ -1117,16 +1198,95 @@ function pauseAll(except){$$("video").forEach(function(v){if(v!==except&&!v.clos
   v.addEventListener("play",function(){box.classList.add("on");box.classList.remove("pa")});
   v.addEventListener("pause",function(){if(!v.ended&&box.classList.contains("on"))box.classList.add("pa")});
   v.addEventListener("ended",function(){box.classList.remove("on","pa");v.controls=false;v.currentTime=0})});
-/* vídeo atrás do calendário: a agenda é criada (e refeita) pelo painel, então o fundo é recolocado sempre que faltar */
-var AGSRC="/DARLANSAX/v/fundo.mp4";
-function agv(){
-  var s=$("#agenda");if(!s||$(".agv",s))return;
-  var d=D.createElement("div");d.className="agv";d.setAttribute("aria-hidden","true");
-  d.innerHTML='<video muted loop playsinline preload="metadata" src="'+AGSRC+'"></video>';
-  s.insertBefore(d,s.firstChild);
-  var v=$("video",d);v.muted=true;
-  new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:0}).observe(d)}
-new MutationObserver(agv).observe(D.body,{childList:true,subtree:true});agv();
+
+var gm=document.getElementById("glm");
+if(gm){var ab=document.getElementById("gabrir"),fe=document.getElementById("gfechar");
+ function go(){gm.classList.add("on");document.documentElement.classList.add("glo");gm.scrollTop=0;gm.querySelectorAll("img[loading=lazy]").forEach(function(i){i.loading="eager"})}
+ function st(){gm.classList.remove("on");document.documentElement.classList.remove("glo")}
+ ab.addEventListener("click",go);fe.addEventListener("click",st);
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&gm.classList.contains("on")&&!document.getElementById("lb").classList.contains("on"))st()})}
+})();
+</script>
+<script>(function(){
+var D=document;
+/* ================= CALENDÁRIO DE DATAS (2 anos) ================= */
+window.BOOK={};window.RES={};window.SEL=null;var MI=0,LASTAG=[];
+var CALM=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],CALD=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+function hj(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function brData(iso){var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function dataLonga(iso){var p=iso.split("-").map(Number),d=new Date(p[0],p[1]-1,p[2]);return CALD[d.getDay()]+", "+p[2]+" de "+CALM[p[1]-1]+" de "+p[0]}
+function renderCal(){
+  var g=D.getElementById("cal-g");if(!g)return;
+  var t=new Date(),b=new Date(t.getFullYear(),t.getMonth()+MI,1),y=b.getFullYear(),m=b.getMonth(),h0=hj(),h="";
+  D.getElementById("cal-t").textContent=CALM[m]+" "+y;
+  D.getElementById("cal-p").disabled=MI<=0;D.getElementById("cal-n").disabled=MI>=23;
+  for(var i=0;i<b.getDay();i++)h+="<i></i>";
+  for(var d=1,dim=new Date(y,m+1,0).getDate();d<=dim;d++){
+    var iso=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),n=BOOK[iso]||0,c="d",dis=false,lab=dataLonga(iso);
+    if(iso<=h0){c+=" p";dis=true;lab+=", indisponível"}
+    else if(n>=2){c+=" c";dis=true;lab+=", dia fechado"}
+    else if(iso===SEL){c+=" s";lab+=", data escolhida"}
+    else if(n===1){c+=" u o";lab+=", 1 vaga restante"}
+    else{c+=" o";lab+=", disponível"}
+    h+='<button type="button" class="'+c+'" data-d="'+iso+'"'+(dis?" disabled":"")+' aria-label="'+lab+'">'+d+"</button>"}
+  g.innerHTML=h}
+function atualizaData(){
+  var bar=D.getElementById("cal-sel");if(!bar)return;
+  bar.hidden=!SEL;if(!SEL)return;
+  D.getElementById("cal-st").innerHTML="Data escolhida: <b>"+dataLonga(SEL)+"</b>"}
+function dtSync(){var el=D.getElementById("dtev"),tr=D.getElementById("trocar");if(!el||!tr)return;
+  if(SEL){el.value=brData(SEL);el.readOnly=true;el.dataset.auto="1";tr.style.display="block"}
+  else{if(el.dataset.auto==="1"){el.value="";el.dataset.auto=""}el.readOnly=false;tr.style.display="none"}}
+D.addEventListener("click",function(e){
+  var t=e.target,d=t.closest&&t.closest("#cal-g .d.o");
+  if(d){SEL=d.dataset.d;renderCal();atualizaData();setTimeout(function(){var f=D.getElementById("cal-sel");if(f)f.scrollIntoView({behavior:"smooth",block:"center"})},250);return}
+  if(t.closest&&t.closest("#cal-p")){if(MI>0){MI--;renderCal()}return}
+  if(t.closest&&t.closest("#cal-n")){if(MI<23){MI++;renderCal()}return}
+  if(t.closest&&t.closest("#cal-troca")){SEL=null;renderCal();atualizaData();return}
+  if(t.closest&&t.closest("#trocar")){e.preventDefault();fechar();var c=D.getElementById("calendario");if(c)c.scrollIntoView({behavior:"smooth"})}});
+/* a agenda de shows (normal) e os pedidos juntos fecham o dia: 2 marcações = dia fechado */
+var _ap=agendaPublica;
+agendaPublica=function(L){LASTAG=L;_ap(L);
+  BOOK={};futuros(L||[]).forEach(function(x){BOOK[x.d]=(BOOK[x.d]||0)+1});
+  Object.keys(RES).forEach(function(d){if(d>=hojeISO())BOOK[d]=(BOOK[d]||0)+RES[d]});
+  if(SEL&&(BOOK[SEL]||0)>=2)SEL=null;renderCal();atualizaData()};
+function recarregaRes(){return dbGet("reservas/"+PAGE.art).then(function(R){RES={};Object.keys(R||{}).forEach(function(k){var x=R[k];if(x&&x.d)RES[x.d]=(RES[x.d]||0)+1});agendaPublica(ST.agenda||LASTAG||[])},function(){})}
+window.recarregaRes=recarregaRes;
+/* abrir o formulário já com a data escolhida */
+var _ab=abrir;abrir=function(o){_ab(o);dtSync()};
+/* grava o pedido (a data fica ocupada no site e aparece no painel) */
+window.__dsReserva=function(nm,cd,pess,fmt){
+  if(!SEL)return Promise.resolve();
+  var id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),T={".sv":"timestamp"},h={method:"PUT",headers:{"Content-Type":"application/json"},keepalive:true},b=FB.db+"/";
+  RES[SEL]=(RES[SEL]||0)+1;
+  var p=Promise.all([fetch(b+"reservas/"+PAGE.art+"/"+id+".json",Object.assign({body:JSON.stringify({d:SEL,ts:T})},h)),fetch(b+"pedidos/"+PAGE.art+"/"+id+".json",Object.assign({body:JSON.stringify({d:SEL,n:String(nm).slice(0,80),c:String(cd).slice(0,120),f:String(fmt||"").slice(0,60),g:String(pess)+" pessoas",ts:T})},h))]);
+  return Promise.race([p,new Promise(function(r){setTimeout(r,3000)})])};
+/* ---------- painel: pedidos pendentes ---------- */
+var PED={};
+async function desenharPedidos(){var box=D.getElementById("pd-list");if(!box)return;
+  try{PED=(await dbGetA("pedidos/"+PAGE.art))||{}}catch(_){box.innerHTML='<p class="h">Não consegui carregar os pedidos. Verifique a internet.</p>';return}
+  var L=Object.keys(PED).map(function(k){var x=PED[k];x.k=k;return x}).filter(function(x){return x&&x.d&&x.d>=hojeISO()}).sort(function(a,b){return a.d.localeCompare(b.d)||(a.ts||0)-(b.ts||0)});
+  box.innerHTML=L.length?L.map(function(x){return '<div class="agr" data-k="'+escH(x.k)+'" style="display:block;border:1px solid rgba(212,175,55,.45);padding:10px;margin-bottom:8px"><div><b>'+x.d.split("-").reverse().join("/")+'</b> — '+escH(x.n||"")+'</div><small class="nota2">'+escH(x.f||"")+(x.c?" · "+escH(x.c):"")+(x.g?" · "+escH(x.g):"")+(x.ts?" · pedido em "+fmtData(x.ts):"")+'</small><div class="row2" style="margin-top:8px"><button class="bt" data-a="ok">Confirmar</button><button class="bt o" data-a="del">Excluir</button></div></div>'}).join(""):'<p class="h">Nenhum pedido pendente.</p>'}
+window.desenharPedidos=desenharPedidos;
+D.addEventListener("click",async function(e){
+  if(e.target.closest&&e.target.closest("#pd-rf")){desenharPedidos();return}
+  var b=e.target.closest&&e.target.closest("#pd-list button[data-a]");if(!b||b.disabled)return;
+  var k=b.closest(".agr").dataset.k,x=PED[k],er=D.getElementById("pd-e");er.textContent="";if(!x)return;
+  var dd=x.d.split("-").reverse().join("/");
+  try{
+    if(b.dataset.a==="del"){if(!confirm("Excluir o pedido de "+x.n+" ("+dd+")? A data volta a ficar livre no site."))return;b.disabled=true;await dbPut("pedidos/"+PAGE.art+"/"+k,null);await dbPut("reservas/"+PAGE.art+"/"+k,null)}
+    else{var h=prompt("Horário do evento de "+x.n+" em "+dd+" (ex.: 16:00):","");if(h===null)return;h=h.trim();
+      if(!/^([01]?\d|2[0-3]):[0-5]\d$/.test(h)){er.textContent="Horário inválido. Use o formato 16:00.";return}if(h.length===4)h="0"+h;
+      var cnt=futuros(ST.agenda||[]).filter(function(s){return s.d===x.d}).length;if(cnt>=2){er.textContent="O dia "+dd+" já tem 2 lançamentos na agenda.";return}
+      b.disabled=true;var o=futuros((ST.agenda||[]).concat([{d:x.d,l:(x.n+(x.c?" — "+x.c:"")).slice(0,80),h:h}])).map(function(s){var r={d:s.d,l:s.l.slice(0,80)};if(s.h)r.h=s.h;return r});
+      await dbPut("agenda/"+PAGE.art,o);ST.agenda=o;await dbPut("pedidos/"+PAGE.art+"/"+k,null);await dbPut("reservas/"+PAGE.art+"/"+k,null);desenharAgendaForm()}
+    await desenharPedidos();await recarregaRes()
+  }catch(_){er.textContent="Erro. Verifique a internet e a sessão.";b.disabled=false}});
+var _df=desenharAgendaForm;desenharAgendaForm=function(){_df.apply(this,arguments);desenharPedidos()};
+/* vídeo atrás do calendário: só roda enquanto aparece */
+var v=D.querySelector("#calendario .agv video");
+if(v){v.muted=true;new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:0}).observe(v)}
+renderCal();atualizaData();recarregaRes();
 })();
 </script>
 <script id="lbjs">(function(){function ini(){var D=document,t=[].slice.call(D.querySelectorAll(".gl .tile img")),i=0,lb=D.createElement("div");if(!t.length)return;lb.id="lb";
