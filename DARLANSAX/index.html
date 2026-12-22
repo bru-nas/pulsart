@@ -158,11 +158,12 @@ html.sc #fab{opacity:1;pointer-events:auto;transform:none}
 .splash{position:fixed;inset:0;z-index:2000;background:transparent}
 .tvs{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,#1d1a12,#0a0a0b 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;clip-path:inset(0 50% 0 0);animation:dl .8s cubic-bezier(.7,0,.2,1) 2.3s forwards}
 .tvs.r{clip-path:inset(0 0 0 50%);animation-name:dr}
-.tvs img{width:min(78vw,440px);opacity:0;transform:scale(.94);animation:nm 1.1s .3s cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 0 18px rgba(212,175,55,.4))}
-@keyframes nm{to{opacity:1;transform:none}}
-.ldr{width:min(52vw,240px);height:1px;background:rgba(212,175,55,.25);overflow:hidden}
-.ldr i{display:block;height:100%;width:0;background:var(--gold);animation:ld 1.7s .15s cubic-bezier(.5,0,.2,1) forwards}
-@keyframes ld{to{width:100%}}
+.lw{position:relative;width:min(78vw,440px);animation:gl .7s ease-in-out 1.95s both}
+.lw img{display:block;width:100%;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 48%,transparent 52%);mask-image:linear-gradient(90deg,#000 0,#000 48%,transparent 52%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;animation:wr 1.7s linear .35s forwards;filter:drop-shadow(0 0 16px rgba(212,175,55,.45))}
+.lw .bm{position:absolute;top:-30%;bottom:-30%;left:-50%;width:3px;margin-left:-1px;background:linear-gradient(transparent,#fff6d6 30%,#fff 50%,#fff6d6 70%,transparent);box-shadow:0 0 18px 6px rgba(241,217,138,.85),0 0 60px 22px rgba(212,175,55,.45);border-radius:3px;opacity:0;animation:bw 1.7s linear .35s forwards}
+@keyframes wr{to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes bw{0%{left:-50%;opacity:0}6%{opacity:1}92%{opacity:1}100%{left:150%;opacity:0}}
+@keyframes gl{0%,100%{transform:none;filter:none}50%{transform:scale(1.045);filter:brightness(1.35) drop-shadow(0 0 24px rgba(241,217,138,.6))}}
 @keyframes dl{to{transform:translateX(-100%)}}@keyframes dr{to{transform:translateX(100%)}}
 html.go .splash{pointer-events:none}
 /* pedido de orcamento */
@@ -258,6 +259,9 @@ html.glo{overflow:hidden}
  .dbg{display:inline-block;font-size:1.05rem;padding:26px 62px;letter-spacing:.2em}
  .dbm{display:none}
 }
+/* toque moderno: cabeçalho de vidro e barra de progresso */
+html.sc .top{background:rgba(10,10,11,.55);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid rgba(212,175,55,.2)}
+#sprog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--gold);z-index:1500;pointer-events:none}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#070708;overflow:auto;display:none;color:#f6efdc;font-family:'Nunito',system-ui,sans-serif}
@@ -390,7 +394,7 @@ html.glo{overflow:hidden}
 
 </style><style id="lbcss">.gl .tile{cursor:zoom-in}#lb{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;padding:18px;touch-action:none}#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;object-fit:contain;border:2px solid rgba(255,255,255,.85);border-radius:10px;box-shadow:0 10px 50px rgba(0,0,0,.7)}#lb .x{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.55);color:#fff;font:700 22px/1 sans-serif;cursor:pointer}#lb .n{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.55);color:#fff;font:700 26px/1 sans-serif;cursor:pointer}#lb.on img{animation:lbg .28s ease-out}@keyframes lbg{from{transform:scale(.82);opacity:.2}to{transform:scale(1);opacity:1}}.gl .tile{transition:filter .25s}.gl .tile.cor{filter:none!important}#lb .n.l{left:10px}#lb .n.r{right:10px}</style><style id="mfix">.modal{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.modal .sheet{margin:auto;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:max(28px,env(safe-area-inset-bottom))}</style><style id="chipfix">.chip2 span{display:block;min-width:0;flex:1}.chip2 b{display:block;font-weight:700;line-height:1.25}.chip2 small{display:block;margin-top:3px;line-height:1.3}.chip2 em{flex:none;white-space:nowrap;font-style:normal;font-weight:700;margin-left:6px}</style></head><body>
 <script>document.documentElement.classList.add("lock");(function(){var H=document.documentElement,f=false;function go(){if(f)return;f=true;H.classList.add("go");H.classList.remove("lock");setTimeout(function(){H.classList.add("ui")},250);setTimeout(function(){H.classList.add("ui2")},350);setTimeout(function(){var s=document.getElementById("splash");if(s)s.style.display="none"},50)}setTimeout(go,3250);window.addEventListener("load",function(){setTimeout(go,3250)});window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrollY>260)},{passive:true});document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#splash"))go()})})();</script>
-<div class="splash" id="splash" aria-hidden="true"><div class="tvs"><img alt="" src="/DARLANSAX/logo.png"><div class="ldr"><i></i></div></div><div class="tvs r"><img alt="" src="/DARLANSAX/logo.png"><div class="ldr"><i></i></div></div></div>
+<div class="splash" id="splash" aria-hidden="true"><div class="tvs"><div class="lw"><img alt="" src="/DARLANSAX/logo.png"><i class="bm"></i></div></div><div class="tvs r"><div class="lw"><img alt="" src="/DARLANSAX/logo.png"><i class="bm"></i></div></div></div>
 <header class="top"><a class="lgs lgo" href="#inicio"><img alt="Darlan Sax" src="/DARLANSAX/logo.png"></a><nav><a href="#sobre">Sobre</a><a href="#formatos">Formatos</a><a href="#galeria">Galeria</a><button class="btn b1 topcta" data-open type="button">Contratar</button></nav></header>
 <main>
 <section class="hero" id="inicio">
@@ -1205,6 +1209,10 @@ if(gm){var ab=document.getElementById("gabrir"),fe=document.getElementById("gfec
  function st(){gm.classList.remove("on");document.documentElement.classList.remove("glo")}
  ab.addEventListener("click",go);fe.addEventListener("click",st);
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&gm.classList.contains("on")&&!document.getElementById("lb").classList.contains("on"))st()})}
+
+var sp=document.createElement("div");sp.id="sprog";document.body.appendChild(sp);
+function pg(){var h=document.documentElement,m=h.scrollHeight-innerHeight;sp.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")"}
+addEventListener("scroll",pg,{passive:true});pg();
 })();
 </script>
 <script>(function(){
