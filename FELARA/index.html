@@ -29,8 +29,8 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,5
 /* topo */
 .top{display:flex;flex-direction:column;align-items:center}.hr{display:contents}.hl{order:1}.fan{order:2}.brand{order:3}.eb{order:4}h1{order:5}.sub{order:6}.cta{order:7}.nums{order:8;width:100%}
 @media(min-width:900px){
- .top{display:grid;grid-template-columns:1.3fr 1fr;grid-template-areas:"hl hr" "hl fan" "nums nums";grid-template-rows:max-content 1fr auto;gap:10px 40px;align-items:center;text-align:left;max-width:1180px;margin:0 auto;padding-top:30px}
- .hl{grid-area:hl}.hr{display:block;grid-area:hr;text-align:left}.hr .sub{margin-left:0!important}.top .fan{grid-area:fan;align-self:start;width:100%;height:clamp(190px,15vw,230px);margin:14px auto 0}.hr{align-self:end}.hl{align-self:center}.top .fan img{width:28%}.top .fan .f1{left:0}.top .fan .f2{left:18%}.top .fan .f3{left:36%}.top .fan .f4{left:54%}.top .fan .f5{left:72%}.nums{grid-area:nums;max-width:860px;margin-left:auto;margin-right:auto}
+ .top{display:grid;grid-template-columns:1.3fr 1fr;grid-template-areas:"hl hr" "fan fan" "nums nums";gap:10px 40px;align-items:center;text-align:left;max-width:1180px;margin:0 auto;padding-top:30px}
+ .hl{grid-area:hl}.hr{display:block;grid-area:hr;text-align:left}.hr .sub{margin-left:0!important}.top .fan{grid-area:fan;width:min(900px,100%);height:clamp(260px,24vw,340px);margin:10px auto 0}.top .fan img{width:25%}.nums{grid-area:nums;max-width:860px;margin-left:auto;margin-right:auto}
  .hl .topo{width:min(720px,100%)!important;margin:0 auto}
  .hr .brand{margin:0 0 18px}.hr h1{font-size:clamp(40px,4.4vw,58px)}.hr .sub{margin:0 0 6px}
  .top>.cta{display:none}.cta .b{font-size:23px;padding:24px 70px;border-radius:22px}.hr h1{font-size:clamp(46px,5.2vw,76px)!important;line-height:1.02}.hr .sub{font-size:clamp(18px,1.9vw,26px)!important;line-height:1.45}.hr .eb{font-size:14px}.hr .brand{font-size:26px;padding:10px 24px}.hr .brand{margin:0 0 14px}
