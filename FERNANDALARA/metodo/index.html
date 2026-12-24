@@ -29,11 +29,11 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,5
 /* topo */
 .top{display:flex;flex-direction:column;align-items:center}.hr{display:contents}.hl{order:1}.brand{order:2}.eb{order:3}h1{order:4}.sub{order:5}.fan{order:6}.cta{order:7}.nums{order:8;width:100%}
 @media(min-width:900px){
- .top{display:grid;grid-template-columns:1.3fr 1fr;grid-template-areas:"hl hr" "cta cta" "fan fan" "nums nums";gap:10px 40px;align-items:center;text-align:left;max-width:1180px;margin:0 auto;padding-top:30px}
+ .top{display:grid;grid-template-columns:1.3fr 1fr;grid-template-areas:"hl hr" "fan fan" "nums nums";gap:10px 40px;align-items:center;text-align:left;max-width:1180px;margin:0 auto;padding-top:30px}
  .hl{grid-area:hl}.hr{display:block;grid-area:hr;text-align:left}.hr .sub{margin-left:0!important}.fan{grid-area:fan}.nums{grid-area:nums;max-width:860px;margin-left:auto;margin-right:auto}
  .hl .topo{width:min(720px,100%)!important;margin:0 auto}
  .hr .brand{margin:0 0 18px}.hr h1{font-size:clamp(40px,4.4vw,58px)}.hr .sub{margin:0 0 6px}
- .cta{grid-area:cta;margin:10px 0 0!important}.cta .b{font-size:23px;padding:24px 70px;border-radius:22px}.hr h1{font-size:clamp(34px,3.6vw,50px)!important}.hr .brand{margin:0 0 14px}
+ .top>.cta{display:none}.cta .b{font-size:23px;padding:24px 70px;border-radius:22px}.hr h1{font-size:clamp(34px,3.6vw,50px)!important}.hr .brand{margin:0 0 14px}
 }
 .top{padding:26px 16px 10px;text-align:center}
 .topo{width:min(470px,100%);height:auto;margin:0 auto 6px;filter:drop-shadow(0 12px 30px rgba(255,111,156,.25));animation:up .9s both}
@@ -90,7 +90,11 @@ summary{font-weight:600;font-size:16.5px;list-style:none;display:flex;justify-co
 summary:after{content:"+";color:var(--ac);font-size:22px;line-height:1}details[open] summary:after{content:"–"}
 details p{margin:10px 0 0;color:var(--mu)}
 .fin{padding:44px 22px;text-align:center}
-footer{padding:26px 18px 40px;text-align:center;color:var(--mu);font-size:13px}footer a{color:var(--ac);text-decoration:none}
+footer{padding:26px 18px 100px;text-align:center;color:var(--mu);font-size:13px}footer a{color:var(--ac);text-decoration:none}
+/* barra fixa no celular */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(26,6,19,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--gb);transform:translateY(110%);transition:transform .4s}
+.bar.on{transform:none}.bar .b{display:block;text-align:center;padding:15px;animation:none}
+@media(min-width:900px){.bar{display:none}footer{padding-bottom:40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style></head><body>
 <div class="fx"><i class="a"></i><i class="b"></i><i class="c"></i></div>
@@ -136,6 +140,7 @@ footer{padding:26px 18px 40px;text-align:center;color:var(--mu);font-size:13px}f
 <section><div class="wrap"><div class="fin glass rv"><h2>Comece a estudar do jeito certo</h2><p class="lead" style="margin-bottom:22px">Português e redação para concursos, sem complicação.</p><a class="b buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span class="pr"></span></a></div></div></section>
 </main>
 <footer>© Prof.ª Fernanda Lara · Pagamento processado pela Kiwify · Site feito pela <a href="https://pulsart.com.br" target="_blank" rel="noopener">PULSART</a></footer>
+<div class="bar" id="bar"><a class="b buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span class="pr"></span></a></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -147,5 +152,7 @@ const rd=k=>fetch(DB+k+"/v.json").then(r=>r.ok?r.json():null).catch(()=>null);
 /* revelar + contar */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});$$(".rv").forEach(e=>io.observe(e));
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,n=+el.dataset.n,pf=el.dataset.p||"",t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200),x=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=pf+x;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});$$("[data-n]").forEach(e=>co.observe(e));
+/* barra fixa aparece depois do primeiro botão */
+const bo=new IntersectionObserver(es=>es.forEach(e=>$("#bar").classList.toggle("on",!e.isIntersecting&&e.boundingClientRect.top<0)),{threshold:0});bo.observe($("#buy"));
 </script>
 </body></html>
