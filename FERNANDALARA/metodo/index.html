@@ -29,14 +29,14 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,5
 /* topo */
 .top{display:flex;flex-direction:column;align-items:center}.hr{display:contents}.hl{order:1}.brand{order:2}.eb{order:3}h1{order:4}.sub{order:5}.fan{order:6}.cta{order:7}.nums{order:8;width:100%}
 @media(min-width:900px){
- .top{display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"hl hr" "fan fan" "nums nums";gap:10px 40px;align-items:center;text-align:left;max-width:1080px;margin:0 auto;padding-top:40px}
+ .top{display:grid;grid-template-columns:1.3fr 1fr;grid-template-areas:"hl hr" "cta cta" "fan fan" "nums nums";gap:10px 40px;align-items:center;text-align:left;max-width:1180px;margin:0 auto;padding-top:30px}
  .hl{grid-area:hl}.hr{display:block;grid-area:hr;text-align:left}.hr .sub{margin-left:0!important}.fan{grid-area:fan}.nums{grid-area:nums;max-width:860px;margin-left:auto;margin-right:auto}
- .hl .topo{width:min(560px,100%)!important;margin:0 auto}
+ .hl .topo{width:min(720px,100%)!important;margin:0 auto}
  .hr .brand{margin:0 0 18px}.hr h1{font-size:clamp(40px,4.4vw,58px)}.hr .sub{margin:0 0 6px}
- .hr .cta{align-items:flex-start;margin:26px 0 0!important}
+ .cta{grid-area:cta;margin:10px 0 0!important}.cta .b{font-size:23px;padding:24px 70px;border-radius:22px}.hr h1{font-size:clamp(34px,3.6vw,50px)!important}.hr .brand{margin:0 0 14px}
 }
 .top{padding:26px 16px 10px;text-align:center}
-.topo{width:min(380px,86%);height:auto;margin:0 auto 6px;filter:drop-shadow(0 12px 30px rgba(255,111,156,.25));animation:up .9s both}
+.topo{width:min(470px,100%);height:auto;margin:0 auto 6px;filter:drop-shadow(0 12px 30px rgba(255,111,156,.25));animation:up .9s both}
 .brand{display:inline-block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:20px;margin:14px 0 22px;padding:8px 18px;border-radius:999px;background:rgba(40,8,26,.55);border:1px solid var(--gb);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .vsl{max-width:860px;margin:26px auto 0;padding:10px;animation:up 1s .2s cubic-bezier(.2,.8,.2,1) both}
 .vv{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#12040c}
@@ -104,8 +104,8 @@ footer{padding:26px 18px 100px;text-align:center;color:var(--mu);font-size:13px}
  <div class="hr"><span class="brand">Método Prof.ª Fê Lara</span>
  <p class="eb">Para quem estuda para concursos</p>
  <h1>Português e redação para concursos, <em>sem complicação</em></h1>
- <p class="sub">4 e-books em PDF, 1 capítulo bônus, 82 questões com gabarito comentado e 5 modelos de redação comentados.</p>
- <div class="cta"><a class="b" id="buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span id="pr"></span></a><span class="small">Pagamento seguro pela Kiwify</span></div></div>
+ <p class="sub">4 e-books em PDF, 1 capítulo bônus, 82 questões com gabarito comentado e 5 modelos de redação comentados.</p></div>
+ <div class="cta"><a class="b" id="buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span id="pr"></span></a><span class="small">Pagamento seguro pela Kiwify</span></div>
  <div class="fan" aria-label="Os 4 e-books e o bônus"><img class="f1" src="e1.webp" alt=""><img class="f2" src="e2.webp" alt=""><img class="f3" src="e3.webp" alt=""><img class="f4" src="e4.webp" alt=""><img class="f5" src="bn.webp" alt=""></div>
  <div class="nums">
   <div class="nm glass"><b data-n="4">4</b><span>e-books em PDF</span></div>
