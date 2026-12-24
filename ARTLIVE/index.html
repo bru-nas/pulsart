@@ -278,6 +278,14 @@ footer{background:#14140f!important}
 @media(max-width:899px){.menu .am{background:linear-gradient(145deg,#2c2c22,#0e0e0a)!important;border:1px solid rgba(226,184,122,.65);box-shadow:inset 0 0 8px rgba(226,184,122,.18),0 2px 8px rgba(0,0,0,.4)}}
 @media(max-width:700px){.pl{aspect-ratio:1/1}.pl video{object-position:44% 50%}}
 .nav a,nav a{white-space:nowrap}
+
+/* v8 */
+.feat{padding:clamp(56px,7vw,96px) 0 clamp(20px,3vw,40px);position:relative;z-index:3}
+.feat+.wrap .cards{margin-top:clamp(24px,4vw,50px)!important}
+.feat:before{content:"";position:absolute;left:0;right:0;top:-110px;height:110px;pointer-events:none;background:linear-gradient(180deg,rgba(23,23,19,0),#171713)}
+.hero{position:relative}.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(23,23,19,0),#171713)}.hero .copy,.hero .scroll{z-index:2}
+.feat:before{display:none}
+@media(max-width:899px){.hero:after{display:none}.bgp .ph{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 44vw),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 44vw),transparent 100%)}}
 </style></head><body id="top">
 <div class="scene">
 <div class="bgp"><i class="ph"></i></div>
@@ -297,15 +305,6 @@ footer{background:#14140f!important}
  </div>
 <div class="scroll"><span class="lb">Role para explorar</span><button class="rd" id="sc" aria-label="Rolar"><svg viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M7 1v15M2 11l5 5 5-5"/></svg></button></div>
 </section>
-<div class="wrap">
-  <div class="cards">
-   <a class="card rim rv" href="#cerimonia"><img class="ph" src="ph1.jpg" alt="Casal com Anderson Féboli" loading="lazy"><div class="t"><span>01</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 10 10 2M4 2h6v6"/></svg></div><div><h3>A Cerimônia</h3></div><p>Repertório inédito e arranjos exclusivos.</p></a>
-   <a class="card rim rv" href="#formatos"><img class="ph" src="ph2.jpg" alt="Noivos com os músicos" loading="lazy"><div class="t"><span>02</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 10 10 2M4 2h6v6"/></svg></div><div><h3>A Recepção</h3></div><p>Som, luz, imagem e DJ, do jantar à pista.</p></a>
-   <a class="card rim rv" href="#experiencia"><img class="ph" src="ph3.jpg" alt="Piano de cauda branco no salão" loading="lazy"><div class="t"><span>03</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 10 10 2M4 2h6v6"/></svg></div><div><h3>A Experiência</h3></div><p>Uma equipe de 42 pessoas, um só projeto.</p></a>
-  </div>
-
-  </div>
-
 <section class="fb feat" id="destaque">
  <div class="in featin">
   <div class="sh rv"><div class="eb2">A primeira experiência</div><h2>Sinta a música <em>ao vivo.</em></h2></div>
@@ -320,6 +319,15 @@ footer{background:#14140f!important}
   </div>
  </div>
 </section>
+
+<div class="wrap">
+  <div class="cards">
+   <a class="card rim rv" href="#cerimonia"><img class="ph" src="ph1.jpg" alt="Casal com Anderson Féboli" loading="lazy"><div class="t"><span>01</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 10 10 2M4 2h6v6"/></svg></div><div><h3>A Cerimônia</h3></div><p>Repertório inédito e arranjos exclusivos.</p></a>
+   <a class="card rim rv" href="#formatos"><img class="ph" src="ph2.jpg" alt="Noivos com os músicos" loading="lazy"><div class="t"><span>02</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 10 10 2M4 2h6v6"/></svg></div><div><h3>A Recepção</h3></div><p>Som, luz, imagem e DJ, do jantar à pista.</p></a>
+   <a class="card rim rv" href="#experiencia"><img class="ph" src="ph3.jpg" alt="Piano de cauda branco no salão" loading="lazy"><div class="t"><span>03</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 10 10 2M4 2h6v6"/></svg></div><div><h3>A Experiência</h3></div><p>Uma equipe de 42 pessoas, um só projeto.</p></a>
+  </div>
+
+  </div>
 
 <section class="fb qa" id="sobre">
  <div class="in">
