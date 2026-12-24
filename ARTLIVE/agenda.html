@@ -694,6 +694,25 @@ header .menu:before{transform:translateY(-4.5px)!important}header .menu:after{tr
 header .menu.open:before{transform:rotate(45deg)!important}header .menu.open:after{transform:rotate(-45deg)!important}
 @media(max-width:899px){.bgp .ph{top:-84px!important;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 80px),transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 80px),transparent 100%)!important}
 .hero .c2{position:relative;top:96px}.hero .sub{text-shadow:0 1px 3px rgba(10,9,6,.9),0 2px 18px rgba(10,9,6,.9)!important;color:#fff!important}}
+@media(min-width:900px){
+body{padding:0!important;margin:0!important;background:linear-gradient(rgba(14,14,10,.22),rgba(14,14,10,.22)),url(marble.jpg) 50% 50%/cover no-repeat fixed #2a2922!important}
+.scene{width:auto!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;clip-path:inset(20px 75px 20px round 30px);-webkit-clip-path:inset(20px 75px 20px round 30px);transition:clip-path .9s cubic-bezier(.6,.05,.2,1),-webkit-clip-path .9s cubic-bezier(.6,.05,.2,1)!important}
+html.cf .scene{clip-path:inset(0 0 0 round 0);-webkit-clip-path:inset(0 0 0 round 0)}
+.cardframe{position:fixed;top:0;bottom:0;left:75px;right:75px;border-left:1px solid rgba(226,185,122,.65);border-right:1px solid rgba(226,185,122,.65);pointer-events:none;z-index:50;transition:left .9s cubic-bezier(.6,.05,.2,1),right .9s cubic-bezier(.6,.05,.2,1),opacity .6s}
+html.cf .cardframe{left:0;right:0;opacity:0}
+.bgp .ph{background-position:50% calc(max(100svh,720px)*.17 - 62vw)!important}
+header .menu{right:calc(75px + clamp(14px,2vw,28px))!important;transition:right .9s cubic-bezier(.6,.05,.2,1)}
+html.cf header .menu{right:clamp(20px,4vw,56px)!important}
+.amb{left:calc(75px + 18px)!important;transition:left .9s cubic-bezier(.6,.05,.2,1)}
+html.cf .amb{left:clamp(14px,2vw,26px)!important}
+}
+@media(min-width:900px){
+header{padding-left:calc(75px + clamp(20px,4vw,56px))!important;padding-right:calc(75px + clamp(20px,4vw,56px))!important}
+.copy{left:calc(75px + clamp(22px,6vw,90px))!important}
+.sec{padding-left:75px!important;padding-right:75px!important}
+.ft{padding-left:calc(75px + clamp(18px,4vw,56px))!important;padding-right:calc(75px + clamp(18px,4vw,56px))!important}
+header .hr{margin-right:150px}
+}
 </style></head><body id="top">
 <div class="scene subpg">
 <header>
@@ -827,4 +846,5 @@ bs.forEach(b=>{const v=parseInt(b.textContent,10);if(!v||rm)return;b.dataset.v=v
 <script>(function(){var m=document.querySelector('.sh .eb2');var sec=null;var w=document.querySelector('.why3');sec=w&&w.closest('section');var ft=document.querySelector('footer.ft'),sc=document.querySelector('.scene');if(ft&&sc&&!sc.contains(ft))sc.appendChild(ft);
 function f(){if(!sec||innerWidth<900)return;var r=sec.getBoundingClientRect();document.documentElement.classList.toggle('cf',r.top<innerHeight*.55&&r.bottom>innerHeight*.45)}
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()</script>
+<script>(function(){if(innerWidth<900)return;var d=document.createElement('div');d.className='cardframe';document.body.appendChild(d)})()</script>
 </body></html>
