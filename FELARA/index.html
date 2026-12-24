@@ -30,7 +30,7 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,5
 .top{display:flex;flex-direction:column;align-items:center}.hr{display:contents}.hl{order:1}.fan{order:2}.brand{order:3}.eb{order:4}h1{order:5}.sub{order:6}.cta{order:7}.nums{order:8;width:100%}
 @media(min-width:900px){
  .top{display:grid;grid-template-columns:1.3fr 1fr;grid-template-areas:"hl hr" "fan fan" "nums nums";gap:10px 40px;align-items:center;text-align:left;max-width:1180px;margin:0 auto;padding-top:30px}
- .hl{grid-area:hl}.hr{display:block;grid-area:hr;text-align:left}.hr .sub{margin-left:0!important}.top .fan{grid-area:fan;width:min(900px,100%);height:clamp(260px,24vw,340px);margin:10px auto 0}.top .fan img{width:25%}.nums{grid-area:nums;max-width:860px;margin-left:auto;margin-right:auto}
+ .hl{grid-area:hl}.hr{display:block;grid-area:hr;text-align:left}.hr .sub{margin-left:0!important}.top .fan{grid-area:fan;width:min(900px,100%);height:clamp(260px,24vw,340px);margin:10px auto 0}.top .fan img{width:21.5%}.nums{grid-area:nums;max-width:860px;margin-left:auto;margin-right:auto}
  .hl .topo{width:min(720px,100%)!important;margin:0 auto}
  .hr .brand{margin:0 0 18px}.hr h1{font-size:clamp(40px,4.4vw,58px)}.hr .sub{margin:0 0 6px}
  .top>.cta{display:none}.cta .b{font-size:23px;padding:24px 70px;border-radius:22px}.hr h1{font-size:clamp(46px,5.2vw,76px)!important;line-height:1.02}.hr .sub{font-size:clamp(18px,1.9vw,26px)!important;line-height:1.45}.hr .eb{font-size:14px}.hr .brand{font-size:26px;padding:10px 24px}.hr .brand{margin:0 0 14px}
@@ -54,10 +54,10 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,5
 .sub{color:var(--mu);font-size:clamp(15px,2vw,19px);max-width:640px;margin:0 auto}
 @keyframes up{from{opacity:0;transform:translateY(34px) scale(.97)}}
 .fan{position:relative;width:min(640px,100%);height:clamp(160px,46vw,330px);margin:0 auto 10px}
-.fan img{position:absolute;bottom:0;width:25%;border-radius:8px;box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);opacity:0;animation:fin .9s cubic-bezier(.2,.8,.2,1) forwards,fb 7s ease-in-out infinite}
-.fan .f1{left:0;transform:rotate(-10deg) translateY(10px);animation-delay:.1s,1.2s}.fan .f2{left:18.75%;transform:rotate(-5deg) translateY(2px);animation-delay:.25s,1.5s}
-.fan .f3{left:37.5%;animation-delay:.4s,1.8s;z-index:2}.fan .f4{left:56.25%;transform:rotate(5deg) translateY(2px);animation-delay:.55s,2.1s}
-.fan .f5{left:75%;transform:rotate(10deg) translateY(10px);animation-delay:.7s,2.4s}
+.fan img{position:absolute;bottom:0;width:21.5%;border-radius:8px;box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);opacity:0;animation:fin .9s cubic-bezier(.2,.8,.2,1) forwards,fb 7s ease-in-out infinite}
+.fan .f1{left:0;transform:rotate(-8deg) translateY(10px);animation-delay:.1s,1.2s}.fan .f2{left:19.6%;transform:rotate(-4deg) translateY(2px);animation-delay:.25s,1.5s}
+.fan .f3{left:39.2%;animation-delay:.4s,1.8s}.fan .f4{left:58.8%;transform:rotate(4deg) translateY(2px);animation-delay:.55s,2.1s}
+.fan .f5{left:78.5%;transform:rotate(8deg) translateY(10px);animation-delay:.7s,2.4s}
 @keyframes fin{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}@keyframes fb{50%{translate:0 -8px}}
 .cta{margin-top:26px!important}
 /* numeros */
