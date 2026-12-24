@@ -175,7 +175,7 @@ const FB={db:"https://pulsart-45f7c-default-rtdb.firebaseio.com",key:"AIzaSyBqKF
 const FBR={tok:null,ref:null,exp:0,uid:null},TS={".sv":"timestamp"};
 /* campos editáveis */
 const TXT=[["h1a","Título (parte branca)"],["h1b","Título (parte rosa)"],["sub","Frase abaixo do título",1],["on_t","Aulas online — título"],["on_p","Aulas online — texto",1],["cur_t","Cursos — título"],["c1","Curso 1"],["c2","Curso 2"],["c3","Curso 3"],["c4","Curso 4"],["mat_t","Materiais — título"],["m1_t","Material 1 — nome"],["m1_d","Material 1 — descrição",1],["m2_t","Material 2 — nome"],["m2_d","Material 2 — descrição",1],["vd_t","Vídeo — título"],["sob_t","Sobre — título"],["sob_p","Sobre — texto",1],["ct_t","Contato — título"],["ct_p","Contato — texto",1],["preco","Página do método: preço no botão (ex.: R$ 47). Vazio = não mostra"]];
-const LNK=[["wa","Link do WhatsApp"],["ig","Link do Instagram"],["m1","Botão do material 1"],["m2","Botão do material 2"],["kiwify","Página do método: link de compra (Kiwify)"],["vsl","Página do método: vídeo (YouTube, Vimeo ou .mp4)"]];
+const LNK=[["wa","Link do WhatsApp"],["ig","Link do Instagram"],["m1","Botão do material 1"],["m2","Botão do material 2"],["kiwify","Página do método: link de compra (Kiwify)"]];
 const IMG=[["aula","Foto da aula online"],["sala","Foto em sala de aula"],["capa1","Capa do material 1"],["capa2","Capa do material 2"]];
 /* ---- firebase ---- */
 const EM=()=>PAGE.art+"@"+FB.dom;
@@ -245,9 +245,9 @@ $("#v-app").addEventListener("change",async e=>{if(e.target.type!=="file")return
 $("#v-app").addEventListener("click",async e=>{const b=e.target.closest(".s");if(!b)return;const bx=b.closest(".box"),k=bx.dataset.k,er=$(".er",bx),ok=$(".ok",bx);er.textContent="";ok.textContent="";
  let v;if(k[0]==="i"){v=novaImg[k];if(!v)return}else{const i=$("input,textarea",bx);v=i.value.trim();
   if(k[0]==="l"&&v&&!/^https?:\/\//i.test(v)){er.textContent="O link precisa começar com https://";return}
-  if(!v&&!["l_video","l_vsl","t_preco"].includes(k)){er.textContent="Não deixe em branco.";return}if(v.length>2000){er.textContent="Muito longo.";return}}
+  if(!v&&!["l_video","t_preco"].includes(k)){er.textContent="Não deixe em branco.";return}if(v.length>2000){er.textContent="Muito longo.";return}}
  b.disabled=true;
- try{if(!v&&["l_video","l_vsl","t_preco"].includes(k)){await dbPut("midia/"+PAGE.art+"/"+k,null);delete VAL[k];if(k==="l_video")video("")}
+ try{if(!v&&["l_video","t_preco"].includes(k)){await dbPut("midia/"+PAGE.art+"/"+k,null);delete VAL[k];if(k==="l_video")video("")}
   else{await dbPut("midia/"+PAGE.art+"/"+k,{v:v,ts:TS});aplicar(k,v)}
   ok.textContent="✓ Salvo no site";b.disabled=k[0]==="i";if(k[0]==="i")delete novaImg[k]}
  catch(x){er.textContent=x.status===401||x.status===403?"Não foi possível salvar (sua sessão pode ter expirado). Feche e entre de novo.":"Erro ao salvar. Verifique a internet.";b.disabled=false}});

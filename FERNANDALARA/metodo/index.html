@@ -44,6 +44,13 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,5
 .small{color:var(--mu);font-size:13px}
 .sub{color:var(--mu);font-size:clamp(15px,2vw,19px);max-width:640px;margin:0 auto}
 @keyframes up{from{opacity:0;transform:translateY(34px) scale(.97)}}
+.fan{position:relative;width:min(640px,100%);height:clamp(190px,40vw,330px);margin:30px auto 6px}
+.fan img{position:absolute;bottom:0;width:25%;border-radius:8px;box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);opacity:0;animation:fin .9s cubic-bezier(.2,.8,.2,1) forwards,fb 7s ease-in-out infinite}
+.fan .f1{left:0;transform:rotate(-10deg) translateY(10px);animation-delay:.1s,1.2s}.fan .f2{left:18.75%;transform:rotate(-5deg) translateY(2px);animation-delay:.25s,1.5s}
+.fan .f3{left:37.5%;animation-delay:.4s,1.8s;z-index:2}.fan .f4{left:56.25%;transform:rotate(5deg) translateY(2px);animation-delay:.55s,2.1s}
+.fan .f5{left:75%;transform:rotate(10deg) translateY(10px);animation-delay:.7s,2.4s}
+@keyframes fin{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}@keyframes fb{50%{translate:0 -8px}}
+.cta{margin-top:26px!important}
 /* numeros */
 .nums{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:34px auto 0;max-width:860px}
 @media(min-width:700px){.nums{grid-template-columns:repeat(4,1fr)}}
@@ -87,8 +94,8 @@ footer{padding:26px 18px 100px;text-align:center;color:var(--mu);font-size:13px}
  <span class="brand">Método Prof.ª Fê Lara</span>
  <p class="eb">Para quem estuda para concursos</p>
  <h1>Português e redação para concursos, <em>sem complicação</em></h1>
- <p class="sub">Assista ao vídeo e veja como o método funciona.</p>
- <div class="vsl glass"><div class="vv" id="vv"><div class="ph"><div><div class="pl"></div><p>O vídeo aparece aqui</p></div></div></div></div>
+ <p class="sub">4 e-books em PDF, 1 capítulo bônus, 82 questões com gabarito comentado e 5 modelos de redação comentados.</p>
+ <div class="fan" aria-label="Os 4 e-books e o bônus"><img class="f1" src="e1.webp" alt=""><img class="f2" src="e2.webp" alt=""><img class="f3" src="e3.webp" alt=""><img class="f4" src="e4.webp" alt=""><img class="f5" src="bn.webp" alt=""></div>
  <div class="cta"><a class="b" id="buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span id="pr"></span></a><span class="small">Pagamento seguro pela Kiwify</span></div>
  <div class="nums">
   <div class="nm glass"><b data-n="4">4</b><span>e-books em PDF</span></div>
@@ -129,13 +136,8 @@ footer{padding:26px 18px 100px;text-align:center;color:var(--mu);font-size:13px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const DB="https://pulsart-45f7c-default-rtdb.firebaseio.com/midia/fernandalara/";
 const rd=k=>fetch(DB+k+"/v.json").then(r=>r.ok?r.json():null).catch(()=>null);
-function embed(u){u=(u||"").trim();if(!u)return"";let m=/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/.exec(u);
- if(m)return'<iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>';
- m=/vimeo\.com\/(?:video\/)?(\d+)/.exec(u);if(m)return'<iframe src="https://player.vimeo.com/video/'+m[1]+'" allow="autoplay;fullscreen;picture-in-picture" allowfullscreen></iframe>';
- if(/\.(mp4|webm|mov)(\?|$)/i.test(u))return'<video src="'+u.replace(/"/g,"")+'" controls playsinline preload="metadata"></video>';return""}
-(async()=>{const[k,v,p]=await Promise.all([rd("l_kiwify"),rd("l_vsl"),rd("t_preco")]);
+(async()=>{const[k,p]=await Promise.all([rd("l_kiwify"),rd("t_preco")]);
  if(typeof k==="string"&&/^https?:\/\//.test(k)){$$("a.b").forEach(a=>a.href=k)}
- const e=typeof v==="string"?embed(v):"";if(e)$("#vv").innerHTML=e;
  if(typeof p==="string"&&p.trim()){$$("#pr,.pr").forEach(s=>s.textContent=" · "+p.trim().slice(0,30))}})();
 /* revelar + contar */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});$$(".rv").forEach(e=>io.observe(e));
