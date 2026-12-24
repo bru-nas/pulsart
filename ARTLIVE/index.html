@@ -763,7 +763,7 @@ body:has(.subpg){min-height:100svh;display:flex;flex-direction:column}body:has(.
 footer.ftm span,footer.ftm .pul{font:400 clamp(14px,1.05vw,17px)/1.4 'Playfair Display',Georgia,serif!important;letter-spacing:.03em!important;text-transform:none!important;color:rgba(246,236,214,.86)!important}footer.ftm a{color:#ecd29c!important;font-style:italic;text-decoration:none!important;border-bottom:1px solid rgba(236,210,156,.5)}footer.ftm img{height:38px!important}
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision}
 .eb2{font-size:12px!important;font-weight:500!important;letter-spacing:.26em!important}
-.stats .glass span,.glass span{font-size:11.5px!important;letter-spacing:.14em!important}
+.stats .glass span{font-size:10.5px!important;letter-spacing:.1em!important;line-height:1.4;text-wrap:balance}
 .lb,.lbl{font-size:max(1em,11.5px)}
 .pill,.pill.rim{font-size:12px!important;font-weight:500!important}
 .menu .ml,.ml{font-size:11px!important}
@@ -776,6 +776,12 @@ h1 em,h2 em,h3 em,.sub em,.lead em,em{font-weight:500!important}
 @keyframes dshine3{0%{background-position:-70% 0,0 0}100%{background-position:170% 0,0 0}}
 .eb2:before,.fm2 .glass i:after,.why3 .glass i:after{height:2px!important;opacity:1!important;box-shadow:none!important;background-color:transparent!important;background-image:linear-gradient(90deg,rgba(255,250,235,0) 0,rgba(255,250,235,.95) 50%,rgba(255,250,235,0) 100%),linear-gradient(90deg,rgba(226,196,140,.5),rgba(226,196,140,.5))!important;background-size:42% 100%,100% 100%!important;background-repeat:no-repeat,no-repeat!important;animation:dshine3 3.2s ease-in-out infinite!important}
 html.gt #gate[hidden]{display:flex!important}
+.stats .glass{justify-content:flex-start;padding:24px 8px 22px!important;min-height:136px}
+.stats b{display:block;height:1em;line-height:1!important}
+@media(max-width:899px){.stats .glass span{font-size:12.5px!important;letter-spacing:.05em!important}.stats .glass{padding-left:4px!important;padding-right:4px!important}}
+@media(min-width:900px){.stats .glass span{font-size:13.5px!important;letter-spacing:.09em!important}}
+@media(max-width:899px){.stats .glass span{font-family:'Playfair Display',Georgia,serif!important;text-transform:none!important;font-size:15px!important;letter-spacing:.01em!important;font-weight:400!important;line-height:1.3!important;color:#f1e9d6!important}}
+@media(min-width:900px){.stats .glass span{font-family:'Playfair Display',Georgia,serif!important;text-transform:none!important;font-size:16.5px!important;letter-spacing:.01em!important;font-weight:400!important;line-height:1.3!important;color:#f1e9d6!important}}
 </style></head><body id="top">
 <div class="scene">
 <div class="bgp"><i class="ph"></i></div>
