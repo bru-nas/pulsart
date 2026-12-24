@@ -315,6 +315,10 @@ footer{background:#14140f!important}
 .vf .sh{margin-bottom:clamp(26px,3.4vw,44px)}.vf .fm2 .glass{padding-top:38px}.vf .fm2 .glass i{position:absolute;top:14px;left:18px;margin:0}
 .vbg .sh.in,.vbg .sh{padding:0!important;max-width:none!important;margin-left:0!important;margin-right:0!important}.vf .fm2 .glass,.vf .fm2 .glass.in{padding:38px 18px 20px!important;max-width:none;margin:0}
 @media(min-width:900px){.band.m{background-attachment:scroll,fixed}}
+
+/* ambiente */
+.amb{position:fixed;left:clamp(14px,2vw,26px);bottom:clamp(14px,2vw,26px);z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,240,205,.5);background:rgba(20,20,15,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f6e6bd;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.amb svg{width:20px}.amb .x{opacity:0}.amb.off .x{opacity:1}.amb.off{color:rgba(246,230,189,.6)}
 </style></head><body id="top">
 <div class="scene">
 <div class="bgp"><i class="ph"></i></div>
@@ -445,6 +449,8 @@ footer{background:#14140f!important}
 
 </div>
 
+<button type="button" id="amb" class="amb" aria-label="Música ambiente" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="x" d="M3 3l18 18"/></svg></button>
+<audio id="ambau" src="ambiente.mp3" loop preload="auto"></audio>
 <footer class="ft">
  <div class="ftin">
   <img class="flogo" src="logo.png" alt="Artlive · Musical Experiences for Exclusive Weddings">
@@ -489,5 +495,23 @@ if("IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(e=>{i
 
 (function(){const v=[...document.querySelectorAll("video.bgv")];if(!v.length)return;const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;if(rm||!("IntersectionObserver"in window))return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{const x=e.target;if(e.isIntersecting){x.preload="auto";const p=x.play();p&&p.catch(()=>{})}else x.pause()}),{threshold:.15});v.forEach(x=>io.observe(x))})();
+
+(function(){const a=document.getElementById("ambau"),b=document.getElementById("amb");if(!a||!b)return;
+const VOL=.2;let want=true,duck=false,fade;
+try{if(localStorage.getItem("artlive-mute")==="1")want=false}catch(e){}
+const ui=()=>{const on=want&&!duck&&!a.paused;b.classList.toggle("off",!want);b.setAttribute("aria-pressed",want?"true":"false")};
+const fadeTo=(v,done)=>{clearInterval(fade);fade=setInterval(()=>{const d=v-a.volume;if(Math.abs(d)<.02){a.volume=v;clearInterval(fade);done&&done()}else a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*.02))},70)};
+const start=()=>{if(!want||duck)return;a.volume=0;const p=a.play();p&&p.then(()=>{if(want&&!duck)fadeTo(VOL);else a.pause();ui()}).catch(()=>{});};
+const stop=()=>{fadeTo(0,()=>a.pause())};
+const first=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("#amb"))return;["pointerdown","touchend","keydown","click"].forEach(t=>removeEventListener(t,first,true));start()};
+["pointerdown","touchend","keydown","click"].forEach(t=>addEventListener(t,first,true));
+start();
+b.addEventListener("click",e=>{e.stopPropagation();want=!want;try{localStorage.setItem("artlive-mute",want?"0":"1")}catch(_){}
+ if(want){start()}else stop();ui()});
+const v=document.getElementById("fvid");
+if(v){v.addEventListener("play",()=>{if(!v.muted){duck=true;stop()}});
+ const back=()=>{duck=false;start()};v.addEventListener("pause",back);v.addEventListener("ended",back)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)a.pause();else if(want&&!duck)start()});
+ui()})();
 </script>
 </body></html>
