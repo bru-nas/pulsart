@@ -467,6 +467,8 @@ html.io .vf:not(.show) .fm2 .fmc{opacity:0;transform:translateY(28px)}
 .vf.show .fm2 .fmc:nth-child(4){transition-delay:4.2s}
 .vf.show .fm2 .fmc:nth-child(5){transition-delay:5.0s}
 .vf.show .fm2 .fmc:nth-child(6){transition-delay:5.8s}
+@media(min-width:900px){.qa:after{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 64%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 64%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important}}
+@media(min-width:900px){.qa:after{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 48%,#000 52%,rgba(0,0,0,.55) 72%,transparent 100%)!important;mask-image:radial-gradient(ellipse 50% 50% at 50% 48%,#000 52%,rgba(0,0,0,.55) 72%,transparent 100%)!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}}
 </style></head><body id="top">
 <div class="scene">
 <div class="bgp"><i class="ph"></i></div>
@@ -638,7 +640,7 @@ if("IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(e=>{i
 
 
 (function(){const a=document.getElementById("ambau"),b=document.getElementById("amb");if(!a||!b)return;
-const VOL=.1;try{const t0=parseFloat(sessionStorage.getItem("artlive-t")||"0");if(t0>0){const st=()=>{try{a.currentTime=t0}catch(_){}};a.readyState>0?st():a.addEventListener("loadedmetadata",st,{once:true})}}catch(_){}addEventListener("pagehide",()=>{try{sessionStorage.setItem("artlive-t",a.currentTime)}catch(_){}});const gate=document.getElementById("gate");let want=true,duck=false,fade;
+const VOL=.05;try{const t0=parseFloat(sessionStorage.getItem("artlive-t")||"0");if(t0>0){const st=()=>{try{a.currentTime=t0}catch(_){}};a.readyState>0?st():a.addEventListener("loadedmetadata",st,{once:true})}}catch(_){}addEventListener("pagehide",()=>{try{sessionStorage.setItem("artlive-t",a.currentTime)}catch(_){}});const gate=document.getElementById("gate");let want=true,duck=false,fade;
 try{if(localStorage.getItem("artlive-mute")==="1")want=false}catch(e){}
 const ui=()=>{const on=want&&!duck&&!a.paused;b.classList.toggle("off",!want);b.setAttribute("aria-pressed",want?"true":"false")};
 const fadeTo=(v,done)=>{clearInterval(fade);fade=setInterval(()=>{const d=v-a.volume;if(Math.abs(d)<.02){a.volume=v;clearInterval(fade);done&&done()}else a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*.02))},70)};
@@ -657,8 +659,8 @@ const f=n=>{const t=n-T0;x.clearRect(0,0,cw,ch);let live=0;for(const p of P){con
  if(u<.8&&(p.tw|0)%5===0){x.globalAlpha=al*.5;x.fillRect(px-z*1.5,py+z*.4,z*4,z*.25);x.fillRect(px+z*.4,py-z*1.5,z*.25,z*4)}}x.globalAlpha=1;if(live&&t<L+700)requestAnimationFrame(f)};requestAnimationFrame(f);return 1};
 const enter=()=>{if(!gate||gate.classList.contains("out"))return;gate.classList.add("go");const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;if(!rm)try{dissolve()}catch(_){}want=true;try{localStorage.setItem("artlive-mute","0");sessionStorage.setItem("artlive-in","1")}catch(_){}start();ui();scrollTo(0,0);setTimeout(()=>{gate.classList.add("out");document.documentElement.classList.remove("lk")},rm?0:700);setTimeout(()=>gate.remove(),3200)};
 if(gate)gate.addEventListener("click",enter);
-if(want){a.volume=0;let done=false;const t=setTimeout(()=>{if(!done&&a.paused)showGate()},1400);const p=a.play();
- if(p&&p.then)p.then(()=>{done=true;clearTimeout(t);fadeTo(VOL);ui()}).catch(()=>{done=true;clearTimeout(t);showGate()});else{done=true;clearTimeout(t)}}
+if(want){a.volume=0;let done=false;const t=0;const p=a.play();
+ if(p&&p.then)p.then(()=>{done=true;fadeTo(VOL);ui()}).catch(()=>{done=true;showGate()});else{done=true}}
 b.addEventListener("click",e=>{e.stopPropagation();want=!want;try{localStorage.setItem("artlive-mute",want?"0":"1")}catch(_){}
  if(want){start()}else stop();ui()});
 const v=document.getElementById("fvid");
