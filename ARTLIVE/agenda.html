@@ -572,6 +572,11 @@ a.igp .igl i{font-style:normal;color:#c8a066}
 .ft .ftr .fl3{margin-top:34px;width:100%;justify-content:flex-start}
 @media(max-width:760px){.ft .ftin.ft4{grid-template-columns:1fr;gap:34px}.ft .ftl .soc .igp{width:100%!important}}
 .ft .soc .igp{padding-bottom:16px!important}
+
+.fm2 .glass{font-size:clamp(22px,2.5vw,31px)!important;line-height:1.22!important;font-weight:400!important;letter-spacing:.005em!important;padding:52px 20px 24px!important;min-height:150px!important}
+.fm2 .glass i{font-size:16px!important;top:18px!important;left:20px!important}
+@media(max-width:700px){.fm2 .glass{font-size:21px!important;padding:50px 16px 20px!important;min-height:146px!important}.fm2 .glass i{left:16px!important}}
+@media(min-width:900px){.fm2 .glass{min-height:176px!important}}
 </style></head><body id="top">
 <div class="scene subpg">
 <header>
@@ -679,7 +684,7 @@ const c=()=>{lb.hidden=true;im.removeAttribute("src")};lb.addEventListener("clic
 
 (function(){const f=document.getElementById("formatos");if(!f||!f.classList.contains("vf"))return;
 if(!("IntersectionObserver"in window)){f.classList.add("show");return}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.3){f.classList.add("show");io.disconnect()}}),{threshold:[.3,.5]});io.observe(f);setTimeout(()=>{if(!f.classList.contains("show")&&f.getBoundingClientRect().top<innerHeight*.5)f.classList.add("show")},4000)})();
+const g=f.querySelector(".fm2")||f;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){f.classList.add("show");io.disconnect()}}),{threshold:0,rootMargin:"0px 0px -18% 0px"});io.observe(g);setTimeout(()=>{if(!f.classList.contains("show")){const r=g.getBoundingClientRect();if(r.top<innerHeight*.82&&r.bottom>0)f.classList.add("show")}},4000)})();
 
 (function(){const mid=()=>{if(innerWidth>=900)return;document.querySelectorAll(".cards,.cards2:not(.vids)").forEach(el=>{if(el.dataset.u)return;const c=el.children[1];if(!c)return;el.style.scrollBehavior="auto";el.scrollLeft=c.offsetLeft-(el.clientWidth-c.offsetWidth)/2})};
 document.querySelectorAll(".cards,.cards2").forEach(el=>["touchstart","pointerdown","wheel"].forEach(t=>el.addEventListener(t,()=>{el.dataset.u=1},{passive:true,once:true})));addEventListener("load",mid);mid();setTimeout(mid,400)})();
