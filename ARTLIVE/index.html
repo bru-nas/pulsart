@@ -337,6 +337,28 @@ html.lk{overflow:hidden}
 @keyframes gpulse{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 @media(prefers-reduced-motion:reduce){.gbtn i{animation:none}}
 .gate .gtx{text-wrap:balance}.gate .gtx em{white-space:nowrap}
+
+/* identidade v11 */
+.scene{background:
+ radial-gradient(ellipse 60% 520px at 92% 14%,rgba(200,160,102,.13),transparent 70%),
+ radial-gradient(ellipse 55% 620px at 4% 38%,rgba(14,60,61,.32),transparent 70%),
+ radial-gradient(ellipse 60% 560px at 96% 62%,rgba(200,160,102,.11),transparent 70%),
+ radial-gradient(ellipse 55% 600px at 2% 86%,rgba(14,60,61,.28),transparent 70%),
+ #171713!important}
+.scene:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>")}
+.orn{display:flex;align-items:center;justify-content:center;gap:18px;padding:clamp(34px,5vw,64px) 0 0;position:relative;z-index:3}
+.orn i{width:min(26vw,220px);height:1px;background:linear-gradient(90deg,transparent,rgba(226,184,122,.7))}
+.orn i:last-child{transform:scaleX(-1)}
+.orn img{width:30px;height:30px;object-fit:contain;opacity:.95;filter:drop-shadow(0 0 10px rgba(226,184,122,.45))}
+.bk{position:relative}
+.bk:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:100vw;margin-left:-50vw;z-index:-1;pointer-events:none;opacity:.11;background-position:50% 40%;background-size:cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+.bk1:before{background-image:url(casal-blur.jpg)}
+.bk2:before{background-image:url(piano-luz.jpg)}
+#italia{position:relative}
+#italia:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(200,160,102,.12),transparent 70%)}
+.qa{background:transparent!important}.qa:before{display:none!important}
+#carreira{padding-top:clamp(36px,4vw,56px)!important}
+.ov,.ov.on{background:rgba(18,18,14,.34)!important;background-image:none!important;backdrop-filter:blur(14px) saturate(1.1)!important;-webkit-backdrop-filter:blur(14px) saturate(1.1)!important}
 </style></head><body id="top">
 <div class="scene">
 <div class="bgp"><i class="ph"></i></div>
@@ -396,7 +418,8 @@ html.lk{overflow:hidden}
  </div>
 </section>
 
-<div class="wrap w2">
+<div class="orn" aria-hidden="true"><i></i><img src="a-mark.png" alt=""><i></i></div>
+<div class="wrap w2 bk bk1">
  <section class="sec" id="multi">
   <div class="sh rv"><div class="eb2">Multi-instrumentista</div><h2>Um artista, <em>muitos instrumentos.</em></h2></div>
   <div class="cards2">
@@ -408,6 +431,7 @@ html.lk{overflow:hidden}
 </div>
 
 
+<div class="orn" aria-hidden="true"><i></i><img src="a-mark.png" alt=""><i></i></div>
 <section class="fb" id="italia">
  <div class="in">
   <div class="wrap w2">
@@ -454,7 +478,8 @@ html.lk{overflow:hidden}
 </section>
 
 
-<div class="wrap w2">
+<div class="orn" aria-hidden="true"><i></i><img src="a-mark.png" alt=""><i></i></div>
+<div class="wrap w2 bk bk2">
  <section class="sec" id="italiamov">
   <div class="sh rv"><div class="eb2">Carreira internacional</div><h2>Itália, <em>em movimento.</em></h2></div>
   <div class="cards2 vids two">
@@ -549,5 +574,14 @@ if(v){v.addEventListener("play",()=>{if(!v.muted){duck=true;stop()}});
  const back=()=>{duck=false;start()};v.addEventListener("pause",back);v.addEventListener("ended",back)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)a.pause();else if(want&&!duck)start()});
 ui()})();
+
+(function(){const vs=[...document.querySelectorAll("video.bgv,video.ph")];if(!vs.length)return;
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;if(rm)return;
+vs.forEach(x=>{x.muted=true;x.defaultMuted=true;x.setAttribute("muted","");x.setAttribute("playsinline","");x.preload="auto"});
+const go=x=>{if(x.dataset.vis==="1"&&x.paused){const p=x.play();p&&p.catch(()=>{})}};
+if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.dataset.vis=e.isIntersecting?"1":"0";if(e.isIntersecting)go(e.target)}),{threshold:.1});vs.forEach(x=>io.observe(x))}
+vs.forEach(x=>{["loadeddata","canplay","stalled","suspend"].forEach(t=>x.addEventListener(t,()=>go(x)))});
+const retry=()=>vs.forEach(go);["touchstart","touchend","pointerdown","click","scroll","keydown"].forEach(t=>addEventListener(t,retry,{passive:true}));
+document.addEventListener("visibilitychange",retry);setInterval(retry,2500)})();
 </script>
 </body></html>
