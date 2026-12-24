@@ -90,11 +90,7 @@ summary{font-weight:600;font-size:16.5px;list-style:none;display:flex;justify-co
 summary:after{content:"+";color:var(--ac);font-size:22px;line-height:1}details[open] summary:after{content:"–"}
 details p{margin:10px 0 0;color:var(--mu)}
 .fin{padding:44px 22px;text-align:center}
-footer{padding:26px 18px 100px;text-align:center;color:var(--mu);font-size:13px}footer a{color:var(--ac);text-decoration:none}
-/* barra fixa no celular */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(26,6,19,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--gb);transform:translateY(110%);transition:transform .4s}
-.bar.on{transform:none}.bar .b{display:block;text-align:center;padding:15px;animation:none}
-@media(min-width:900px){.bar{display:none}footer{padding-bottom:40px}}
+footer{padding:26px 18px 40px;text-align:center;color:var(--mu);font-size:13px}footer a{color:var(--ac);text-decoration:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style></head><body>
 <div class="fx"><i class="a"></i><i class="b"></i><i class="c"></i></div>
@@ -140,7 +136,6 @@ footer{padding:26px 18px 100px;text-align:center;color:var(--mu);font-size:13px}
 <section><div class="wrap"><div class="fin glass rv"><h2>Comece a estudar do jeito certo</h2><p class="lead" style="margin-bottom:22px">Português e redação para concursos, sem complicação.</p><a class="b buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span class="pr"></span></a></div></div></section>
 </main>
 <footer>© Prof.ª Fernanda Lara · Pagamento processado pela Kiwify · Site feito pela <a href="https://pulsart.com.br" target="_blank" rel="noopener">PULSART</a></footer>
-<div class="bar" id="bar"><a class="b buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span class="pr"></span></a></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -152,7 +147,5 @@ const rd=k=>fetch(DB+k+"/v.json").then(r=>r.ok?r.json():null).catch(()=>null);
 /* revelar + contar */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});$$(".rv").forEach(e=>io.observe(e));
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,n=+el.dataset.n,pf=el.dataset.p||"",t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200),x=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=pf+x;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});$$("[data-n]").forEach(e=>co.observe(e));
-/* barra fixa aparece depois do primeiro botão */
-const bo=new IntersectionObserver(es=>es.forEach(e=>$("#bar").classList.toggle("on",!e.isIntersecting&&e.boundingClientRect.top<0)),{threshold:0});bo.observe($("#buy"));
 </script>
 </body></html>
