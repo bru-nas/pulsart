@@ -620,6 +620,28 @@ header .menu.open:after{transform:rotate(-45deg)!important}
 .ov .x{display:none!important}
 .ov .ovp>a,.ov .ovp .ovc,.ov .ovp .ovs{width:min(100%,520px)!important;align-self:center;box-sizing:border-box}
 @media(min-width:701px){header .hr{margin-right:128px}}
+
+.amb,.amb:hover,.amb:active{width:40px!important;height:40px!important;border-radius:50%!important;padding:0!important;display:grid!important;place-items:center;gap:0!important;border:1px solid rgba(255,240,205,.45);background:rgba(20,20,15,.5);box-shadow:0 6px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,240,205,.18);-webkit-tap-highlight-color:transparent}
+.amb:after,.amb.off:after{content:none!important;display:none!important}
+.amb svg{width:19px!important;height:19px;overflow:visible}
+.amb .w1,.amb .w2{transition:opacity .35s ease}
+.amb .x{opacity:0;transition:opacity .35s ease}
+.amb.off .w1,.amb.off .w2{opacity:0}
+.amb.off .x{opacity:1}
+.amb.off{color:rgba(246,230,189,.7)}
+
+/* foto da noiva completa */
+.bgp{top:0!important;bottom:auto!important;height:max(100svh,720px)!important;max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:hidden}
+.bgp:before{display:block!important;content:"";position:absolute;inset:-60px;background:url(hero-full.jpg) 50% 45%/cover no-repeat;filter:blur(36px) brightness(.34) saturate(1.05)}
+.bgp .ph{top:auto!important;bottom:110px!important;left:0!important;right:0!important;height:150vw!important;width:auto!important;background:url(hero-full.jpg) 50% 100%/100% 100% no-repeat!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 94%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 94%,transparent 100%)!important}
+.bgp:after{background:linear-gradient(180deg,rgba(22,22,17,.55) 0,rgba(22,22,17,.12) 30%,rgba(22,22,17,0) 55%,rgba(22,22,17,0) 86%,rgba(22,22,17,.9) 100%)!important}
+.hero:after{height:90px!important;background:linear-gradient(180deg,rgba(23,23,19,0),#171713)!important}
+@media(min-width:900px){
+.bgp .ph{top:0!important;bottom:0!important;left:auto!important;right:5vw!important;height:100%!important;width:min(52vw,calc(max(100svh,720px)*.667))!important;background:url(hero-full.jpg) 50% 100%/100% 100% no-repeat!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)!important}
+.bgp:after{background:linear-gradient(90deg,rgba(22,22,17,.7) 0,rgba(22,22,17,.2) 38%,rgba(22,22,17,0) 60%),linear-gradient(180deg,rgba(22,22,17,.35) 0,rgba(22,22,17,0) 20%,rgba(22,22,17,0) 78%,rgba(22,22,17,.9) 100%)!important}
+}
+@media(max-width:899px){.hero .c2{position:relative;top:86px}}
+@media(max-width:899px){.amb{left:auto!important;right:14px!important}}
 </style></head><body id="top">
 <div class="scene subpg">
 <header>
@@ -643,7 +665,7 @@ header .menu.open:after{transform:rotate(-45deg)!important}
  <div class="gstage"><img class="ga" id="ga" src="a-grande.png" alt="Artlive"><canvas id="gc"></canvas></div>
   <p class="gsm">Sinta a experiência</p>
 </div>
-<button type="button" id="amb" class="amb" aria-label="Música ambiente" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="x" d="M3 3l18 18"/></svg></button>
+<button type="button" id="amb" class="amb" aria-label="Música ambiente" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.6h3.1L12 5.6v12.8l-4.9-4H4z"/><path class="w1" d="M15.2 9.3a3.8 3.8 0 0 1 0 5.4"/><path class="w2" d="M17.9 6.7a7.5 7.5 0 0 1 0 10.6"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <audio id="ambau" src="ambiente.mp3" loop preload="auto"></audio>
 <footer class="ft">
  <div class="ftin ft4">
@@ -695,9 +717,12 @@ if("IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(e=>{i
 const VOL=.05;try{const t0=parseFloat(sessionStorage.getItem("artlive-t")||"0");if(t0>0){const st=()=>{try{a.currentTime=t0}catch(_){}};a.readyState>0?st():a.addEventListener("loadedmetadata",st,{once:true})}}catch(_){}addEventListener("pagehide",()=>{try{sessionStorage.setItem("artlive-t",a.currentTime)}catch(_){}});const gate=document.getElementById("gate");let want=true,duck=false,fade;
 try{if(localStorage.getItem("artlive-mute")==="1")want=false}catch(e){}
 const ui=()=>{const on=want&&!duck&&!a.paused;b.classList.toggle("off",!want);b.setAttribute("aria-pressed",want?"true":"false")};
-const fadeTo=(v,done)=>{clearInterval(fade);fade=setInterval(()=>{const d=v-a.volume;if(Math.abs(d)<.02){a.volume=v;clearInterval(fade);done&&done()}else a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*.02))},70)};
-const start=()=>{if(!want||duck)return;a.volume=0;const p=a.play();p&&p.then(()=>{if(want&&!duck)fadeTo(VOL);else a.pause();ui()}).catch(()=>{});};
-const stop=()=>{fadeTo(0,()=>a.pause())};
+let cur=0,ctx=null,gn=null;const volOK=(()=>{try{const o=a.volume;a.volume=.5;const r=Math.abs(a.volume-.5)<.01;a.volume=o;return r}catch(_){return false}})();
+const wa=()=>{if(volOK||ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;ctx=new C();const sr=ctx.createMediaElementSource(a);gn=ctx.createGain();gn.gain.value=cur;sr.connect(gn);gn.connect(ctx.destination)}catch(_){ctx=null}};
+const setVol=v=>{cur=v;if(volOK)a.volume=v;else if(gn)gn.gain.value=v};
+const fadeTo=(v,ms,done)=>{clearInterval(fade);const v0=cur,t0=performance.now();fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms),e=k*k*(3-2*k);setVol(v0+(v-v0)*e);if(k>=1){clearInterval(fade);done&&done()}},40)};
+const start=()=>{if(!want||duck)return;wa();try{ctx&&ctx.resume&&ctx.resume()}catch(_){}setVol(0);const p=a.play();p&&p.then(()=>{if(want&&!duck)fadeTo(VOL,7000);else a.pause();ui()}).catch(()=>{});};
+const stop=()=>{fadeTo(0,450,()=>a.pause())};
 const first=e=>{if(gate&&!gate.hidden)return;if(e&&e.target&&e.target.closest&&e.target.closest("#amb"))return;["pointerdown","touchend","keydown","click"].forEach(t=>removeEventListener(t,first,true));start()};
 ["pointerdown","touchend","keydown","click"].forEach(t=>addEventListener(t,first,true));
 const showGate=()=>{let seen=0;try{seen=sessionStorage.getItem("artlive-in")}catch(_){}if(!gate||!want||seen)return;gate.hidden=false;document.documentElement.classList.add("lk")};
@@ -711,8 +736,8 @@ const f=n=>{const t=n-T0;x.clearRect(0,0,cw,ch);let live=0;for(const p of P){con
  if(u<.8&&(p.tw|0)%5===0){x.globalAlpha=al*.5;x.fillRect(px-z*1.5,py+z*.4,z*4,z*.25);x.fillRect(px+z*.4,py-z*1.5,z*.25,z*4)}}x.globalAlpha=1;if(live&&t<L+700)requestAnimationFrame(f)};requestAnimationFrame(f);return 1};
 const enter=()=>{if(!gate||gate.classList.contains("out"))return;gate.classList.add("go");const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;if(!rm)try{dissolve()}catch(_){}want=true;try{localStorage.setItem("artlive-mute","0");sessionStorage.setItem("artlive-in","1")}catch(_){}start();ui();scrollTo(0,0);setTimeout(()=>{gate.classList.add("out");document.documentElement.classList.remove("lk")},rm?0:700);setTimeout(()=>gate.remove(),3200)};
 if(gate)gate.addEventListener("click",enter);
-if(want){a.volume=0;let done=false;const t=0;const p=a.play();
- if(p&&p.then)p.then(()=>{done=true;fadeTo(VOL);ui()}).catch(()=>{done=true;showGate()});else{done=true}}
+if(want){if(!volOK){showGate()}else{setVol(0);let done=false;const p=a.play();
+ if(p&&p.then)p.then(()=>{done=true;fadeTo(VOL,7000);ui()}).catch(()=>{done=true;showGate()});else{done=true}}}
 b.addEventListener("click",e=>{e.stopPropagation();want=!want;try{localStorage.setItem("artlive-mute",want?"0":"1")}catch(_){}
  if(want){start()}else stop();ui()});
 const v=document.getElementById("fvid");
