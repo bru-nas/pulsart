@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><script>(function(){try{if(localStorage.getItem("artlive-mute")==="1")return;var sn=sessionStorage.getItem("artlive-in"),rl=(performance.getEntriesByType("navigation")[0]||{}).type==="reload",ext=!(document.referrer&&document.referrer.indexOf(location.host)>-1);if(!sn||rl||ext||/iP(hone|ad|od)/.test(navigator.userAgent))document.documentElement.classList.add("gt","lk")}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Artlive · Anderson Féboli — Live music for exclusive weddings</title>
 <meta name="robots" content="noindex">
@@ -775,6 +775,7 @@ h1 em,h2 em,h3 em,.sub em,.lead em,em{font-weight:500!important}
 #prg{display:none!important}
 @keyframes dshine3{0%{background-position:-70% 0,0 0}100%{background-position:170% 0,0 0}}
 .eb2:before,.fm2 .glass i:after,.why3 .glass i:after{height:2px!important;opacity:1!important;box-shadow:none!important;background-color:transparent!important;background-image:linear-gradient(90deg,rgba(255,250,235,0) 0,rgba(255,250,235,.95) 50%,rgba(255,250,235,0) 100%),linear-gradient(90deg,rgba(226,196,140,.5),rgba(226,196,140,.5))!important;background-size:42% 100%,100% 100%!important;background-repeat:no-repeat,no-repeat!important;animation:dshine3 3.2s ease-in-out infinite!important}
+html.gt #gate[hidden]{display:flex!important}
 </style></head><body id="top">
 <div class="scene">
 <div class="bgp"><i class="ph"></i></div>
@@ -973,7 +974,7 @@ const f=n=>{const t=n-T0;x.clearRect(0,0,cw,ch);let live=0;for(const p of P){con
  if(u<.8&&(p.tw|0)%5===0){x.globalAlpha=al*.5;x.fillRect(px-z*1.5,py+z*.4,z*4,z*.25);x.fillRect(px+z*.4,py-z*1.5,z*.25,z*4)}}x.globalAlpha=1;if(live&&t<L+700)requestAnimationFrame(f)};requestAnimationFrame(f);return 1};
 const enter=()=>{if(!gate||gate.classList.contains("out"))return;gate.classList.add("go");const rm=false;if(!rm)try{dissolve()}catch(_){}want=true;try{localStorage.setItem("artlive-mute","0");sessionStorage.setItem("artlive-in","1")}catch(_){}start();ui();scrollTo(0,0);setTimeout(()=>{gate.classList.add("out");document.documentElement.classList.remove("lk")},rm?0:700);setTimeout(()=>gate.remove(),3200)};
 if(gate)gate.addEventListener("click",enter);
-if(want){let sn=0,rl=0,ext=1;try{sn=sessionStorage.getItem("artlive-in")}catch(_){}try{rl=(performance.getEntriesByType("navigation")[0]||{}).type==="reload"}catch(_){}try{ext=!(document.referrer&&document.referrer.indexOf(location.host)>-1)}catch(_){}if(!volOK||!sn||rl||ext){showGate()}else{setVol(0);let done=false;const p=a.play();
+if(want){let sn=0,rl=0,ext=1;try{sn=sessionStorage.getItem("artlive-in")}catch(_){}try{rl=(performance.getEntriesByType("navigation")[0]||{}).type==="reload"}catch(_){}try{ext=!(document.referrer&&document.referrer.indexOf(location.host)>-1)}catch(_){}if(!volOK||!sn||rl||ext){showGate()}else{document.documentElement.classList.remove("gt","lk");setVol(0);let done=false;const p=a.play();
  if(p&&p.then)p.then(()=>{done=true;fadeTo(VOL,7000);ui()}).catch(()=>{done=true;showGate()});else{done=true}}}
 b.addEventListener("click",e=>{e.stopPropagation();want=!want;try{localStorage.setItem("artlive-mute",want?"0":"1")}catch(_){}
  if(want){start()}else stop();ui()});
