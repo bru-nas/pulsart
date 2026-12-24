@@ -664,6 +664,15 @@ header .menu.open:after{transform:rotate(-45deg)!important}
 .ft .igp{position:relative}
 .ft .igp .igs{position:absolute!important;inset:0;z-index:2;display:block;width:auto!important;max-width:none!important}
 @media(min-width:900px){.bgp .ph{top:0!important;bottom:0!important;left:auto!important;right:2vw!important;height:100%!important;width:min(62vw,calc(max(100svh,720px)*.97))!important;background:url(hero-full.jpg) 50% 100%/100% auto no-repeat!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)!important}}
+@media(min-width:900px){
+html{background:#2a2922}
+body{margin:0!important;padding:20px 0!important;background:linear-gradient(rgba(14,14,10,.22),rgba(14,14,10,.22)),url(marble.jpg) 50% 0/100vw auto repeat-y #2a2922!important}
+.scene{width:calc(100vw - 150px);margin:0 auto;border-radius:30px;border:1px solid rgba(226,185,122,.6);box-shadow:0 26px 70px rgba(0,0,0,.6);overflow:clip;transition:padding .9s,width .9s cubic-bezier(.6,.05,.2,1),margin .9s cubic-bezier(.6,.05,.2,1),border-radius .9s,border-color .9s,box-shadow .9s}
+html.cf body{padding:0!important}html.cf .scene{width:100vw;margin:0 auto;border-radius:0;border-color:transparent;box-shadow:none}
+.bgp .ph{left:0!important;right:0!important;width:auto!important;background:url(hero-full.jpg) 50% 70%/100% auto no-repeat!important;-webkit-mask-image:none!important;mask-image:none!important}
+.bgp:before,.bgp:after,.hero:after{display:none!important;background:none!important}
+.hero .c1,.hero .c1 em{text-shadow:0 2px 24px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.55)!important}.hero .sub{text-shadow:0 1px 14px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.7)!important;color:#fff!important}}
+@media(min-width:900px){.bgp:after{display:block!important;content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 58% 46%,rgba(8,7,4,.12) 0,rgba(8,7,4,.5) 70%,rgba(8,7,4,.78) 100%),linear-gradient(rgba(10,9,6,.3),rgba(10,9,6,.3))!important}}
 </style></head><body id="top">
 <div class="scene subpg">
 <header>
@@ -802,4 +811,7 @@ bs.forEach(b=>{const v=parseInt(b.textContent,10);if(!v||rm)return;b.dataset.v=v
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){setTimeout(run,250);io.disconnect()}}),{threshold:[.6,1]});io.observe(b);
  setTimeout(()=>{if(b.textContent==="0"&&b.getBoundingClientRect().top<innerHeight*.9&&b.getBoundingClientRect().bottom>0){io.disconnect();run()}},9000)})})();
 </script>
+<script>(function(){var m=document.querySelector('.sh .eb2');var sec=null;var w=document.querySelector('.why3');sec=w&&w.closest('section');var ft=document.querySelector('footer.ft'),sc=document.querySelector('.scene');if(ft&&sc&&!sc.contains(ft))sc.appendChild(ft);
+function f(){if(!sec||innerWidth<900)return;var r=sec.getBoundingClientRect();document.documentElement.classList.toggle('cf',r.top<innerHeight*.55&&r.bottom>innerHeight*.45)}
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()</script>
 </body></html>
