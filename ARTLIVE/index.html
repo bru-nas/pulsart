@@ -684,8 +684,8 @@ header .menu.open:after{transform:rotate(-45deg)!important}
 header .menu:before,header .menu:after{-webkit-mask:none!important;mask:none!important;padding:0!important;height:2px!important;margin-top:-1px!important;border-radius:2px!important;opacity:1!important;filter:none!important;box-shadow:none!important;inset:auto!important;left:15px!important;top:50%!important;right:auto!important;bottom:auto!important}
 header .menu:before{transform:translateY(-4.5px)!important}header .menu:after{transform:translateY(4.5px)!important}
 header .menu.open:before{transform:rotate(45deg)!important}header .menu.open:after{transform:rotate(-45deg)!important}
-@media(max-width:899px){.bgp .ph{top:-84px!important;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 80px),transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 80px),transparent 100%)!important}
-.hero .c2{position:relative;top:96px}.hero .sub{text-shadow:0 1px 3px rgba(10,9,6,.9),0 2px 18px rgba(10,9,6,.9)!important;color:#fff!important}}
+@media(max-width:899px){.bgp .ph{top:-150px!important;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 80px),transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 80px),transparent 100%)!important}
+.hero .c2{position:relative;top:30px}.hero .sub{text-shadow:0 1px 3px rgba(10,9,6,.9),0 2px 18px rgba(10,9,6,.9)!important;color:#fff!important}}
 @media(min-width:900px){.bgp .ph{top:0!important;bottom:0!important;left:0!important;right:0!important;width:auto!important;height:100%!important;background:url(hero-full.jpg) 50% calc(max(100svh,720px)*.17 - 62vw)/100% auto no-repeat!important;-webkit-mask-image:none!important;mask-image:none!important}
 .bgp:before,.hero:after{display:none!important;background:none!important}
 .hero .c1,.hero .c1 em{text-shadow:0 2px 24px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.55)!important}.hero .sub{text-shadow:0 1px 14px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.7)!important;color:#fff!important}}
@@ -713,6 +713,19 @@ header .menu.open:before{transform:rotate(45deg)!important}header .menu.open:aft
 header .lgs{position:fixed!important;top:22px;z-index:70;right:calc(clamp(20px,4vw,56px) + 120px);margin:0!important}
 @media(max-width:899px){header .lgs{right:auto!important;left:clamp(14px,4vw,22px);top:22px}}
 @media(min-width:900px){header .hr{margin-right:0!important}}
+@keyframes dshine{0%{background-position:-60px 0}60%,100%{background-position:60px 0}}
+.eb2:before{height:1.5px!important;opacity:1!important;background:linear-gradient(90deg,rgba(233,211,166,.55) 0,rgba(233,211,166,.55) 35%,#fff7e0 50%,rgba(233,211,166,.55) 65%,rgba(233,211,166,.55) 100%)!important;background-size:60px 100%!important;background-repeat:repeat-x!important;animation:dshine 3.2s ease-in-out infinite;box-shadow:0 0 6px rgba(245,222,170,.25)}
+@media(prefers-reduced-motion:reduce){.eb2:before{animation:none}}
+.orn{display:none!important}
+#multi.sec{padding-top:clamp(34px,5vw,64px)!important}
+#carreira.sec{padding-top:clamp(8px,2vw,24px)!important}
+#formatos.fb{padding-bottom:clamp(30px,5vw,60px)!important}
+#destaque.feat,.band.m{background:#171713!important;background-attachment:scroll!important}
+.mfx{position:absolute;left:0;top:0;right:0;bottom:0;clip-path:inset(0);-webkit-clip-path:inset(0);z-index:0;pointer-events:none;display:block}
+.mfx:before{content:"";position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;background:linear-gradient(rgba(18,18,14,.5),rgba(18,18,14,.5)),url(marble.jpg) 50% 50%/cover;will-change:transform}
+@media(max-width:899px){.hero .sub{font-weight:500!important;font-size:19px!important;line-height:1.5!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.85),0 2px 14px rgba(0,0,0,.9)!important;max-width:340px}}
+@media(max-width:899px){.hero:after{display:none!important}}
+@media(max-width:899px){.hero .sub{font-size:17px!important;max-width:320px}}
 </style></head><body id="top">
 <div class="scene">
 <div class="bgp"><i class="ph"></i></div>
@@ -730,7 +743,7 @@ header .lgs{position:fixed!important;top:22px;z-index:70;right:calc(clamp(20px,4
  </div>
 <div class="scroll"><span class="lb">Role para explorar</span><button class="rd" id="sc" aria-label="Rolar"><svg viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M7 1v15M2 11l5 5 5-5"/></svg></button></div>
 </section>
-<section class="fb feat" id="destaque">
+<section class="fb feat" id="destaque"><i class="mfx" aria-hidden="true"></i>
  <div class="in featin">
   <div class="sh rv"><h2>A primeira <em>experiência.</em></h2></div>
   <div class="pl rim rv" id="pl">
@@ -782,7 +795,7 @@ header .lgs{position:fixed!important;top:22px;z-index:70;right:calc(clamp(20px,4
  </section>
 </div>
 
-<section class="fb band m" id="experiencia">
+<section class="fb band m" id="experiencia"><i class="mfx" aria-hidden="true"></i>
  <div class="in">
   <div class="sh rv"><div class="eb2">Porque Artlive?</div><h2>Mais do que tocar, <em>assumimos o evento inteiro.</em></h2></div>
   <div class="why3">
@@ -911,7 +924,7 @@ const f=n=>{const t=n-T0;x.clearRect(0,0,cw,ch);let live=0;for(const p of P){con
  if(u<.8&&(p.tw|0)%5===0){x.globalAlpha=al*.5;x.fillRect(px-z*1.5,py+z*.4,z*4,z*.25);x.fillRect(px+z*.4,py-z*1.5,z*.25,z*4)}}x.globalAlpha=1;if(live&&t<L+700)requestAnimationFrame(f)};requestAnimationFrame(f);return 1};
 const enter=()=>{if(!gate||gate.classList.contains("out"))return;gate.classList.add("go");const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;if(!rm)try{dissolve()}catch(_){}want=true;try{localStorage.setItem("artlive-mute","0");sessionStorage.setItem("artlive-in","1")}catch(_){}start();ui();scrollTo(0,0);setTimeout(()=>{gate.classList.add("out");document.documentElement.classList.remove("lk")},rm?0:700);setTimeout(()=>gate.remove(),3200)};
 if(gate)gate.addEventListener("click",enter);
-if(want){if(!volOK){showGate()}else{setVol(0);let done=false;const p=a.play();
+if(want){let sn=0;try{sn=sessionStorage.getItem("artlive-in")}catch(_){}if(!volOK||!sn){showGate()}else{setVol(0);let done=false;const p=a.play();
  if(p&&p.then)p.then(()=>{done=true;fadeTo(VOL,7000);ui()}).catch(()=>{done=true;showGate()});else{done=true}}}
 b.addEventListener("click",e=>{e.stopPropagation();want=!want;try{localStorage.setItem("artlive-mute",want?"0":"1")}catch(_){}
  if(want){start()}else stop();ui()});
