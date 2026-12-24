@@ -438,6 +438,10 @@ header nav{display:none!important}
 .gate.go .gtx,.gate.go .gsm{opacity:0!important;animation:none!important;transition:opacity .5s}
 @keyframes gglow{50%{filter:drop-shadow(0 0 40px rgba(240,200,140,.6)) brightness(1.12)}}
 @keyframes gblink{50%{opacity:.35}}
+
+.gate{background:linear-gradient(rgba(14,14,10,.45),rgba(14,14,10,.62)),url(marble.jpg) 50% 50%/cover!important}
+.gate .gstage{width:min(78vw,520px);aspect-ratio:1054/544}
+.gate .gsm{margin:clamp(30px,6vh,54px) 0 0!important;color:rgba(246,230,189,.85)!important}
 </style></head><body id="top">
 <div class="scene">
 <div class="bgp"><i class="ph"></i></div>
@@ -562,9 +566,8 @@ header nav{display:none!important}
 </div>
 
 <div class="gate" id="gate" hidden role="dialog" aria-label="Entrada">
- <div class="gstage"><img class="ga" id="ga" src="a-grande.png" alt="Artlive"><canvas id="gc"></canvas></div>
- <p class="gtx">Sinta um pouco <em>do grande dia.</em></p>
- <p class="gsm">Toque para viver a experiência</p>
+ <div class="gstage"><img class="ga" id="ga" src="logo-abertura.png" alt="Artlive"><canvas id="gc"></canvas></div>
+  <p class="gsm">Toque para viver a experiência</p>
 </div>
 <button type="button" id="amb" class="amb" aria-label="Música ambiente" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="x" d="M3 3l18 18"/></svg></button>
 <audio id="ambau" src="ambiente.mp3" loop preload="auto"></audio>
