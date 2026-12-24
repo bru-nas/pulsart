@@ -235,15 +235,58 @@ footer{background:#14140f!important}
 .vids .card video.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .snd{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,240,205,.5);background:rgba(20,20,15,.45);backdrop-filter:blur(8px);color:var(--paper);display:grid;place-items:center;cursor:pointer;padding:0}
 .snd svg{width:17px}.snd .w{opacity:.25}.snd.on .w{opacity:1}.snd.on{border-color:#f1dcb0;color:#f1dcb0}
+
+/* v5 */
+.feat{padding:clamp(60px,8vw,110px) 0;background:#171713}
+.featin{display:grid;gap:34px;grid-template-columns:1fr;align-items:center}
+.ft2 .lead{margin:12px 0 24px;max-width:460px}
+.fv{width:min(78vw,330px);margin:0 auto;aspect-ratio:9/16;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 40px rgba(226,184,122,.2);outline:1px solid rgba(226,184,122,.45);outline-offset:-1px}
+.fv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer}
+@media(min-width:900px){.featin{grid-template-columns:1fr auto;gap:clamp(40px,7vw,110px)}.fv{width:min(34vh*1,340px);width:clamp(280px,min(30vw,50vh),380px);margin:0}}
+.vids.two{max-width:760px}
+@media(min-width:900px){.vids.two{grid-template-columns:repeat(2,1fr)}}
+#carreira{padding-top:clamp(110px,14vw,200px);padding-bottom:clamp(40px,6vw,90px)}
+.band.m{background:linear-gradient(rgba(12,12,9,.8),rgba(12,12,9,.8)),url(marble.jpg) 50% 30%/cover!important}
+.band:after{background:linear-gradient(180deg,#171713 0,rgba(23,23,19,0) 240px,rgba(23,23,19,0) calc(100% - 240px),#171713 100%)!important}
+
+/* v6 player */
+.featin{grid-template-columns:1fr!important;justify-items:start;gap:30px;max-width:1040px;margin:0 auto;padding:0 18px}
+.feat .sh{margin:0}
+.pl{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0d0d0a;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 60px rgba(226,184,122,.16);isolation:isolate}
+.pl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer;z-index:0}
+.plv{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,7,.28),rgba(10,10,7,.05) 35%,rgba(10,10,7,.7));transition:opacity .5s}
+.pl.go .plv{opacity:.55}
+.big{position:absolute;left:50%;top:50%;z-index:3;width:clamp(68px,9vw,104px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(255,240,205,.65);background:rgba(20,20,15,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#f6e6bd;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 0 0 10px rgba(255,240,205,.07),0 14px 40px rgba(0,0,0,.45);transition:opacity .4s,transform .4s}
+.big svg{width:38%;margin-left:6%}
+.big:hover{transform:translate(-50%,-50%) scale(1.06)}
+.pl.on .big{opacity:0;pointer-events:none}
+.plc{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:34px clamp(14px,3vw,30px) clamp(12px,2vw,20px);background:linear-gradient(180deg,transparent,rgba(10,10,7,.78));transition:opacity .45s,transform .45s}
+.pl.go:not(.hov) .plc{opacity:0;transform:translateY(8px)}
+.bar{position:relative;height:3px;background:rgba(255,240,205,.28);border-radius:3px;cursor:pointer;margin-bottom:14px}
+.bar:before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:linear-gradient(90deg,#c8a066,#feedc1)}
+.bar b{position:absolute;top:50%;left:0;width:11px;height:11px;border-radius:50%;background:#feedc1;transform:translate(-50%,-50%);box-shadow:0 0 12px rgba(254,237,193,.8)}
+.plc .row{display:flex;align-items:center;gap:clamp(10px,2vw,18px);color:#f6e6bd;font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.14em}
+.plc .row button{background:none;border:0;color:#f6e6bd;width:30px;height:30px;padding:0;cursor:pointer;display:grid;place-items:center}
+.plc .row button svg{width:20px}
+.plc .row em{margin-left:auto;font-style:normal;text-transform:uppercase;font-size:10px;opacity:.75;letter-spacing:.3em}
+#pmu{margin-left:0}#pmu.off .w{opacity:.2}
+@media(max-width:600px){.plc .row em{display:none}.plc .row #pmu{margin-left:auto}.pl{border-radius:14px}}
+.pl:fullscreen{border-radius:0;aspect-ratio:auto}.pl:fullscreen video{object-fit:contain}
+
+/* v7 */
+@media(max-width:899px){.menu .am{background:linear-gradient(145deg,#2c2c22,#0e0e0a)!important;border:1px solid rgba(226,184,122,.65);box-shadow:inset 0 0 8px rgba(226,184,122,.18),0 2px 8px rgba(0,0,0,.4)}}
+@media(max-width:700px){.pl{aspect-ratio:1/1}.pl video{object-position:44% 50%}}
+.nav a,nav a{white-space:nowrap}
 </style></head><body id="top">
 <div class="scene">
 <div class="bgp"><i class="ph"></i></div>
 <header>
  <a class="logo" href="#top" aria-label="Artlive"><img src="logo-nav.png" alt="Artlive"></a>
- <nav><a href="#top">Início</a><a href="#sobre">Quem é</a><a href="#momentos">Momentos</a><a href="#formatos">Formatos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav>
+ <nav><a href="#top">Início</a><a href="#sobre">Quem é</a><a href="#momentos">Momentos</a><a href="#italia">Itália</a><a href="#formatos">Formatos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav>
  <button class="menu rim" id="mb" aria-label="Menu"><i></i><i></i><img class="am" src="a-mark.png" alt=""><span class="ml">MENU</span></button>
 </header>
-<div class="ov" id="ov"><button class="x" id="mx" aria-label="Fechar">×</button><a href="#top">Início</a><a href="#sobre">Quem é Anderson</a><a href="#momentos">Momentos</a><a href="#formatos">Formatos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></div>
+<div class="ov" id="ov"><button class="x" id="mx" aria-label="Fechar">×</button><a href="#top">Início</a><a href="#sobre">Quem é Anderson</a><a href="#momentos">Momentos</a><a href="#italia">Itália</a><a href="#formatos">Formatos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></div>
 
 <section class="hero">
 <div class="copy">
@@ -262,6 +305,21 @@ footer{background:#14140f!important}
   </div>
 
   </div>
+
+<section class="fb feat" id="destaque">
+ <div class="in featin">
+  <div class="sh rv"><div class="eb2">A primeira experiência</div><h2>Sinta a música <em>ao vivo.</em></h2></div>
+  <div class="pl rim rv" id="pl">
+   <video id="fvid" playsinline preload="metadata" poster="video-destaque.jpg"><source src="video-destaque.mp4" type="video/mp4"></video>
+   <div class="plv"></div>
+   <button class="big" id="pbig" type="button" aria-label="Assistir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+   <div class="plc">
+    <div class="bar" id="pbar"><i id="pfill"></i><b id="pdot"></b></div>
+    <div class="row"><button type="button" id="pp" aria-label="Pausar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><span id="ptm">0:00 / 0:38</span><em>Casamento na Itália</em><button type="button" id="pmu" aria-label="Som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 7c3 3 3 7 0 10"/></svg></button><button type="button" id="pfs" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+   </div>
+  </div>
+ </div>
+</section>
 
 <section class="fb qa" id="sobre">
  <div class="in">
@@ -294,10 +352,9 @@ footer{background:#14140f!important}
 <div class="wrap w2">
  <section class="sec" id="italia">
   <div class="sh rv"><div class="eb2">Carreira internacional</div><h2>Itália, <em>em movimento.</em></h2></div>
-  <div class="cards2 vids">
+  <div class="cards2 vids two">
    <div class="card rim rv"><video class="ph" muted loop playsinline preload="none" poster="video-violino.jpg"><source src="video-violino.webm" type="video/webm"><source src="video-violino.mp4" type="video/mp4"></video><div class="t"><span>01</span><button class="snd" aria-label="Ligar o som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 7c3 3 3 7 0 10"/></svg></button></div><div><h3>Violino</h3></div><p>Cenas da carreira na Itália.</p></div>
    <div class="card rim rv"><video class="ph" muted loop playsinline preload="none" poster="video-acordeon.jpg"><source src="video-acordeon.webm" type="video/webm"><source src="video-acordeon.mp4" type="video/mp4"></video><div class="t"><span>02</span><button class="snd" aria-label="Ligar o som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 7c3 3 3 7 0 10"/></svg></button></div><div><h3>Acordeon</h3></div><p>Música onde o evento acontece.</p></div>
-   <div class="card rim rv"><video class="ph" muted loop playsinline preload="none" poster="video-casamento.jpg"><source src="video-casamento.webm" type="video/webm"><source src="video-casamento.mp4" type="video/mp4"></video><div class="t"><span>03</span><button class="snd" aria-label="Ligar o som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 7c3 3 3 7 0 10"/></svg></button></div><div><h3>Casamento</h3></div><p>Cerimônia vista de cima.</p></div>
   </div>
  </section>
 </div>
@@ -376,5 +433,21 @@ try{if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion:red
 v.forEach(x=>{x.muted=true});
 if(!rm&&"IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const x=e.target;if(e.isIntersecting){x.preload="auto";const p=x.play();p&&p.catch(()=>{})}else x.pause()}),{threshold:.35});v.forEach(x=>io.observe(x))}
 document.querySelectorAll(".snd").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const x=b.closest(".card").querySelector("video");const on=x.muted;v.forEach(o=>{o.muted=true;const bb=o.closest(".card").querySelector(".snd");bb&&bb.classList.remove("on")});if(on){x.muted=false;b.classList.add("on");const p=x.play();p&&p.catch(()=>{})}}))})();
+
+
+(function(){const v=document.getElementById("fvid");if(!v)return;const $=i=>document.getElementById(i),pl=$("pl"),P='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',Z='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg>';
+const f=t=>{t=Math.max(0,t|0);return(t/60|0)+":"+String(t%60).padStart(2,"0")};
+const tog=()=>{if(v.paused){document.querySelectorAll("video").forEach(o=>{if(o!==v)o.pause()});v.play().catch(()=>{})}else v.pause()};
+const up=()=>{const p=v.duration?v.currentTime/v.duration*100:0;$("pfill").style.width=p+"%";$("pdot").style.left=p+"%";$("ptm").textContent=f(v.currentTime)+" / "+f(v.duration||38)};
+$("pbig").onclick=tog;$("pp").onclick=tog;v.onclick=tog;
+v.addEventListener("play",()=>{pl.classList.add("on","go");$("pp").innerHTML=Z});
+v.addEventListener("pause",()=>{pl.classList.remove("go");$("pp").innerHTML=P});
+v.addEventListener("ended",()=>{pl.classList.remove("on","go");v.currentTime=0;$("pp").innerHTML=P;up()});
+v.addEventListener("timeupdate",up);v.addEventListener("loadedmetadata",up);
+$("pbar").addEventListener("click",e=>{const r=$("pbar").getBoundingClientRect();if(v.duration)v.currentTime=(e.clientX-r.left)/r.width*v.duration});
+$("pmu").onclick=()=>{v.muted=!v.muted;$("pmu").classList.toggle("off",v.muted)};
+$("pfs").onclick=()=>{const e=pl;(document.fullscreenElement?document.exitFullscreen():(e.requestFullscreen||e.webkitRequestFullscreen||(()=>v.webkitEnterFullscreen&&v.webkitEnterFullscreen())).call(e))};
+let h;pl.addEventListener("mousemove",()=>{pl.classList.add("hov");clearTimeout(h);h=setTimeout(()=>pl.classList.remove("hov"),2200)});
+if("IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&!v.paused)v.pause()}),{threshold:.1}).observe(pl)})();
 </script>
 </body></html>
