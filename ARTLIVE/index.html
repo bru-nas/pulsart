@@ -225,9 +225,8 @@ footer{background:#14140f!important}
 /* v4 */
 .scene{background:#171713!important}
 .qa{background:#171713!important}
-.band{background:#171713}
 .fb:not(.qa){--bz:#171713}
-.band:after,.strip:after,.final:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#171713 0,rgba(23,23,19,0) 110px,rgba(23,23,19,0) calc(100% - 110px),#171713 100%)}
+.strip:after,.final:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#171713 0,rgba(23,23,19,0) 110px,rgba(23,23,19,0) calc(100% - 110px),#171713 100%)}
 .qa:before{display:block!important;content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#171713 0,rgba(23,23,19,0) 120px,rgba(23,23,19,0) calc(100% - 120px),#171713 100%)!important}
 .qa .in{z-index:3}
 .ft{background:linear-gradient(180deg,#171713,#0d0d0a)!important}
@@ -246,8 +245,6 @@ footer{background:#14140f!important}
 .vids.two{max-width:760px}
 @media(min-width:900px){.vids.two{grid-template-columns:repeat(2,1fr)}}
 #carreira{padding-top:clamp(110px,14vw,200px);padding-bottom:clamp(40px,6vw,90px)}
-.band.m{background:linear-gradient(rgba(12,12,9,.8),rgba(12,12,9,.8)),url(marble.jpg) 50% 30%/cover!important}
-.band:after{background:linear-gradient(180deg,#171713 0,rgba(23,23,19,0) 240px,rgba(23,23,19,0) calc(100% - 240px),#171713 100%)!important}
 
 /* v6 player */
 .featin{grid-template-columns:1fr!important;justify-items:start;gap:30px;max-width:1040px;margin:0 auto;padding:0 18px}
@@ -317,6 +314,7 @@ footer{background:#14140f!important}
 .vf .bgv{object-position:50% 50%}.vf:before{background:rgba(14,14,10,.6)}
 .vf .sh{margin-bottom:clamp(26px,3.4vw,44px)}.vf .fm2 .glass{padding-top:38px}.vf .fm2 .glass i{position:absolute;top:14px;left:18px;margin:0}
 .vbg .sh.in,.vbg .sh{padding:0!important;max-width:none!important;margin-left:0!important;margin-right:0!important}.vf .fm2 .glass,.vf .fm2 .glass.in{padding:38px 18px 20px!important;max-width:none;margin:0}
+@media(min-width:900px){.band.m{background-attachment:scroll,fixed}}
 </style></head><body id="top">
 <div class="scene">
 <div class="bgp"><i class="ph"></i></div>
@@ -391,7 +389,7 @@ footer{background:#14140f!important}
 <section class="fb vbg" id="italia">
  <video class="bgv" muted loop playsinline preload="none" poster="bg-acordeon.jpg"><source src="bg-acordeon.mp4" type="video/mp4"></video>
  <div class="in">
-  <div class="sh rv"><div class="eb2">Carreira internacional</div><h2>Itália, <em>em movimento.</em></h2></div>
+  <div class="sh rv"><h2>Itália, <em>em movimento.</em></h2></div>
   <div class="wrap w2">
  <section class="sec" id="carreira">
   <div class="glass rim rv mapc wide">
