@@ -449,7 +449,6 @@ header nav{display:none!important}
 .menu i,.menu .am{display:none!important}
 .menu:before{content:""!important;display:block!important;width:18px;height:7px;border-radius:0!important;border-top:1.2px solid #f6e6bd;border-bottom:1.2px solid #f6e6bd;background:none!important;position:static!important;inset:auto!important}
 .menu .ml{display:inline!important;font:500 10px/1 Inter,system-ui,sans-serif!important;letter-spacing:.26em!important;text-transform:uppercase;color:#f6e6bd!important}
-@media(max-width:899px){.hero .c1{transform:translateY(-16px)}.hero .c1 h1{margin-top:-8px!important}}
 .ov .ovp .ovc{display:flex;flex-direction:column;gap:9px;margin-top:26px;width:min(78vw,420px)}
 .ov .ovp .ovc span{font:500 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,230,189,.6);margin-bottom:2px}
 .ov .ovp .ovc a{font:400 13.5px/1.4 Inter,system-ui,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;color:#f6e6bd;border:0!important;padding:0!important;display:block!important;width:auto!important;word-break:break-all}
@@ -459,6 +458,15 @@ header nav{display:none!important}
 .gate{background:radial-gradient(ellipse at 50% 42%,rgba(70,56,30,.5),transparent 62%),linear-gradient(#0d0d0a,#13130f)!important}
 .gate .gstage{width:min(62vw,360px)!important;aspect-ratio:680/420!important}
 .gate .gsm{color:rgba(246,230,189,.8)!important}
+/* formatos: cards surgem um a um, devagar, depois que o vídeo começa a aparecer */
+html.io .vf:not(.show) .fm2 .fmc{opacity:0;transform:translateY(28px)}
+.vf.show .fm2 .fmc{transition:opacity 1.5s ease,transform 1.5s cubic-bezier(.2,.8,.2,1)}
+.vf.show .fm2 .fmc:nth-child(1){transition-delay:1.8s}
+.vf.show .fm2 .fmc:nth-child(2){transition-delay:2.6s}
+.vf.show .fm2 .fmc:nth-child(3){transition-delay:3.4s}
+.vf.show .fm2 .fmc:nth-child(4){transition-delay:4.2s}
+.vf.show .fm2 .fmc:nth-child(5){transition-delay:5.0s}
+.vf.show .fm2 .fmc:nth-child(6){transition-delay:5.8s}
 </style></head><body id="top">
 <div class="scene subpg">
 <header>
