@@ -359,22 +359,54 @@ html.lk{overflow:hidden}
 .qa{background:transparent!important}.qa:before{display:none!important}
 #carreira{padding-top:clamp(36px,4vw,56px)!important}
 .ov,.ov.on{background:rgba(18,18,14,.34)!important;background-image:none!important;backdrop-filter:blur(14px) saturate(1.1)!important;-webkit-backdrop-filter:blur(14px) saturate(1.1)!important}
+
+/* galeria / agenda / menu icons */
+.gal{columns:2;column-gap:12px;margin-top:6px}
+@media(min-width:900px){.gal{columns:3;column-gap:18px}}
+.gi{display:block;break-inside:avoid;margin:0 0 12px;border-radius:16px;overflow:hidden;position:relative;background:#12120e;cursor:zoom-in}
+@media(min-width:900px){.gi{margin-bottom:18px}}
+.gi img{display:block;width:100%;height:auto;transition:transform .8s ease}
+.gi:hover img{transform:scale(1.03)}
+.agd{text-align:center;padding:clamp(34px,5vw,64px) clamp(20px,5vw,60px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.agd .eb2{justify-content:center}.agd h2{margin:0}.agd p{max-width:520px;margin:4px 0 12px;color:#e6e2d4}
+.lbox{position:fixed;inset:0;z-index:250;background:rgba(10,10,7,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px}
+.lbox[hidden]{display:none}
+.lbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+.lbox button{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,240,205,.5);background:rgba(255,255,255,.06);color:#f6e6bd;font-size:26px;line-height:1;cursor:pointer}
+.ovs{display:flex;gap:16px;margin-top:34px;width:min(78vw,420px)}
+.ov .ovs a.ic{width:52px;height:52px;padding:0;border:1px solid rgba(255,240,205,.5);border-radius:50%;display:grid;place-items:center;color:#f6e6bd;background:rgba(255,255,255,.06);width:52px}
+.ov .ovs a.ic:first-of-type{border-top:1px solid rgba(255,240,205,.5)}
+.ovs svg{width:22px}
+.ov{padding-top:110px!important}.ov a{padding:15px 0!important;font-size:clamp(26px,7.4vw,38px)!important}
+nav a{margin-left:clamp(10px,1.4vw,24px)}
+
+/* menu lateral */
+.ov,.ov.on{background:rgba(8,8,6,.32)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;overflow:visible!important}
+.ov.on{display:flex!important;flex-direction:row!important;justify-content:flex-end!important;align-items:stretch!important;animation:ovf .45s ease}
+.ovp{position:relative;width:min(440px,88vw);height:100%;overflow-y:auto;background:rgba(20,20,15,.5);backdrop-filter:blur(20px) saturate(1.1);-webkit-backdrop-filter:blur(20px) saturate(1.1);border-left:1px solid rgba(226,184,122,.5);padding:120px clamp(26px,4vw,40px) 56px;display:flex;flex-direction:column;counter-reset:m;scrollbar-width:thin;scrollbar-color:#c8a066 transparent;animation:ovs .55s cubic-bezier(.2,.7,.2,1)}
+.ovp::-webkit-scrollbar{width:3px}.ovp::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#feedc1,#c8a066,#8a6a3a);border-radius:3px}.ovp::-webkit-scrollbar-track{background:transparent}
+.ov .ovp>a{display:flex!important;align-items:baseline;gap:18px;width:auto!important;font-family:var(--serif)!important;font-weight:300!important;font-size:clamp(25px,5.6vw,31px)!important;letter-spacing:.045em!important;text-transform:none!important;padding:16px 0!important;border:0!important;border-bottom:1px solid rgba(226,184,122,.22)!important;color:var(--paper)!important;text-align:left;counter-increment:m;transition:color .3s,padding-left .3s}
+.ov .ovp>a:before{content:counter(m,decimal-leading-zero);font:500 10px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;color:#e2b97a}
+.ov .ovp>a:hover{color:#f1dcb0!important;padding-left:10px!important}
+.ov .x{z-index:3;position:absolute;top:26px;right:26px}
+.ovs{margin-top:34px;width:auto!important}
+@keyframes ovf{from{opacity:0}to{opacity:1}}
+@keyframes ovs{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
 </style></head><body id="top">
 <div class="scene">
 <div class="bgp"><i class="ph"></i></div>
 <header>
  <a class="logo" href="#top" aria-label="Artlive"><img src="logo-nav.png" alt="Artlive"></a>
- <nav><a href="#top">Início</a><a href="#sobre">Quem é</a><a href="#momentos">Momentos</a><a href="#italiamov">Itália</a><a href="#formatos">Formatos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav>
+ <nav><a href="#top">Início</a><a href="#sobre">Quem é</a><a href="#destaque">Vídeos</a><a href="#galeria">Galeria</a><a href="#formatos">Formatos</a><a href="#italia">Localização</a><a href="#agenda">Agenda</a><a href="#contato">Contato</a></nav>
  <button class="menu rim" id="mb" aria-label="Menu"><i></i><i></i><img class="am" src="a-mark.png" alt=""><span class="ml">MENU</span></button>
 </header>
-<div class="ov" id="ov"><button class="x" id="mx" aria-label="Fechar">×</button><a href="#top">Início</a><a href="#sobre">Quem é Anderson</a><a href="#momentos">Momentos</a><a href="#italiamov">Itália</a><a href="#formatos">Formatos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></div>
+<div class="ov" id="ov"><button class="x" id="mx" aria-label="Fechar">×</button><div class="ovp"><a href="#top">Início</a><a href="#sobre">Quem é Anderson</a><a href="#destaque">Vídeos</a><a href="#galeria">Galeria de fotos</a><a href="#formatos">Formatos</a><a href="#italia">Localização</a><a href="#agenda">Agenda</a><a href="#contato">Contato</a><div class="ovs"><a class="ic" href="https://instagram.com/oandersonmusico" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor"/></svg></a><a class="ic" href="https://wa.me/5519981230309" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.8z"/><path d="M9.2 8.8c.3 2.6 2.4 4.7 5 5l1-1.2-1.6-.9-.8.6c-.9-.4-1.6-1.1-2-2l.6-.8-.9-1.6z"/></svg></a><a class="ic" href="mailto:artliveoficial@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div></div></div>
 
 <section class="hero">
 <div class="copy">
   <div class="c1"><div class="eb">Músico e empresário<br>Anderson Féboli</div>
   <h1>Melodias que <em>eternizam</em> momentos.<span class="sp">✦</span></h1></div>
-  <div class="c2"><p class="sub">Música ao vivo e estrutura técnica para casamentos exclusivos. Cada detalhe, uma decisão intencional.</p>
-  <a class="pill rim" href="#formatos">Ver formatos <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div>
+  <div class="c2"><p class="sub">Música ao vivo e estrutura técnica para casamentos exclusivos. Cada detalhe, uma decisão intencional.</p></div>
  </div>
 <div class="scroll"><span class="lb">Role para explorar</span><button class="rd" id="sc" aria-label="Rolar"><svg viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M7 1v15M2 11l5 5 5-5"/></svg></button></div>
 </section>
@@ -489,6 +521,26 @@ html.lk{overflow:hidden}
  </section>
 </div>
 
+<div class="wrap w2">
+ <section class="sec" id="galeria">
+  <div class="sh rv"><div class="eb2">Galeria</div><h2>Momentos <em>que ficam.</em></h2></div>
+  <div class="gal"><a class="gi rim rv" href="casal.jpg" aria-label="Ampliar foto"><img src="casal.jpg" alt="Casal com Anderson Féboli" loading="lazy"></a><a class="gi rim rv" href="violino-noiva.jpg" aria-label="Ampliar foto"><img src="violino-noiva.jpg" alt="Anderson Féboli ao violino com a noiva" loading="lazy"></a><a class="gi rim rv" href="show.jpg" aria-label="Ampliar foto"><img src="show.jpg" alt="Cantora ao piano em show Artlive" loading="lazy"></a><a class="gi rim rv" href="anderson-piano.jpg" aria-label="Ampliar foto"><img src="anderson-piano.jpg" alt="Anderson Féboli ao piano" loading="lazy"></a><a class="gi rim rv" href="ph3.jpg" aria-label="Ampliar foto"><img src="ph3.jpg" alt="A experiência Artlive" loading="lazy"></a><a class="gi rim rv" href="acordeao.jpg" aria-label="Ampliar foto"><img src="acordeao.jpg" alt="Anderson Féboli com o acordeon" loading="lazy"></a><a class="gi rim rv" href="ph1.jpg" aria-label="Ampliar foto"><img src="ph1.jpg" alt="Cerimônia" loading="lazy"></a><a class="gi rim rv" href="piano-luz.jpg" aria-label="Ampliar foto"><img src="piano-luz.jpg" alt="Piano com luz de lanterna" loading="lazy"></a><a class="gi rim rv" href="ph2.jpg" aria-label="Ampliar foto"><img src="ph2.jpg" alt="Recepção" loading="lazy"></a></div>
+ </section>
+</div>
+
+<div class="wrap w2">
+ <section class="sec" id="agenda">
+  <div class="glass rim rv agd">
+   <div class="eb2">Agenda</div>
+   <h2>Reserve a <em>sua data.</em></h2>
+   <p>A agenda é limitada para garantir dedicação total a cada casamento. Consulte a disponibilidade do seu grande dia.</p>
+   <a class="pill rim" href="https://wa.me/5519981230309" target="_blank" rel="noopener">Consultar datas <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+  </div>
+ </section>
+</div>
+
+<div class="lbox" id="lb" hidden><button type="button" id="lbx" aria-label="Fechar">×</button><img id="lbi" alt=""></div>
+
 <section class="fb final" id="contato">
  <div class="in">
   <div class="sh rv"><div class="eb2">Contato</div><h2>Vamos tirar este <em>sonho do papel?</em></h2></div>
@@ -521,7 +573,7 @@ html.lk{overflow:hidden}
 </footer>
 <script>
 const $=s=>document.querySelector(s);
-$("#mb").onclick=()=>$("#ov").classList.add("on");$("#mx").onclick=()=>$("#ov").classList.remove("on");document.querySelectorAll("#ov a").forEach(a=>a.addEventListener("click",()=>$("#ov").classList.remove("on")));
+$("#mb").onclick=()=>$("#ov").classList.add("on");$("#mx").onclick=()=>$("#ov").classList.remove("on");document.getElementById("ov").addEventListener("click",e=>{if(e.target.id==="ov")document.getElementById("ov").classList.remove("on")});document.querySelectorAll("#ov a").forEach(a=>a.addEventListener("click",()=>$("#ov").classList.remove("on")));
 $("#ov").querySelectorAll("a").forEach(a=>a.onclick=()=>$("#ov").classList.remove("on"));
 $("#sc").onclick=()=>$("#formatos").scrollIntoView({behavior:"smooth",block:"center"});
 try{if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("io");
@@ -583,5 +635,9 @@ if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.for
 vs.forEach(x=>{["loadeddata","canplay","stalled","suspend"].forEach(t=>x.addEventListener(t,()=>go(x)))});
 const retry=()=>vs.forEach(go);["touchstart","touchend","pointerdown","click","scroll","keydown"].forEach(t=>addEventListener(t,retry,{passive:true}));
 document.addEventListener("visibilitychange",retry);setInterval(retry,2500)})();
+
+(function(){const lb=document.getElementById("lb"),im=document.getElementById("lbi");if(!lb)return;
+document.querySelectorAll(".gi").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();im.src=a.getAttribute("href");im.alt=a.querySelector("img").alt;lb.hidden=false}));
+const c=()=>{lb.hidden=true;im.removeAttribute("src")};lb.addEventListener("click",c);addEventListener("keydown",e=>{if(e.key==="Escape")c()})})();
 </script>
 </body></html>
