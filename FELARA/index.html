@@ -27,10 +27,10 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#ffc2d1,#ff8fab 55%,#ff
 h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,5vw,46px);line-height:1.06;margin:0 0 14px}
 .lead{color:var(--mu);font-size:clamp(15px,2vw,18px);max-width:620px;margin:0 auto}
 /* topo */
-.top{display:flex;flex-direction:column;align-items:center}.hr{display:contents}.hl{order:1}.brand{order:2}.eb{order:3}h1{order:4}.sub{order:5}.fan{order:6}.cta{order:7}.nums{order:8;width:100%}
+.top{display:flex;flex-direction:column;align-items:center}.hr{display:contents}.hl{order:1}.fan{order:2}.brand{order:3}.eb{order:4}h1{order:5}.sub{order:6}.cta{order:7}.nums{order:8;width:100%}
 @media(min-width:900px){
- .top{display:grid;grid-template-columns:1.3fr 1fr;grid-template-areas:"hl hr" "fan fan" "nums nums";gap:10px 40px;align-items:center;text-align:left;max-width:1180px;margin:0 auto;padding-top:30px}
- .hl{grid-area:hl}.hr{display:block;grid-area:hr;text-align:left}.hr .sub{margin-left:0!important}.fan{grid-area:fan}.nums{grid-area:nums;max-width:860px;margin-left:auto;margin-right:auto}
+ .top{display:grid;grid-template-columns:1.3fr 1fr;grid-template-areas:"hl hr" "hl fan" "nums nums";grid-template-rows:max-content 1fr auto;gap:10px 40px;align-items:center;text-align:left;max-width:1180px;margin:0 auto;padding-top:30px}
+ .hl{grid-area:hl}.hr{display:block;grid-area:hr;text-align:left}.hr .sub{margin-left:0!important}.top .fan{grid-area:fan;align-self:start;width:100%;height:clamp(190px,15vw,230px);margin:14px auto 0}.hr{align-self:end}.hl{align-self:center}.top .fan img{width:28%}.top .fan .f1{left:0}.top .fan .f2{left:18%}.top .fan .f3{left:36%}.top .fan .f4{left:54%}.top .fan .f5{left:72%}.nums{grid-area:nums;max-width:860px;margin-left:auto;margin-right:auto}
  .hl .topo{width:min(720px,100%)!important;margin:0 auto}
  .hr .brand{margin:0 0 18px}.hr h1{font-size:clamp(40px,4.4vw,58px)}.hr .sub{margin:0 0 6px}
  .top>.cta{display:none}.cta .b{font-size:23px;padding:24px 70px;border-radius:22px}.hr h1{font-size:clamp(46px,5.2vw,76px)!important;line-height:1.02}.hr .sub{font-size:clamp(18px,1.9vw,26px)!important;line-height:1.45}.hr .eb{font-size:14px}.hr .brand{font-size:26px;padding:10px 24px}.hr .brand{margin:0 0 14px}
@@ -47,13 +47,13 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,5
 .ph p{margin:0;color:var(--mu);font-size:15px}
 @keyframes pu{50%{transform:scale(1.07)}}
 .cta{margin:22px auto 0;display:flex;flex-direction:column;align-items:center;gap:8px}
-.b{display:inline-block;text-decoration:none;font-weight:700;font-size:clamp(16px,2.6vw,19px);padding:18px 34px;border-radius:18px;border:0;cursor:pointer;font-family:inherit;color:#fff;background:linear-gradient(135deg,#ff6f9c,#e8537f);box-shadow:0 12px 36px rgba(232,83,127,.5);position:relative;overflow:hidden;animation:bt 2.6s ease-in-out infinite}
-.b:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sh 3.4s 1.5s infinite}
-@keyframes bt{50%{transform:scale(1.035)}}@keyframes sh{0%{transform:translateX(-130%) skewX(-20deg)}55%,100%{transform:translateX(250%) skewX(-20deg)}}
+.b{display:inline-block;text-decoration:none;font-weight:700;font-size:clamp(16px,2.6vw,19px);padding:18px 34px;border-radius:18px;border:0;cursor:pointer;font-family:inherit;color:#fff;background:linear-gradient(135deg,#ff6f9c,#e8537f);box-shadow:0 12px 36px rgba(232,83,127,.5);position:relative;overflow:hidden;animation:bt 1.5s ease-in-out infinite,br 1.5s ease-in-out infinite}
+.b:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sh 2.2s .6s infinite}
+@keyframes bt{0%,100%{transform:scale(1);box-shadow:0 12px 36px rgba(232,83,127,.5),0 0 0 0 rgba(255,111,156,.75)}50%{transform:scale(1.07);box-shadow:0 14px 48px rgba(255,80,130,.95),0 0 0 16px rgba(255,111,156,0)}}@keyframes br{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25) saturate(1.2)}}@keyframes sh{0%{transform:translateX(-130%) skewX(-20deg)}55%,100%{transform:translateX(250%) skewX(-20deg)}}
 .small{color:var(--mu);font-size:13px}
 .sub{color:var(--mu);font-size:clamp(15px,2vw,19px);max-width:640px;margin:0 auto}
 @keyframes up{from{opacity:0;transform:translateY(34px) scale(.97)}}
-.fan{position:relative;width:min(640px,100%);height:clamp(190px,40vw,330px);margin:30px auto 6px}
+.fan{position:relative;width:min(640px,100%);height:clamp(160px,46vw,330px);margin:0 auto 10px}
 .fan img{position:absolute;bottom:0;width:25%;border-radius:8px;box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);opacity:0;animation:fin .9s cubic-bezier(.2,.8,.2,1) forwards,fb 7s ease-in-out infinite}
 .fan .f1{left:0;transform:rotate(-10deg) translateY(10px);animation-delay:.1s,1.2s}.fan .f2{left:18.75%;transform:rotate(-5deg) translateY(2px);animation-delay:.25s,1.5s}
 .fan .f3{left:37.5%;animation-delay:.4s,1.8s;z-index:2}.fan .f4{left:56.25%;transform:rotate(5deg) translateY(2px);animation-delay:.55s,2.1s}
@@ -66,7 +66,7 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,5
 .nm{padding:22px 10px;text-align:center;border-radius:24px}
 .nm b{display:block;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:clamp(38px,6vw,54px);line-height:1;background:linear-gradient(135deg,#ffc2d1,#ff8fab 50%,#ff9d7a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nm span{display:block;margin-top:8px;font-size:13.5px;color:var(--mu)}
-section{padding:54px 0}
+section{padding:26px 0}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 .center{text-align:center}
 /* o que recebe */
@@ -90,10 +90,13 @@ summary{font-weight:600;font-size:16.5px;list-style:none;display:flex;justify-co
 summary:after{content:"+";color:var(--ac);font-size:22px;line-height:1}details[open] summary:after{content:"–"}
 details p{margin:10px 0 0;color:var(--mu)}
 .fin{padding:44px 22px;text-align:center}
+.price{display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px 0 24px}.price small{color:var(--mu);font-size:15px}.price b{font-size:clamp(64px,16vw,104px);line-height:1;font-weight:800;background:linear-gradient(135deg,#fff,#ffc2d4 55%,#ff8fb0);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pu 2.4s ease-in-out infinite}.price b i{font-style:normal;font-size:.42em;vertical-align:top;margin-right:6px;position:relative;top:.25em}
+.gar{display:inline-flex;align-items:center;gap:10px;margin:22px auto 0;padding:12px 20px;border-radius:16px;border:1px solid rgba(255,190,210,.45);background:rgba(255,111,156,.12);text-align:left;max-width:440px}.gar svg{flex:none;width:34px;height:34px}.gar span{font-size:15px;line-height:1.4;color:#fff}.gar span b{display:block;font-size:17px}
+
 footer{padding:26px 18px 100px;text-align:center;color:var(--mu);font-size:13px}footer a{color:var(--ac);text-decoration:none}
 /* barra fixa no celular */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(26,6,19,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--gb);transform:translateY(110%);transition:transform .4s}
-.bar.on{transform:none}.bar .b{display:block;text-align:center;padding:15px;animation:none}
+.bar.on{transform:none}.bar .b{display:block;text-align:center;padding:15px}
 @media(min-width:900px){.bar{display:none}footer{padding-bottom:40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style></head><body>
@@ -105,7 +108,7 @@ footer{padding:26px 18px 100px;text-align:center;color:var(--mu);font-size:13px}
  <p class="eb">Para quem estuda para concursos</p>
  <h1>Português e redação para concursos, <em>sem complicação</em></h1>
  <p class="sub">4 e-books em PDF, 1 capítulo bônus, 82 questões com gabarito comentado e 5 modelos de redação comentados.</p></div>
- <div class="cta"><a class="b" id="buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span id="pr"></span></a><span class="small">Pagamento seguro pela Kiwify</span></div>
+ <div class="cta"><a class="b" id="buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span id="pr"> · R$ 67</span></a><span class="small">Pagamento seguro pela Kiwify</span></div>
  <div class="fan" aria-label="Os 4 e-books e o bônus"><img class="f1" src="e1.webp" alt=""><img class="f2" src="e2.webp" alt=""><img class="f3" src="e3.webp" alt=""><img class="f4" src="e4.webp" alt=""><img class="f5" src="bn.webp" alt=""></div>
  <div class="nums">
   <div class="nm glass"><b data-n="4">4</b><span>e-books em PDF</span></div>
@@ -121,7 +124,7 @@ footer{padding:26px 18px 100px;text-align:center;color:var(--mu);font-size:13px}
  <div class="it glass rv"><img src="e3.webp" alt="E-book 3: Redação para concursos" loading="lazy"><div><h3>E-book 3 · Redação para concursos</h3><p>Introdução, desenvolvimento e conclusão, com exemplos e banco de argumentos.</p><span class="tag">5 modelos de redação comentados</span></div></div>
  <div class="it glass rv"><img src="e4.webp" alt="E-book 4: Estratégias de banca" loading="lazy"><div><h3>E-book 4 · Estratégias de banca</h3><p>Cebraspe, FGV, FCC, Vunesp e Cesgranrio, tempo de prova e pegadinhas.</p><span class="tag">Simulado com 30 questões comentadas</span></div></div>
  <div class="it glass bn rv"><img src="bn.webp" alt="Bônus: Gêneros, variação, figuras e palavras" loading="lazy"><div><h3>Bônus · Gêneros, variação, figuras e palavras</h3><p>Tipos de texto, variação linguística, figuras de linguagem e formação de palavras.</p><span class="tag">17 questões com gabarito comentado</span></div></div>
- <div class="cta rv"><a class="b buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span class="pr"></span></a></div>
+ <div class="cta rv"><a class="b buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span class="pr"> · R$ 67</span></a></div>
 </div></section>
 
 <section><div class="wrap"><div class="center rv"><p class="eb">Para quem é</p><h2>Feito para quem quer passar</h2></div>
@@ -137,10 +140,10 @@ footer{padding:26px 18px 100px;text-align:center;color:var(--mu);font-size:13px}
  <details class="glass rv"><summary>Ficou com alguma dúvida?</summary><p>Chame a professora no WhatsApp: <a href="https://wa.me/5562996546294" target="_blank" rel="noopener" style="color:var(--ac)">(62) 99654-6294</a>.</p></details>
 </div></section>
 
-<section><div class="wrap"><div class="fin glass rv"><h2>Comece a estudar do jeito certo</h2><p class="lead" style="margin-bottom:22px">Português e redação para concursos, sem complicação.</p><a class="b buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span class="pr"></span></a></div></div></section>
+<section><div class="wrap"><div class="fin glass rv"><h2>Comece a estudar do jeito certo</h2><p class="lead" style="margin-bottom:18px">Português e redação para concursos, sem complicação.</p><div class="price"><small>4 e-books + bônus, 82 questões e 5 modelos de redação</small><b><i>R$</i>67</b></div><a class="b buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span class="pr"> · R$ 67</span></a><br><div class="gar"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9fbd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Garantia de 7 dias</b>Se não gostar, você pede o dinheiro de volta em até 7 dias.</span></div></div></div></section>
 </main>
 <footer>© Prof.ª Fernanda Lara · Pagamento processado pela Kiwify · Site feito pela <a href="https://pulsart.com.br" target="_blank" rel="noopener">PULSART</a></footer>
-<div class="bar" id="bar"><a class="b buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span class="pr"></span></a></div>
+<div class="bar" id="bar"><a class="b buy" href="https://pay.kiwify.com.br/mtm2M7q" target="_blank" rel="noopener">Quero o método<span class="pr"> · R$ 67</span></a></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -148,7 +151,7 @@ const DB="https://pulsart-45f7c-default-rtdb.firebaseio.com/midia/fernandalara/"
 const rd=k=>fetch(DB+k+"/v.json").then(r=>r.ok?r.json():null).catch(()=>null);
 (async()=>{const[k,p]=await Promise.all([rd("l_kiwify"),rd("t_preco")]);
  if(typeof k==="string"&&/^https?:\/\//.test(k)){$$("a.b").forEach(a=>a.href=k)}
- if(typeof p==="string"&&p.trim()){$$("#pr,.pr").forEach(s=>s.textContent=" · "+p.trim().slice(0,30))}})();
+ })();
 /* revelar + contar */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});$$(".rv").forEach(e=>io.observe(e));
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,n=+el.dataset.n,pf=el.dataset.p||"",t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200),x=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=pf+x;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});$$("[data-n]").forEach(e=>co.observe(e));
