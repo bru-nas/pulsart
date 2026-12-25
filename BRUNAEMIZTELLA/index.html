@@ -451,13 +451,14 @@ footer{font-size:11.5px;color:var(--mut);margin-top:26px}
  #videos .wrap>.car{grid-column:2;grid-row:1/span 6;margin:0;--cw:300px;overflow:hidden}
  #videos .wrap>.dots{grid-column:2;grid-row:7}
  #videos .wrap>.count{grid-column:2;grid-row:8}
- /* Seu evento, do seu jeito: vídeo vertical ao lado do texto */
- section.hasbg.sob{display:grid;grid-template-columns:minmax(0,700px) min(440px,32vw);justify-content:center;column-gap:56px;padding-left:clamp(24px,4vw,60px)!important;padding-right:clamp(24px,4vw,60px)!important;align-items:center}
- section.hasbg.sob>.wrap{grid-column:1;grid-row:1;max-width:none;margin:0;padding:0;text-align:left}
- section.hasbg.sob>.wrap .eyebrow{justify-content:flex-start}
- section.hasbg.sob>.wrap h2,section.hasbg.sob>.wrap .lead{text-align:left;margin-left:0}
- section.hasbg.sob>.bgv{position:relative;inset:auto;grid-column:2;grid-row:1;width:min(440px,32vw);aspect-ratio:9/16;border-radius:26px;border:1px solid rgba(242,184,99,.4);box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden}
- section.hasbg.sob>.bgv:after{background:linear-gradient(rgba(10,8,6,.05),rgba(10,8,6,0) 50%,rgba(10,8,6,.3))}
+ /* Seu evento, do seu jeito: cards maiores (seção mais alta, vídeo de fundo aparece mais) */
+ section.hasbg.sob{padding-top:150px!important;padding-bottom:150px!important}
+ .sob .pillar{padding:44px 34px!important;min-height:270px}
+ .sob .pillar h3,.sob .pillar b{font-size:21px!important}
+ .sob .pillar p{font-size:16px!important;line-height:1.55}
+ .sob .pillar .ic,.sob .pillar i{transform:scale(1.25);transform-origin:left top;margin-bottom:12px}
+ .sob .stamp{margin-top:34px;font-size:20px}
+ .sob .bgv video{object-position:center 30%}
 }
 
 @media (min-width:700px){
