@@ -652,12 +652,4 @@ html body .ndc button b{font-size:.78rem;letter-spacing:.16em}
 html body .nd{margin-top:38px;gap:26px}
 @media(max-width:640px){html body .ndc button{width:100%}}
 </style>
-<style id="pgscss">
-#pgs{position:fixed;top:0;bottom:0;right:4px;width:3px;z-index:240;pointer-events:none;opacity:0;transition:opacity .5s}
-#pgs.v{opacity:1}
-#pgs b{position:absolute;right:1px;width:1px;top:0;height:60px;background:var(--gold);will-change:transform}
-
-</style>
-<div id="pgs" aria-hidden="true"><b></b></div>
-<script>(function(){var p=document.getElementById('pgs'),b=p.firstChild,t=0;function u(){t=0;var de=document.documentElement,h=innerHeight,s=Math.max(de.scrollHeight,document.body.scrollHeight);if(s<=h+2){p.classList.remove('v');return}p.classList.add('v');var bh=Math.max(48,h*h/s),y=(window.pageYOffset||de.scrollTop||0),tp=Math.min(1,Math.max(0,y/(s-h)))*(h-bh);b.style.height=bh+'px';b.style.transform='translateY('+tp+'px)'}function q(){if(!t)t=requestAnimationFrame(u)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('load',q);setInterval(q,1500);u()})();</script>
 </body></html>
