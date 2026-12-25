@@ -437,7 +437,35 @@ footer{font-size:11.5px;color:var(--mut);margin-top:26px}
 @media(max-width:600px){.car{margin:10px -20px 0}.rail{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;gap:12px;padding:18px 20px 24px;-webkit-overflow-scrolling:touch}.vcard{flex:none;width:min(62vw,240px);max-width:none;scroll-snap-align:start;border-radius:18px}.vcard .cap{font-size:.7rem}}
 @media(min-width:900px){.rail{gap:20px}.vcard .cap{font-size:.74rem}}
 </style>
-<style id="mfix">.modal{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.modal .sheet{margin:auto;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:max(28px,env(safe-area-inset-bottom))}</style></head>
+<style id="mfix">.modal{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.modal .sheet{margin:auto;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+/* desktop: lateral — texto/opções de um lado, vídeo vertical do outro */
+@media (min-width:1000px){
+ /* Cada formato ao vivo */
+ #videos .wrap{display:grid;grid-template-columns:minmax(0,480px) 320px;justify-content:center;column-gap:90px;align-items:center;max-width:1240px;text-align:left}
+ #videos .wrap>.eyebrow{grid-column:1;grid-row:1;justify-content:flex-start}
+ #videos .wrap>h2{grid-column:1;grid-row:2;text-align:left;margin-left:0;margin-right:0;max-width:none;justify-self:start}
+ #videos .wrap>.lead{grid-column:1;grid-row:3;text-align:left;margin-left:0}
+ #videos .wrap>.tabs{grid-column:1;grid-row:4;flex-wrap:wrap;overflow:visible;margin:22px 0 0;padding:0;justify-content:flex-start;width:100%}
+ #videos .wrap>.tabdesc{grid-column:1;grid-row:5;text-align:left;margin:14px 0 4px;max-width:none;width:100%}
+ #videos .wrap>.after{grid-column:1;grid-row:6;text-align:left;margin-top:18px}
+ #videos .wrap>.car{grid-column:2;grid-row:1/span 6;margin:0;--cw:300px;overflow:hidden}
+ #videos .wrap>.dots{grid-column:2;grid-row:7}
+ #videos .wrap>.count{grid-column:2;grid-row:8}
+ /* Seu evento, do seu jeito: vídeo vertical ao lado do texto */
+ section.hasbg.sob{display:grid;grid-template-columns:minmax(0,700px) min(440px,32vw);justify-content:center;column-gap:56px;padding-left:clamp(24px,4vw,60px)!important;padding-right:clamp(24px,4vw,60px)!important;align-items:center}
+ section.hasbg.sob>.wrap{grid-column:1;grid-row:1;max-width:none;margin:0;padding:0;text-align:left}
+ section.hasbg.sob>.wrap .eyebrow{justify-content:flex-start}
+ section.hasbg.sob>.wrap h2,section.hasbg.sob>.wrap .lead{text-align:left;margin-left:0}
+ section.hasbg.sob>.bgv{position:relative;inset:auto;grid-column:2;grid-row:1;width:min(440px,32vw);aspect-ratio:9/16;border-radius:26px;border:1px solid rgba(242,184,99,.4);box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden}
+ section.hasbg.sob>.bgv:after{background:linear-gradient(rgba(10,8,6,.05),rgba(10,8,6,0) 50%,rgba(10,8,6,.3))}
+}
+
+@media (min-width:700px){
+ #opts .opt{display:flex;flex-direction:column}
+ #opts .opt .tag{align-self:flex-start}
+ #opts .opt .price{margin-top:auto}
+}
+</style></head>
 <body>
 
 <script>{document.documentElement.classList.add("lock");setTimeout(function(){document.documentElement.classList.remove("lock");document.documentElement.classList.add("go")},25000)}</script>
@@ -509,7 +537,7 @@ footer{font-size:11.5px;color:var(--mut);margin-top:26px}
 <section class="vids" id="videos">
   <div class="wrap">
     <div class="eyebrow rv">Veja como é</div>
-    <h2 class="rv">Cada formato <em>ao vivo</em></h2>
+    <h2 class="rv">Cada formato<br><em>ao vivo</em></h2>
     <p class="lead rv">Toque no formato e veja um show de verdade.</p>
     <div class="tabs" id="tabs" role="tablist"></div>
     <p class="tabdesc" id="tabdesc"></p>
