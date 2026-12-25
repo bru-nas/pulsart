@@ -448,9 +448,11 @@ footer{font-size:11.5px;color:var(--mut);margin-top:26px}
  #videos .wrap>.tabs{grid-column:1;grid-row:4;flex-wrap:wrap;overflow:visible;margin:22px 0 0;padding:0;justify-content:flex-start;width:100%}
  #videos .wrap>.tabdesc{grid-column:1;grid-row:5;text-align:left;margin:20px 0 4px;max-width:none;width:100%;font-size:19px;line-height:1.55;color:#f1e6d3;background:rgba(242,184,99,.07);border:1px solid rgba(242,184,99,.28);border-left:4px solid #f2b863;border-radius:14px;padding:18px 22px;box-sizing:border-box}
  #videos .wrap>.after{grid-column:1;grid-row:6;text-align:left;margin-top:18px}
- #videos .wrap>.car{grid-column:2;grid-row:1/span 6;margin:0;--cw:270px;overflow:visible;min-width:0}
- #videos .rail,#videos .rail.un{padding:18px 6px 24px!important;scroll-padding:0 6px;justify-content:flex-start!important;gap:20px}
- #videos .vcard,#videos .vcard.on{transform:none!important;opacity:1!important;scroll-snap-align:start}
+ #videos .wrap>.car{grid-column:2;grid-row:1/span 6;margin:0;--cw:280px;overflow:hidden;min-width:0}
+ #videos .rail,#videos .rail.un{display:flex!important;justify-content:flex-start!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;padding:18px calc(50% - var(--cw)/2) 24px!important;gap:14px!important;scroll-padding:0!important}
+ #videos .vcard{width:var(--cw)!important;min-width:var(--cw)!important;flex:0 0 var(--cw)!important;transform:scale(.84)!important;opacity:.45!important;scroll-snap-align:center!important}
+ #videos .vcard.on{transform:none!important;opacity:1!important}
+ #videos .car{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
  #videos .wrap>.dots{grid-column:2;grid-row:7}
  #videos .wrap>.count{grid-column:2;grid-row:8}
  /* Seu evento, do seu jeito: cards maiores (seção mais alta, vídeo de fundo aparece mais) */
