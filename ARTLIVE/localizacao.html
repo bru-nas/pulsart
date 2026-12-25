@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><script>(function(){try{var sn=sessionStorage.getItem("artlive-in"),rl=(performance.getEntriesByType("navigation")[0]||{}).type==="reload",ext=!(function(){try{var u=new URL(document.referrer);var d=function(p){return p.replace(/[^\/]*$/,"")};return u.host===location.host&&d(u.pathname)===d(location.pathname)}catch(e){return false}})();var ls=+(localStorage.getItem("artlive-seen")||0),aw=Date.now()-ls>300000;var mk=function(){try{localStorage.setItem("artlive-seen",Date.now())}catch(e){}};addEventListener("pagehide",mk);var gone=function(){var l=+(localStorage.getItem("artlive-seen")||0);return l&&Date.now()-l>300000};document.addEventListener("visibilitychange",function(){if(document.hidden)mk();else if(gone())location.reload()});addEventListener("pageshow",function(e){if(e.persisted&&gone())location.reload()});mk();if(!sn||rl||ext||aw||/iP(hone|ad|od)/.test(navigator.userAgent))document.documentElement.classList.add("gt","lk")}catch(e){}})();</script>
+<html lang="pt-BR"><head><meta charset="utf-8"><script>(function(){try{var sn=sessionStorage.getItem("artlive-in"),rl=(performance.getEntriesByType("navigation")[0]||{}).type==="reload",ext=!(function(){try{var u=new URL(document.referrer);var d=function(p){return p.replace(/[^\/]*$/,"")};return u.host===location.host&&d(u.pathname)===d(location.pathname)}catch(e){return false}})();var ls=+(localStorage.getItem("artlive-seen")||0),aw=Date.now()-ls>300000;var mk=function(){try{localStorage.setItem("artlive-seen",Date.now())}catch(e){}};addEventListener("pagehide",mk);var gone=function(){var l=+(localStorage.getItem("artlive-seen")||0);return l&&Date.now()-l>300000};document.addEventListener("visibilitychange",function(){if(document.hidden)mk();else if(gone())location.reload()});addEventListener("pageshow",function(e){if(e.persisted&&gone())location.reload()});mk();if(!sn||rl||ext||aw||/iP(hone|ad|od)/.test(navigator.userAgent))document.documentElement.classList.add("gt","lk")}catch(e){}})();</script><style id="gcvcss">#gcv{display:none}html.gt #gcv{display:block;position:fixed;inset:0;z-index:2147483000;background:radial-gradient(ellipse at 50% 42%,rgba(70,56,30,.5),transparent 62%),linear-gradient(#0d0d0a,#13130f)}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Localização · Artlive</title>
 <meta name="robots" content="noindex">
@@ -817,7 +817,7 @@ header .menu:before,header .menu:after{left:calc(50% - 9px)!important;top:50%!im
 .sbl b:after{content:"";position:absolute;left:0;top:-45%;width:1px;height:45%;background:linear-gradient(180deg,transparent,#fff7dc,transparent);animation:sblf 3.6s ease-in-out infinite}
 @keyframes sblf{0%{top:-45%}100%{top:110%}}
 html:has(#ov.on) #pgs{opacity:0!important}
-#mgs{display:none}html:has(#ov.on) #mgs{display:block}</style></head><body id="top">
+#mgs{display:none}html:has(#ov.on) #mgs{display:block}</style></head><body id="top"><div id="gcv"></div>
 <div class="scene subpg">
 <header>
  <a class="logo" href="index.html" aria-label="Artlive"><img src="logo-nav.png" alt="Artlive"></a>
@@ -885,7 +885,7 @@ const start=()=>{if(!want||duck)return;wa();try{ctx&&ctx.resume&&ctx.resume()}ca
 const stop=()=>{fadeTo(0,450,()=>a.pause())};
 const first=e=>{if(gate&&!gate.hidden)return;if(e&&e.target&&e.target.closest&&e.target.closest("#amb"))return;["pointerdown","touchend","keydown","click"].forEach(t=>removeEventListener(t,first,true));start()};
 ["pointerdown","touchend","keydown","click"].forEach(t=>addEventListener(t,first,true));
-const showGate=()=>{if(!gate)return;gate.hidden=false;document.documentElement.classList.add("lk")};
+const rmcv=()=>{var c=document.getElementById("gcv");c&&c.remove()};setTimeout(rmcv,4000);const showGate=()=>{if(!gate){rmcv();return}gate.hidden=false;document.documentElement.classList.add("lk");requestAnimationFrame(rmcv)};
 const dissolve=()=>{const c=document.getElementById("gc"),im=document.getElementById("ga");if(!c||!im||!im.naturalWidth)return 0;
 const st=im.parentNode.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),W=st.width,H=st.height,cw=W*1.6,ch=H*1.8;c.width=cw*dpr;c.height=ch*dpr;const x=c.getContext("2d");x.scale(dpr,dpr);
 const o=document.createElement("canvas");const sw=Math.round(W),sh=Math.round(H);o.width=sw;o.height=sh;const ox=o.getContext("2d");ox.drawImage(im,0,0,sw,sh);const d=ox.getImageData(0,0,sw,sh).data;
