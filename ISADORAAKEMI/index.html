@@ -17,8 +17,8 @@ html{scroll-behavior:smooth}body{background:#f0e3d3 url(t/paper3.jpg);background
 .trunk{position:absolute;top:0;left:calc(var(--s) * -60px);width:calc(var(--s) * 504px);max-width:none;height:auto}
 .canopy{position:absolute;top:-30px;left:80px;width:1040px;z-index:2;pointer-events:none}
 .hero{position:relative;height:1010px;z-index:3}
-.hero .ph{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 94%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 94%,transparent 100%);position:absolute;left:250px;top:25px;height:880px;z-index:3}
-.hero .t{position:absolute;left:690px;top:350px;width:660px;z-index:5;text-align:left}
+.hero .ph{;position:absolute;left:110px;top:55px;height:870px;z-index:3;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 30px))}
+.hero .t{position:absolute;left:700px;top:390px;width:640px;z-index:5;text-align:left}
 .logo{display:block;width:660px;max-width:none;margin-left:0}
 .eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--cor);font-weight:400;margin-top:26px}
 .hero h2{font:400 44px/1.06 CG,serif;margin-top:16px;letter-spacing:-.01em}
@@ -55,6 +55,9 @@ html{scroll-behavior:smooth}body{background:#f0e3d3 url(t/paper3.jpg);background
 @keyframes cd3{from{opacity:0;transform:translateY(-40px) scaleX(-1)}to{opacity:1;transform:scaleX(-1)}}
 @keyframes cd4{from{opacity:0;transform:translateY(40px) scale(-1,-1)}to{opacity:1;transform:scale(-1,-1)}}}
 .vc.v{cursor:pointer}.vc.playing:after{opacity:0;transition:opacity .3s}.vc.v:after{transition:opacity .3s}.pb{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25);z-index:3}.pb b{display:block;height:100%;width:0;background:#b3474f}.vc.v.playing span{opacity:0}
+#petals{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+#petals i{position:absolute;top:-30px;border-radius:150% 0 150% 0;background:linear-gradient(135deg,#f6c3cb,#e58a9a);opacity:.85;animation:pf linear infinite}
+@keyframes pf{0%{transform:translate3d(0,-30px,0) rotate(0)}25%{transform:translate3d(40px,28vh,0) rotate(120deg)}50%{transform:translate3d(-30px,58vh,0) rotate(250deg)}75%{transform:translate3d(36px,86vh,0) rotate(340deg)}100%{transform:translate3d(-10px,112vh,0) rotate(460deg)}}
 body.lock{overflow:hidden}
 .open{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center;padding:30px 0 20px}
 .open .stmt{padding:0;text-align:left}.open .stmt h2{font-size:96px;line-height:1.02}.open .stmt p{margin-left:0;font-size:38px;max-width:30ch}.open .stmt .eyebrow{font-size:16px}
@@ -65,7 +68,7 @@ body.lock{overflow:hidden}
 .stmt h2{font:400 76px/1.04 CG,serif;margin-top:16px}.stmt h2 em{font-style:italic;font-weight:600;color:var(--cor)}
 .stmt p{font:italic 400 31px/1.3 Corm,serif;color:var(--vio);margin:18px auto 0;max-width:34ch}.stmt .eyebrow{font-size:13px}
 .dv{display:block;position:relative;z-index:4;width:calc(100% + var(--pad) + 90px);max-width:none;margin:30px 0 20px calc(var(--pad) * -1);pointer-events:none}.dv.f{transform:scaleX(-1)}
-.bio{min-height:860px;padding-bottom:0}.bio>*:not(.kim){max-width:56%}.bio .kim{max-width:none}.hf{position:absolute;z-index:4;pointer-events:none}.hf.a{right:70px;top:225px;width:250px;transform:scaleX(-1) rotate(8deg)}.hf.b{right:230px;top:640px;width:210px;transform:rotate(-12deg)}.hf.c{right:24px;top:370px;width:170px;transform:scaleX(-1) rotate(18deg)}
+.bio{min-height:860px;padding-bottom:0}.bio>*:not(.kim){max-width:56%}.bio .kim{max-width:none}.hf{position:absolute;z-index:4;pointer-events:none}.hf.a{display:none;right:70px;top:225px;width:250px;transform:scaleX(-1) rotate(8deg)}.hf.b{display:none;right:230px;top:640px;width:210px;transform:rotate(-12deg)}.hf.c{display:none;right:24px;top:370px;width:170px;transform:scaleX(-1) rotate(18deg)}
 .fl{position:absolute;z-index:2;pointer-events:none;width:200px}
 .fl.f0{left:10px;top:1300px;width:190px;transform:rotate(-10deg)}
 .fl.f1{left:-30px;top:1800px;width:170px;transform:rotate(12deg)}
@@ -115,12 +118,12 @@ footer a{color:inherit;border-bottom:1px solid var(--ln);text-decoration:none}
 body{font-size:16px}
 .canopy{width:470px;left:-20px;top:-20px}
 .hero{height:auto;padding:0}
-.hero .t{position:relative;left:auto;top:auto;width:auto;padding:190px 28px 0 68px}
-.logo{width:360px;margin-left:-10px}
+.hero .t{position:relative;left:auto;top:auto;width:auto;padding:190px 0 0 34px}
+.logo{width:316px;margin-left:0}
 .eyebrow{margin-top:18px}
 .hero h2{font-size:34px}.hero p{font-size:19px}
-.hero .ph{position:relative;left:auto;top:auto;height:auto;width:96%;margin:20px 0 0 2%;display:block}
-.branch{position:relative;left:auto;top:auto;width:200%;max-width:none;margin:-62px 0 0 -8%}
+.hero .ph{position:relative;left:auto;top:auto;height:auto;width:104%;margin:10px 0 0 -2%;display:block;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 70px));}
+.branch{position:relative;left:auto;top:auto;width:200%;max-width:none;margin:-165px 0 0 -8%}
 .body{padding:10px 24px 0 var(--pad)}
 .sec{padding:36px 0}
 .kim{background:url(t/kimono2.jpg) 35% 50%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 92%,transparent 100%);left:34px;right:-95px;top:70px;bottom:70px;width:auto;height:auto;aspect-ratio:auto;opacity:.5}.bio h2{font-size:30px}.bio p{font-size:16px}
@@ -137,9 +140,9 @@ footer{padding:24px 20px 34px 68px}
  <img class="canopy" src="t/canS2.png" alt="">
  <header class="hero">
   <div class="t">
-   <img class="logo" src="t/logo_d.png" alt="Isadora Akemi">
+   <img class="logo" src="t/logo_e.png" alt="Isadora Akemi">
   </div>
-  <img class="ph" src="t/dress3.png" alt="Isadora Akemi">
+  <img class="ph" src="t/hero_cut.png" alt="Isadora Akemi">
   <img class="hf a" src="t/fl2.png" alt=""><img class="hf b" src="t/fl2.png" alt=""><img class="hf c" src="t/fl2.png" alt="">
   <img class="branch" src="t/branch2.png" alt="">
  </header>
@@ -160,4 +163,4 @@ footer{padding:24px 20px 34px 68px}
  </div>
  <footer>© Isadora Akemi. Todos os direitos reservados.<br><a>Política de Privacidade</a></footer>
 </div>
-<script>function tf(){var a=document.querySelector(".trunk"),b=document.querySelector(".trunk.t2");if(a&&b)b.style.top=(a.getBoundingClientRect().height-2)+"px"}window.addEventListener("load",tf);window.addEventListener("resize",tf);tf()</script><script>(function(){var i=document.getElementById("intro");function go(){i.classList.add("out");document.body.classList.remove("lock");setTimeout(function(){i.remove()},1100)}setTimeout(go,4200);i.addEventListener("click",go);var v=document.getElementById("tv"),bx=document.getElementById("vv"),pb=bx.querySelector(".pb b");bx.addEventListener("click",function(){if(v.paused){v.play()}else{v.pause()}});v.addEventListener("play",function(){bx.classList.add("playing")});v.addEventListener("pause",function(){bx.classList.remove("playing")});v.addEventListener("ended",function(){bx.classList.remove("playing")});v.addEventListener("timeupdate",function(){if(v.duration)pb.style.width=(v.currentTime/v.duration*100)+"%"});})()</script></body></html>
+<script>function tf(){var a=document.querySelector(".trunk"),b=document.querySelector(".trunk.t2");if(a&&b)b.style.top=(a.getBoundingClientRect().height-2)+"px"}window.addEventListener("load",tf);window.addEventListener("resize",tf);tf()</script><script>(function(){var i=document.getElementById("intro");function go(){i.classList.add("out");document.body.classList.remove("lock");setTimeout(function(){i.remove()},1100)}setTimeout(go,4200);i.addEventListener("click",go);var pe=document.createElement("div");pe.id="petals";var N=window.innerWidth<761?9:16;for(var k=0;k<N;k++){var p=document.createElement("i"),z=9+Math.random()*10;p.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+(z*.8)+"px;animation-duration:"+(11+Math.random()*12)+"s;animation-delay:-"+(Math.random()*20)+"s;opacity:"+(.5+Math.random()*.4);pe.appendChild(p)}document.body.appendChild(pe);var v=document.getElementById("tv"),bx=document.getElementById("vv"),pb=bx.querySelector(".pb b");bx.addEventListener("click",function(){if(v.paused){v.play()}else{v.pause()}});v.addEventListener("play",function(){bx.classList.add("playing")});v.addEventListener("pause",function(){bx.classList.remove("playing")});v.addEventListener("ended",function(){bx.classList.remove("playing")});v.addEventListener("timeupdate",function(){if(v.duration)pb.style.width=(v.currentTime/v.duration*100)+"%"});})()</script></body></html>
