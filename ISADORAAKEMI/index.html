@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isadora Akemi | Cantora &amp; Intérprete</title><meta name="description" content="Isadora Akemi, cantora e intérprete multicultural: japonês, coreano, italiano, inglês, português e espanhol.">
+<style>
+@font-face{font-family:CG;src:url(t/cg500.woff2);font-weight:400 500}
+@font-face{font-family:CG;src:url(t/cg600i.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:Corm;src:url(t/cormorant-garamond-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:Jost;src:url(t/jost-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:Jost;src:url(t/jost-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Jost;src:url(t/jost-latin-500-normal.woff2);font-weight:500}
+:root{--hh:960px;--m1:150px;--m2:200px;--ink:#2a2420;--cor:#b3474f;--pink:#c98f93;--vio:#6e4a7e;--ln:rgba(110,74,126,.35);--s:1.3;--pad:210px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#f0e3d3}
+body{background:#f0e3d3 url(t/paper3.jpg);background-size:1400px;color:var(--ink);font:300 17px/1.75 Jost,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.page{position:relative;overflow:hidden}
+.clip{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.c1{-webkit-mask-image:linear-gradient(to bottom,#000 calc(var(--hh) - 80px),transparent calc(var(--hh) + 60px)),linear-gradient(to right,#000 0,#000 var(--m1),transparent var(--m2));mask-image:linear-gradient(to bottom,#000 calc(var(--hh) - 80px),transparent calc(var(--hh) + 60px)),linear-gradient(to right,#000 0,#000 var(--m1),transparent var(--m2))}
+.trunk{position:absolute;top:0;left:calc(var(--s) * -60px);width:calc(var(--s) * 504px);max-width:none;height:auto}
+.canopy{position:absolute;top:-30px;left:80px;width:1040px;z-index:2;pointer-events:none}
+.hero{position:relative;height:1010px;z-index:3}
+.hero .ph{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 94%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 94%,transparent 100%);position:absolute;left:250px;top:25px;height:880px;z-index:3}
+.hero .t{position:absolute;left:690px;top:350px;width:660px;z-index:5;text-align:left}
+.logo{display:block;width:660px;max-width:none;margin-left:0}
+.eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--cor);font-weight:400;margin-top:26px}
+.hero h2{font:400 44px/1.06 CG,serif;margin-top:16px;letter-spacing:-.01em}
+.hero h2 em{font-style:italic;font-weight:600;color:var(--cor)}
+.hero p{font:italic 400 22px/1.35 Corm,serif;color:var(--vio);margin-top:16px;max-width:30ch}
+.branch{position:absolute;left:0;top:780px;width:1366px;height:auto;z-index:4;pointer-events:none}
+.body{text-shadow:0 0 10px #f0e3d3,0 0 5px #f0e3d3,0 0 2px #f0e3d3,0 0 14px #f0e3d3;position:relative;z-index:3;padding:40px 0 0 var(--pad);padding-right:70px}
+.sec{padding:56px 0;position:relative;max-width:none}
+.k{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--cor);margin-bottom:14px;font-weight:400}
+.kim{position:absolute;right:0;top:10px;bottom:0;width:640px;background:url(t/kimono2.jpg) right bottom/contain no-repeat;opacity:.55;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 22%,#000 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 38%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 22%,#000 100%);mask-composite:intersect;z-index:0}
+.bio>*:not(.kim){position:relative;z-index:1}
+.trunk.t2{transform:scaleY(-1)}
+.vg{grid-template-columns:repeat(2,1fr)!important}.vg .vc.h{aspect-ratio:16/9}
+.spot{max-width:none!important;width:100%;padding:24px 28px!important}.spot .tr{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}.spot .tr i{width:38px;height:38px;background:#2a2a2a;border-radius:4px}.spot .tr u{flex:1;height:10px;background:#3a3535;border-radius:5px;max-width:60%}.spot .tr em{width:34px;height:8px;background:#2f2b2b;border-radius:4px}
+.vc.v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}.vc.ytf{aspect-ratio:16/9;padding:0}.vc.ytf iframe{width:100%;height:100%;border:0;display:block}
+.spot.sp2{padding:0!important;background:none;border-radius:12px;overflow:hidden}.sp2 iframe{width:100%;border:0;display:block;border-radius:12px}
+#intro{position:fixed;inset:0;z-index:9999;background:#efe3d2 url(t/paper3.jpg);background-size:1400px;overflow:hidden;transition:opacity 1s ease}
+#intro.out{opacity:0;pointer-events:none}
+#intro .ic{-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);position:absolute;left:50%;height:42vh;width:auto;max-width:none;opacity:0;transform:translateX(-50%)}
+#intro .it{top:0;animation:cin 1.6s .2s ease forwards}#intro .ib{bottom:0;transform:translateX(-50%) scaleY(-1);animation:cin2 1.6s .2s ease forwards}
+#intro .il{mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to right,#000 92%,transparent);mask-image:linear-gradient(to right,#000 92%,transparent);position:absolute;left:50%;top:50%;width:min(78vw,720px);transform:translate(-50%,-50%);opacity:0;animation:lin 1.4s 1s ease forwards}
+@keyframes cin{from{opacity:0;transform:translate(-50%,-40px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes cin2{from{opacity:0;transform:translateX(-50%) translateY(40px) scaleY(-1)}to{opacity:1;transform:translateX(-50%) scaleY(-1)}}
+@keyframes lin{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#intro .it2,#intro .ib2{display:none}
+@media(min-width:761px){#intro .it2,#intro .ib2{display:block}
+#intro .ic{height:54vh;-webkit-mask-image:none;mask-image:none}
+#intro .it{left:0;top:0;transform:none;animation:cd1 1.6s .2s ease forwards}
+#intro .ib{left:0;bottom:0;transform:scaleY(-1);animation:cd2 1.6s .2s ease forwards}
+#intro .it2{left:auto;right:0;top:0;transform:scaleX(-1);animation:cd3 1.6s .2s ease forwards}
+#intro .ib2{left:auto;right:0;bottom:0;transform:scale(-1,-1);animation:cd4 1.6s .2s ease forwards}
+@keyframes cd1{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+@keyframes cd2{from{opacity:0;transform:translateY(40px) scaleY(-1)}to{opacity:1;transform:scaleY(-1)}}
+@keyframes cd3{from{opacity:0;transform:translateY(-40px) scaleX(-1)}to{opacity:1;transform:scaleX(-1)}}
+@keyframes cd4{from{opacity:0;transform:translateY(40px) scale(-1,-1)}to{opacity:1;transform:scale(-1,-1)}}}
+body.lock{overflow:hidden}
+.open{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center;padding:30px 0 20px}
+.open .stmt{padding:0;text-align:left}.open .stmt h2{font-size:96px;line-height:1.02}.open .stmt p{margin-left:0;font-size:38px;max-width:30ch}.open .stmt .eyebrow{font-size:16px}
+.frm{position:relative;padding:0;width:380px;margin:0 auto}.frm .vc.v{width:100%;aspect-ratio:9/16;margin:0}
+.frm .bt,.frm .bb{position:absolute;left:-8%;width:116%;height:auto;z-index:2;pointer-events:none}.frm .bt{top:-6px}.frm .bb{bottom:-6px;transform:scaleX(-1) scaleY(-1)}
+.frm .fc{position:absolute;width:120px;z-index:3;pointer-events:none}.frm .c1{top:-26px;left:-48px}.frm .c2{top:-20px;right:-50px;transform:scaleX(-1)}.frm .c3{bottom:-24px;left:-50px;transform:scaleY(-1)}.frm .c4{bottom:-20px;right:-48px;transform:scale(-1,-1)}
+.stmt{text-align:center;padding:70px 0 20px}.stmt .eyebrow{margin:0}
+.stmt h2{font:400 76px/1.04 CG,serif;margin-top:16px}.stmt h2 em{font-style:italic;font-weight:600;color:var(--cor)}
+.stmt p{font:italic 400 31px/1.3 Corm,serif;color:var(--vio);margin:18px auto 0;max-width:34ch}.stmt .eyebrow{font-size:13px}
+.dv{display:block;position:relative;z-index:4;width:calc(100% + var(--pad) + 90px);max-width:none;margin:30px 0 20px calc(var(--pad) * -1);pointer-events:none}.dv.f{transform:scaleX(-1)}
+.bio{min-height:860px;padding-bottom:0}.bio>*:not(.kim){max-width:56%}.bio .kim{max-width:none}.hf{position:absolute;z-index:4;pointer-events:none}.hf.a{right:70px;top:225px;width:250px;transform:scaleX(-1) rotate(8deg)}.hf.b{right:230px;top:640px;width:210px;transform:rotate(-12deg)}.hf.c{right:24px;top:370px;width:170px;transform:scaleX(-1) rotate(18deg)}
+.fl{position:absolute;z-index:2;pointer-events:none;width:200px}
+.fl.f0{left:10px;top:1300px;width:190px;transform:rotate(-10deg)}
+.fl.f1{left:-30px;top:1800px;width:170px;transform:rotate(12deg)}
+.fl.f2{left:20px;top:2300px;width:200px;transform:rotate(-6deg)}
+.fl.f3{left:-20px;top:2750px;width:170px;transform:rotate(10deg)}
+.fl.f4{right:30px;top:1040px;width:190px;transform:scaleX(-1) rotate(-8deg)}
+.fl.f5{right:10px;top:2350px;width:200px;transform:scaleX(-1) rotate(8deg)}
+.fl.f6{right:30px;top:2960px;width:170px;transform:scaleX(-1) rotate(-12deg)}
+.vids,.gal{text-align:center}.vids h3,.gal h3{font:400 34px/1.15 CG,serif;margin-bottom:26px}
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.vg{grid-template-columns:2fr 1fr;align-items:center}.vg .vc.h{grid-column:1;grid-row:auto;width:100%}.vg .vc.v{grid-column:2;grid-row:auto;aspect-ratio:9/16;height:auto;width:100%}
+.vc{position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(60,30,40,.25)}.vc img{display:block;width:100%;height:100%;object-fit:cover}.vc.v img{object-position:center 40%}
+.vc.h{aspect-ratio:16/9}
+.vc:after{content:"";position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:rgba(240,227,211,.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23b3474f'/%3E%3C/svg%3E") center/34px no-repeat}
+.vc span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(30,15,25,.75));color:#f5e9dc;font:italic 400 17px/1.2 Corm,serif;text-align:left}
+.gg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.gg img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;box-shadow:0 8px 24px rgba(60,30,40,.22)}
+.leve{text-align:center;position:relative}.leve .dvb{display:block;width:calc(100% + var(--pad) + 70px);max-width:none;margin:0 0 30px calc(var(--pad) * -1);transform:scaleX(-1);pointer-events:none}
+.leve h3{font:400 44px/1.1 CG,serif}.leve h3 em{font-style:italic;font-weight:600;color:var(--cor)}
+.leve p.t{font:italic 400 24px/1.35 Corm,serif;color:var(--vio);max-width:38ch;margin:16px auto 30px}
+.kg{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:stretch}.kg img{display:block;width:100%;object-fit:cover;box-shadow:0 10px 30px rgba(60,30,40,.25)}
+.kg .a{grid-row:1/3;height:100%}.kg .b,.kg .c{aspect-ratio:16/10;height:auto}
+.leve .nfc{margin-top:26px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cor)}
+.vg{grid-template-columns:repeat(2,1fr)!important;align-items:start!important}.vg .vc.h{grid-column:auto!important;width:100%!important}
+.vc.yt{background:linear-gradient(135deg,#2a1a22,#6a2f3a);display:flex;align-items:flex-end;padding:14px}.vc.yt b{color:#f5e9dc;font:500 12px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.feat{text-align:center;padding:10px 0 0}.feat .vc.v{width:300px;max-width:100%;margin:0 auto;aspect-ratio:9/16}
+.spot{margin:22px auto 0;max-width:620px;background:#191414;color:#fff;text-align:left;padding:20px 24px;border-radius:12px}.spot .sl{display:flex;align-items:center;gap:8px;font:500 12px Jost;letter-spacing:.15em;text-transform:uppercase;color:#1db954}.spot .sl i{width:14px;height:14px;border-radius:50%;background:#1db954;display:block}.spot .st{font:400 24px CG,serif;margin-top:10px}.spot .ss{font:300 14px Jost;opacity:.7;margin-top:4px}
+.bio h2{font:400 40px/1.12 CG,serif;margin-bottom:22px}
+.bio h2 em{font-style:italic;font-weight:600;color:var(--cor)}
+.bio p{margin-bottom:18px;color:#3b322b;font-size:17.5px}.bio p b{font-weight:500}
+.lang{background:rgba(110,74,126,.09);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:48px 40px;text-align:center}
+.lang h3{font:italic 400 34px/1.2 Corm,serif;color:var(--vio)}
+.lang .ln{width:120px;height:1px;background:var(--pink);margin:14px auto 24px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.chips span{border:1px solid rgba(179,71,79,.45);padding:10px 20px;font-size:15px;letter-spacing:.08em;color:var(--ink);background:rgba(250,242,232,.55)}
+.occ{text-align:center}
+.occ h3{font:400 34px/1.15 CG,serif;margin-bottom:24px}
+.occ ul{list-style:none;display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--ln)}
+.occ li{padding:20px 8px;border-bottom:1px solid var(--ln);font:500 21px/1.2 Corm,serif;letter-spacing:.02em}
+.occ li:not(:nth-child(3n)){border-right:1px solid var(--ln)}
+.cta{text-align:center;padding-bottom:80px}
+.cta h2{font:400 40px/1.14 CG,serif;margin-bottom:30px}.cta h2 em{font-style:italic;font-weight:600;color:var(--cor)}
+.btn{display:inline-block;margin:0 6px 12px;padding:18px 34px;background:var(--ink);color:#fff;font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;text-decoration:none}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--cor)}
+footer{position:relative;z-index:3;border-top:1px solid var(--ln);padding:28px 20px 40px 210px;font-size:12px;letter-spacing:.08em;color:#7a6a5e}
+footer a{color:inherit;border-bottom:1px solid var(--ln);text-decoration:none}
+@media(max-width:760px){.open .stmt .eyebrow{font-size:13px}.open .stmt p{font-size:23px;max-width:34ch}.open{grid-template-columns:1fr;gap:34px}.open .stmt{text-align:center}.open .stmt h2{font-size:34px}.open .stmt p{margin-left:auto}.frm{width:78%}.frm .fc{width:84px}.frm .c1{left:-30px}.frm .c2{right:-30px}.frm .c3{left:-30px}.frm .c4{right:-30px}.vg{grid-template-columns:1fr!important}.vg .vc.h{width:100%!important}.leve h3{font-size:32px}.leve p.t{font-size:20px}.leve .dvb{width:200%;margin-left:-60px}.kg{grid-template-columns:1fr}.kg .a{grid-row:auto;height:auto;aspect-ratio:1/1}.vg{grid-template-columns:1fr}.vg .vc.h{grid-column:1}.vg .vc.v{grid-column:1;aspect-ratio:9/16;width:62%;margin:0 auto}.gg{grid-template-columns:1fr 1fr}.vids h3,.gal h3{font-size:28px}.trunk{left:-14px;width:240px}.fl.f0{left:-18px;top:1900px;width:100px;transform:rotate(-8deg)}.fl.f1{left:-14px;top:2800px;width:100px;transform:rotate(-8deg)}.fl.f2{left:-18px;top:3700px;width:100px;transform:rotate(-8deg)}.fl.f3{left:-14px;top:4600px;width:100px;transform:rotate(-8deg)}.fl.f4{right:-10px;top:2150px;width:100px;transform:scaleX(-1) rotate(-8deg)}.fl.f5{right:-10px;top:3500px;width:100px;transform:scaleX(-1) rotate(-8deg)}.fl.f6{right:-8px;top:5300px;width:100px;transform:scaleX(-1) rotate(-8deg)}.hf{display:none}.bio{min-height:0}.bio>*:not(.kim){max-width:none}.stmt{padding:40px 0 10px}.stmt h2{font-size:34px}.stmt p{font-size:19px}.stmt .eyebrow{font-size:11px}.dv{width:200%;margin-left:-60px}
+:root{--s:.5;--pad:72px;--hh:1000px;--m1:60px;--m2:90px}
+body{font-size:16px}
+.canopy{width:470px;left:-20px;top:-20px}
+.hero{height:auto;padding:0}
+.hero .t{position:relative;left:auto;top:auto;width:auto;padding:190px 28px 0 68px}
+.logo{width:360px;margin-left:-10px}
+.eyebrow{margin-top:18px}
+.hero h2{font-size:34px}.hero p{font-size:19px}
+.hero .ph{position:relative;left:auto;top:auto;height:auto;width:96%;margin:20px 0 0 2%;display:block}
+.branch{position:relative;left:auto;top:auto;width:200%;max-width:none;margin:-62px 0 0 -8%}
+.body{padding:10px 24px 0 var(--pad)}
+.sec{padding:36px 0}
+.kim{background:url(t/kimono2.jpg) 62% 30%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0,#000 5%,#000 95%,transparent 100%);left:-72px;right:-24px;top:-20px;bottom:-20px;width:auto;opacity:.42}.bio h2{font-size:30px}.bio p{font-size:16px}
+.lang{padding:34px 16px}.lang h3{font-size:27px}
+.chips span{padding:9px 14px;font-size:14px}
+.occ h3{font-size:28px}.occ ul{grid-template-columns:1fr 1fr}.occ li{font-size:18px;padding:16px 6px}
+.occ li:not(:nth-child(3n)){border-right:0}.occ li:nth-child(odd){border-right:1px solid var(--ln)}
+.cta h2{font-size:30px}.btn{display:block;margin:0 0 12px;text-align:center}
+footer{padding:24px 20px 34px 68px}
+}
+</style></head><body class="lock"><div id="intro"><img class="ic it" src="t/canI.png" alt=""><img class="ic ib" src="t/canI.png" alt=""><img class="ic it2" src="t/canI.png" alt=""><img class="ic ib2" src="t/canI.png" alt=""><img class="il" src="t/logo_n.jpg" alt="Isadora Akemi"></div>
+<div class="page">
+ <div class="clip c1"><img class="trunk" src="t/trunk_strip4.png" alt=""><img class="trunk t2" src="t/trunk_strip4.png" alt=""></div>
+ <img class="canopy" src="t/canS2.png" alt="">
+ <header class="hero">
+  <div class="t">
+   <img class="logo" src="t/logo_d.png" alt="Isadora Akemi">
+  </div>
+  <img class="ph" src="t/dress3.png" alt="Isadora Akemi">
+  <img class="hf a" src="t/fl2.png" alt=""><img class="hf b" src="t/fl2.png" alt=""><img class="hf c" src="t/fl2.png" alt="">
+  <img class="branch" src="t/branch2.png" alt="">
+ </header>
+ <img class="fl f0" src="t/fl2.png" alt=""><img class="fl f1" src="t/fl2.png" alt=""><img class="fl f2" src="t/fl2.png" alt=""><img class="fl f3" src="t/fl2.png" alt=""><img class="fl f4" src="t/fl2.png" alt=""><img class="fl f5" src="t/fl2.png" alt=""><img class="fl f6" src="t/fl2.png" alt="">
+ <div class="body">
+  <section class="sec open"><div class="frm"><div class="vc v" id="vv"><video id="tv" src="t/toro.mp4" poster="t/v3.jpg" playsinline preload="none" controls></video></div></div><div class="stmt"><div class="eyebrow">Cantora &amp; Intérprete</div><h2>A música transforma <em>ambientes.</em></h2><p>A voz certa emociona e eterniza momentos inesquecíveis.</p></div></section>
+  <section class="sec bio"><div class="kim"></div><div class="k">Sobre</div><h2>Sou Isadora Akemi, <em>cantora e intérprete.</em></h2>
+   <p>Acredito que cada ocasião merece uma apresentação pensada de forma única e especial.</p>
+   <p>Com um repertório <b>versátil e multicultural</b>, interpreto canções em japonês, coreano, italiano, inglês, português e espanhol, transitando por diferentes estilos musicais e culturas. Cada apresentação é preparada de acordo com a proposta do evento, o ambiente e a experiência que você deseja proporcionar aos seus convidados.</p>
+   <p>Do romantismo dos casamentos à sofisticação dos eventos corporativos, de celebrações intimistas a restaurantes, festivais e grandes palcos, levo minha voz, sensibilidade e emoção para diferentes momentos e públicos.</p>
+   <p>Meu objetivo é fazer da música parte especial da sua ocasião, criando uma experiência que encante, emocione e permaneça na memória.</p></section>
+  <section class="sec lang"><h3>Uma voz, muitas culturas</h3><div class="ln"></div><div class="chips"><span>日本語</span><span>한국어</span><span>Italiano</span><span>English</span><span>Português</span><span>Español</span></div></section>
+  <section class="sec occ"><h3>Para cada ocasião</h3><ul><li>Casamentos</li><li>Eventos corporativos</li><li>Celebrações intimistas</li><li>Restaurantes</li><li>Festivais</li><li>Grandes palcos</li></ul></section>
+  <section class="sec leve"><img class="dvb" src="t/branch2.png" alt=""><h3>Leve a Isadora Akemi <em>aonde for</em></h3><p class="t">Um mini CD de chaveiro com a música dela. Aproxime o celular e ouça agora.</p><div class="kg"><img class="a" src="t/k1.jpg" alt=""><img class="b" src="t/k2.jpg" alt=""><img class="c" src="t/k3.jpg" alt=""></div><div class="spot sp2"><iframe src="https://open.spotify.com/embed/artist/3rrjAhVdElKbGgYb0Z4PF9?theme=0" height="352" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe></div><div class="nfc">NFC · aproximou, tocou</div><div style="margin-top:26px"><a class="btn">Quero o meu</a></div></section>
+  <section class="sec vids"><h3>Ao vivo</h3><div class="vg"><div class="vc h ytf"><iframe src="https://www.youtube.com/embed/GLNCRTHkyj4" title="Isadora Akemi" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="vc h ytf"><iframe src="https://www.youtube.com/embed/fIaz1rTawtU" title="Isadora Akemi" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div></section>
+  <section class="sec gal"><h3>Galeria</h3><div class="gg"><img src="t/g1.jpg" alt=""><img src="t/g3.jpg" alt=""><img src="t/g4.jpg" alt=""><img src="t/g2.jpg" alt=""></div></section>
+  <section class="sec cta"><h2>Vamos fazer da sua ocasião um momento <em>ainda mais especial?</em></h2><a class="btn">Contratar show</a><a class="btn o">Ouvir uma palinha</a></section>
+ </div>
+ <footer>© Isadora Akemi. Todos os direitos reservados.<br><a>Política de Privacidade</a></footer>
+</div>
+<script>function tf(){var a=document.querySelector(".trunk"),b=document.querySelector(".trunk.t2");if(a&&b)b.style.top=(a.getBoundingClientRect().height-2)+"px"}window.addEventListener("load",tf);window.addEventListener("resize",tf);tf()</script><script>(function(){var i=document.getElementById("intro");function go(){i.classList.add("out");document.body.classList.remove("lock");setTimeout(function(){i.remove()},1100)}setTimeout(go,4200);i.addEventListener("click",go);var v=document.getElementById("tv");})()</script></body></html>
