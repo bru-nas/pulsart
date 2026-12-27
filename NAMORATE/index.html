@@ -559,11 +559,11 @@ footer{background:#060607}
 @media(min-width:900px){.hero .hlg{left:0;right:auto;top:96px;width:50%;padding-left:6vw;justify-content:flex-start}.hero .logo{width:min(30vw,470px)}}
 .nbio .nbf img{object-position:30% 40%}
 .dest .eb,.cal .eb,.red .eb{color:#f1e3a6;text-shadow:0 2px 14px #000}
-.hero .ph video{object-position:50% 50%;filter:sepia(1) saturate(.75) hue-rotate(-8deg) contrast(1.08) brightness(.9)}
+.hero .ph video{object-position:50% 50%;filter:none}
 @media(max-width:899px){
  .hero .ph{background:#0a0a0b}
  .hero .ph:before{content:"";position:absolute;inset:0;background:url(/NAMORATE/hero.webp) 50% 50%/cover;filter:grayscale(1) blur(26px) brightness(.26);transform:scale(1.3);display:none}
- .hero .ph video{position:absolute;left:0;right:0;top:0;transform:none;height:auto;aspect-ratio:390/400;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 90%,transparent 100%);object-fit:cover;object-position:66% 50%}
+ .hero .ph video{position:absolute;left:0;right:0;top:0;transform:none;height:auto;aspect-ratio:390/400;object-fit:cover;object-position:66% 50%}
 .hero{min-height:0!important;padding-top:min(102vw,460px)}
 .hero .ph{bottom:auto;height:min(102vw,460px)}
 .hero .ph:after{display:none}
@@ -577,7 +577,7 @@ footer{background:#060607}
 @media(max-width:899px){.hero .hlg{top:58px!important}.hero .ph:after{display:block!important;background:linear-gradient(180deg,rgba(4,4,5,.92) 0,rgba(4,4,5,.8) 20%,rgba(4,4,5,.4) 33%,rgba(4,4,5,0) 44%)!important}}
 .fmt .cen{min-height:0}
 .fmt{padding-top:84px!important}
-.fmt .bgp video{filter:saturate(.95) brightness(.95)!important;object-position:50% 42%!important}
+.fmt .bgp video{filter:none!important;object-position:50% 42%!important}
 .fmt .bgp:after{background:linear-gradient(#0a0a0b 0,rgba(10,10,11,0) 9%,rgba(10,10,11,.1) 40%,rgba(10,10,11,.5) 62%,rgba(10,10,11,.62) 90%,#0a0a0b 100%)!important}
 @media(max-width:899px){.fmt .bgp video{object-position:18% 50%!important}}
 .fmt .estr{background:linear-gradient(120deg,rgba(138,116,20,.92),rgba(194,162,58,.9) 45%,rgba(232,212,138,.88) 70%,rgba(194,162,58,.9))!important;border-color:#e8d48a!important;box-shadow:0 10px 40px rgba(0,0,0,.45)}
@@ -619,6 +619,20 @@ footer{background:#060607}
 .fq summary:after{content:"+";position:absolute;right:8px;top:50%;transform:translateY(-52%);color:#c2a23a;font-size:1.8rem;font-family:Inter,sans-serif;font-weight:300}
 .fq details[open] summary:after{content:"\2212"}
 .fq p{margin:0;padding:0 6px 22px;color:#cfc8b4;line-height:1.6}
+footer{position:relative;z-index:2}
+.cfg{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(max-width:899px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero .ph:before{display:block!important;content:"";position:absolute;left:0;right:0;top:auto;bottom:0;inset:auto 0 0 0;height:24%;background:linear-gradient(180deg,rgba(10,10,11,0),#0a0a0b)!important;filter:none!important;transform:none!important;z-index:2}}
+#glm{position:static!important;display:block!important;background:transparent!important;overflow:visible!important;padding:0!important;z-index:auto!important;inset:auto!important}
+#glm>h3,#glm .gx,#glm .gdica,#gabrir{display:none!important}
+#galeria .gl{margin-top:34px}
+.dest,.cal{isolation:isolate}
+.dest:before,.cal:before,.dest:after,.cal:after{content:"";position:absolute;left:0;right:0;height:150px;z-index:-1;pointer-events:none}
+.dest:before,.cal:before{top:0;background:linear-gradient(#0a0a0b,rgba(10,10,11,.6) 40%,rgba(10,10,11,0))}
+.dest:after,.cal:after{bottom:0;background:linear-gradient(rgba(10,10,11,0),rgba(10,10,11,.6) 60%,#0a0a0b)}
+.cta:after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(rgba(5,5,6,0),#060607);pointer-events:none}
+footer{padding-bottom:70px!important;border-top:0!important}
+@media(max-width:899px){.hero .ph video{height:100%!important;aspect-ratio:auto!important}}
 </style>
 </head><body><div id="nmfx" aria-hidden="true"></div>
 <script>document.documentElement.classList.add("lock");(function(){var H=document.documentElement,f=false;function go(){if(f)return;f=true;H.classList.add("go");H.classList.remove("lock");setTimeout(function(){H.classList.add("ui")},250);setTimeout(function(){H.classList.add("ui2")},350);setTimeout(function(){var s=document.getElementById("splash");if(s)s.style.display="none"},50)}setTimeout(go,3250);window.addEventListener("load",function(){setTimeout(go,3250)});window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrollY>260)},{passive:true});document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#splash"))go()})})();</script>
