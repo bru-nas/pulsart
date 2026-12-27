@@ -708,6 +708,16 @@ body.sgl{overflow:hidden}
 .rpit span{flex:1;min-width:0;overflow-wrap:anywhere}
 .rpit button{flex:0 0 auto;background:transparent;border:1px solid rgba(128,128,128,.6);color:inherit;border-radius:8px;padding:8px 12px;font:inherit;font-size:.85rem;cursor:pointer}
 #nmfx{inset:auto!important;left:0!important;top:0!important;width:100%!important;height:100vh!important;height:100lvh!important;transform:translate3d(0,0,0);backface-visibility:hidden;-webkit-backface-visibility:hidden;contain:strict}
+#sgm2{position:fixed;inset:0;z-index:9600;background:rgba(5,5,6,.9);display:none;padding:18px}
+#sgm2.on{display:flex;align-items:center;justify-content:center}
+#sgl2{list-style:none;margin:0;padding:0 4px 10px 0;overflow-y:auto;columns:2;column-gap:28px;scrollbar-width:thin;scrollbar-color:#c2a23a transparent}
+#sgl2 li{break-inside:avoid;border-bottom:1px solid rgba(255,255,255,.1)}
+#sgl2 a{display:flex;align-items:center;gap:10px;padding:12px 2px;color:#f3efe7;text-decoration:none;font-size:1rem}
+#sgl2 a:before{content:"\25B6";font-size:.62rem;color:#c2a23a;flex:0 0 auto}
+#sgl2 a:hover{color:#e8d48a}
+#sgl span.nl,#sgl2 span.nl{display:flex;align-items:center;gap:10px;padding:12px 2px;color:#f3efe7;font-size:1rem}
+#sgl2 span.nl:before{content:"";width:6px;height:6px;border-radius:50%;background:#c2a23a;flex:0 0 auto;margin:0 2px}
+@media(max-width:899px){#sgl2{columns:1}}
 </style>
 </head><body><div id="nmfx" aria-hidden="true"></div>
 <script>document.documentElement.classList.add("lock");(function(){var H=document.documentElement,f=false;function go(){if(f)return;f=true;H.classList.add("go");H.classList.remove("lock");setTimeout(function(){H.classList.add("ui")},250);setTimeout(function(){H.classList.add("ui2")},350);setTimeout(function(){var s=document.getElementById("splash");if(s)s.style.display="none"},50)}setTimeout(go,3250);window.addEventListener("load",function(){setTimeout(go,3250)});window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrollY>260)},{passive:true});document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#splash"))go()})})();</script>
@@ -760,11 +770,13 @@ body.sgl{overflow:hidden}
 
 <section class="rep sec" id="repertorio"><div class="wrap"><div class="cen"><div class="eb rv">Repertório</div><h2 class="st rv">Músicas da sua <em>cerimônia</em></h2><div class="orn rv"><i></i></div><p class="rv repd">Escolha o tipo de casamento e preencha o nome da música de cada momento.</p></div>
 <button type="button" class="sgc rv" id="sgo"><span class="sgt">Sugestões de músicas católicas e evangélicas</span><span class="sga">&#8250;</span></button>
+<button type="button" class="sgc rv" id="sgo2" hidden><span class="sgt">Sugestões de músicas populares nacionais e internacionais</span><span class="sga">&#8250;</span></button>
 <div class="repf rv" id="repf"><div class="cfgtabs" id="rtabs"><button type="button" data-t="igreja">Casamento na igreja</button><button type="button" data-t="ar">Casamento em buffet ou ao ar livre</button></div>
 <div class="repm" id="rmsg">Escolha o tipo de casamento para começar.</div>
 <div id="rbox" hidden><div class="rg"><div><label for="rn">Nomes dos noivos</label><input id="rn" autocomplete="off" maxlength="80"></div><div><label for="rd">Data do casamento</label><input id="rd" type="date"></div></div>
 <div class="rg" id="rlist"></div>
 <button class="btn b1" id="rgo" type="button" disabled>Enviar repertório pelo WhatsApp</button></div></div></div></section>
+<div id="sgm2" class="sgm" role="dialog" aria-modal="true" aria-label="Sugestões de músicas populares nacionais e internacionais"><div class="sgp"><button type="button" class="sgx" id="sgx2" aria-label="Fechar">&#10005;</button><h3>Sugestões de músicas populares nacionais e internacionais</h3><ol id="sgl2" class="sgl"></ol></div></div>
 <div id="sgm" role="dialog" aria-modal="true" aria-label="Sugestões de músicas católicas e evangélicas"><div class="sgp"><button type="button" class="sgx" id="sgx" aria-label="Fechar">&#10005;</button><h3>Sugestões de músicas católicas e evangélicas</h3><ol id="sgl"></ol></div></div>
 <section class="faq sec" id="perguntas"><div class="wrap"><div class="cen"><div class="eb rv">Dúvidas</div><h2 class="st rv">Perguntas <em>frequentes</em></h2><div class="orn rv"><i></i></div></div>
 <div class="fq rv"><details><summary>O som está incluso?</summary><p>Sim. Todos os valores já incluem o equipamento de som, caso seja necessário: mesa de som, microfones, 2 caixas de som, pedestais e cabos.</p></details><details><summary>Fora de Londrina o valor é diferente?</summary><p>Sim. Adicionamos o deslocamento, o pedágio e, dependendo da localização e do horário do evento, até hospedagem e alimentação dos músicos.</p></details><details><summary>Vocês vão para qualquer cidade?</summary><p>Depende da distância. O máximo que podemos garantir é 200 km de Londrina.</p></details><details><summary>Vocês têm uma lista de músicas pronta para selecionar?</summary><p>Sim.</p></details><details><summary>Posso escolher músicas que vocês não têm no repertório?</summary><p>Sim, porém não podem ser muitas.</p></details><details><summary>Quanto tempo antes do casamento preciso escolher o repertório?</summary><p>1 mês antes.</p></details><details><summary>Quantas músicas preciso escolher?</summary><p>Depende do local do casamento. Em buffets, locais ao ar livre ou igreja, pode variar de 6 até 12 músicas.</p></details><details><summary>Vocês fazem audição para escolher o repertório?</summary><p>Não.</p></details><details><summary>Posso fazer uma reunião presencial?</summary><p>Sim, podemos. Essa reunião seria apenas com o proprietário do grupo.</p></details></div></div></section>
@@ -2254,11 +2266,12 @@ ar:[["Entrada dos padrinhos"],["Entrada dos pais"],["Entrada do noivo"],["Entrad
 var N={igreja:"Casamento na igreja",ar:"Casamento em buffet ou ao ar livre"};
 var $=function(q){return document.querySelector(q)},tipo="",vals={igreja:{},ar:{}};
 var sgl=$("#sgl");function rsg(){sgl.textContent="";MUS.forEach(function(m){var li=document.createElement("li"),a=document.createElement("a");a.href=m[1];a.target="_blank";a.rel="noopener noreferrer";a.textContent=m[0];li.appendChild(a);sgl.appendChild(li)})}rsg();
-window.NMREP={def:MUS.slice(),get:function(){return MUS.slice()},set:function(l){MUS=l;rsg()}};
-var sgm=$("#sgm");function sg(o){sgm.classList.toggle("on",o);document.body.classList.toggle("sgl",o)}
-$("#sgo").onclick=function(){sg(true)};$("#sgx").onclick=function(){sg(false)};
+var MP=[],sgl2=$("#sgl2");function rsg2(){sgl2.textContent="";MP.forEach(function(m){var li=document.createElement("li"),a;if(m[1]){a=document.createElement("a");a.href=m[1];a.target="_blank";a.rel="noopener noreferrer"}else{a=document.createElement("span");a.className="nl"}a.textContent=m[0];li.appendChild(a);sgl2.appendChild(li)});$("#sgo2").hidden=!MP.length}rsg2();
+window.NMREP={def:MUS.slice(),get:function(){return MUS.slice()},set:function(l){MUS=l;rsg()},get2:function(){return MP.slice()},set2:function(l){MP=l;rsg2()}};
+var sgm=$("#sgm"),sgm2=$("#sgm2");function sg(o){sgm.classList.toggle("on",o);document.body.classList.toggle("sgl",o||sgm2.classList.contains("on"))}function sgb(o){sgm2.classList.toggle("on",o);document.body.classList.toggle("sgl",o||sgm.classList.contains("on"))}
+$("#sgo").onclick=function(){sg(true)};$("#sgx").onclick=function(){sg(false)};$("#sgo2").onclick=function(){sgb(true)};$("#sgx2").onclick=function(){sgb(false)};sgm2.addEventListener("click",function(e){if(e.target===sgm2)sgb(false)});
 sgm.addEventListener("click",function(e){if(e.target===sgm)sg(false)});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")sg(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){sg(false);sgb(false)}});
 function chk(){var ok=false;if(tipo){L[tipo].forEach(function(f,i){var v=$("#rf"+i);if(v&&v.value.trim())ok=true})}$("#rgo").disabled=!ok}
 function draw(){var box=$("#rbox"),lst=$("#rlist");lst.textContent="";
  if(!tipo){box.hidden=true;$("#rmsg").hidden=false;return}
@@ -2302,7 +2315,7 @@ var tabs=Q("#tabs2"),ctrB=tabs&&Q('button[data-p="ctr"]',tabs),ctrP=Q('#v-app .p
 if(tabs&&ctrB&&ctrP&&window.NMREP){
  var b=document.createElement("button");b.dataset.p="rp";b.textContent="Repertório";tabs.insertBefore(b,ctrB);
  var d=document.createElement("div");d.className="pane";d.dataset.p="rp";
- d.innerHTML='<div class="box"><h3>Repertório</h3><p class="h">Lista "Sugestões de músicas católicas e evangélicas" que aparece no site. Tire ou inclua músicas: ao tocar, já muda no site.</p><div id="rp-list"></div></div><div class="box"><h3>Incluir música</h3><label>Nome da música</label><input id="rp-n" maxlength="80" autocomplete="off"><label>Link do YouTube</label><input id="rp-u" inputmode="url" autocapitalize="off" placeholder="https://youtu.be/..." autocomplete="off"><div class="er" id="rp-e"></div><button class="bt" id="rp-a" type="button">Incluir música</button></div><div class="box"><button class="bt o" id="rp-o" type="button">Voltar à lista original</button></div>';
+ d.innerHTML='<div class="box"><h3>Repertório</h3><p class="h">Lista "Sugestões de músicas católicas e evangélicas" que aparece no site. Tire ou inclua músicas: ao tocar, já muda no site.</p><div id="rp-list"></div></div><div class="box"><h3>Incluir música</h3><label>Nome da música</label><input id="rp-n" maxlength="80" autocomplete="off"><label>Link do YouTube</label><input id="rp-u" inputmode="url" autocapitalize="off" placeholder="https://youtu.be/..." autocomplete="off"><div class="er" id="rp-e"></div><button class="bt" id="rp-a" type="button">Incluir música</button></div><div class="box"><button class="bt o" id="rp-o" type="button">Voltar à lista original</button></div><div class="box"><h3>Músicas populares nacionais e internacionais</h3><p class="h">Segundo card do site: "Sugestões de músicas populares nacionais e internacionais". Ele só aparece no site depois que você incluir a primeira música. O link é opcional: sem link, aparece só o nome.</p><div id="rq-list"></div></div><div class="box"><h3>Incluir música popular</h3><label>Nome da música</label><input id="rq-n" maxlength="80" autocomplete="off"><label>Link (opcional)</label><input id="rq-u" inputmode="url" autocapitalize="off" placeholder="https://..." autocomplete="off"><div class="er" id="rq-e"></div><button class="bt" id="rq-a" type="button">Incluir música</button></div>';
  ctrP.parentNode.insertBefore(d,ctrP);
  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
  function desenhar(){var L=NMREP.get();Q("#rp-list").innerHTML=L.map(function(m,i){return '<div class="rpit"><span>'+esc(m[0])+'</span><button type="button" data-i="'+i+'">Tirar</button></div>'}).join("")||'<p class="h">Lista vazia.</p>'}
@@ -2318,7 +2331,19 @@ if(tabs&&ctrB&&ctrP&&window.NMREP){
   var L=NMREP.get();L.push([n,u]);this.disabled=true;if(await salvar(L)){Q("#rp-n").value="";Q("#rp-u").value=""}this.disabled=false};
  Q("#rp-o").onclick=async function(){if(!confirm("Voltar à lista original de músicas?"))return;this.disabled=true;var er=Q("#rp-e");
   try{await dbPut("midia/"+PAGE.art+"/repertorio",null);NMREP.set(NMREP.def.slice());desenhar()}catch(x){er.textContent="Não foi possível voltar à lista original. Entre de novo e tente."}this.disabled=false};
- desenhar();
+ function desenhar2(){var L=NMREP.get2();Q("#rq-list").innerHTML=L.map(function(m,i){return '<div class="rpit"><span>'+esc(m[0])+(m[1]?'':' <small>(sem link)</small>')+'</span><button type="button" data-i="'+i+'">Tirar</button></div>'}).join("")||'<p class="h">Nenhuma música ainda. O card não aparece no site.</p>'}
+ async function salvar2(L){var er=Q("#rq-e");er.textContent="";
+  try{if(L.length)await dbPut("midia/"+PAGE.art+"/repertorio2",{v:JSON.stringify(L),ts:TS});else await dbPut("midia/"+PAGE.art+"/repertorio2",null);NMREP.set2(L);desenhar2();return true}
+  catch(x){er.textContent=x.status===401||x.status===403?"Não foi possível salvar (sua sessão pode ter expirado). Feche o painel e entre de novo.":"Erro ao salvar. Verifique a internet.";return false}}
+ function link2(v){v=(v||"").trim();if(!v)return"";if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v))v="https://"+v;if(!/^https?:\/\/\S+$/i.test(v))return null;return v.replace(/[?&](si|is|feature)=[^&]*/g,"")}
+ Q("#rq-list").addEventListener("click",async function(e){var t=e.target.closest("button");if(!t||t.disabled)return;var L=NMREP.get2(),i=+t.dataset.i;
+  if(!confirm('Tirar "'+L[i][0]+'" da lista do site?'))return;t.disabled=true;L.splice(i,1);if(!await salvar2(L))t.disabled=false});
+ Q("#rq-a").onclick=async function(){var er=Q("#rq-e"),n=Q("#rq-n").value.replace(/\s+/g," ").trim(),u=link2(Q("#rq-u").value);
+  if(!n){er.textContent="Digite o nome da música.";return}if(u===null){er.textContent="Esse link não parece válido. Cole o link completo (começando com https://) ou deixe em branco.";return}
+  var L=NMREP.get2();L.push([n,u]);this.disabled=true;if(await salvar2(L)){Q("#rq-n").value="";Q("#rq-u").value=""}this.disabled=false};
+ desenhar();desenhar2();
+ dbGet("midia/"+PAGE.art+"/repertorio2/v").then(function(v){if(typeof v!=="string")return;var L=JSON.parse(v);
+  if(Array.isArray(L)&&L.every(function(m){return Array.isArray(m)&&typeof m[0]==="string"&&(m[1]===""||/^https?:\/\//.test(m[1]))})){NMREP.set2(L.map(function(m){return[m[0].slice(0,80),m[1]]}));desenhar2()}}).catch(function(){});
  /* lista salva vale para todo visitante */
  dbGet("midia/"+PAGE.art+"/repertorio/v").then(function(v){if(typeof v!=="string")return;var L=JSON.parse(v);
   if(Array.isArray(L)&&L.every(function(m){return Array.isArray(m)&&typeof m[0]==="string"&&/^https:\/\//.test(m[1])})){NMREP.set(L.map(function(m){return[m[0].slice(0,80),m[1]]}));desenhar()}}).catch(function(){})}
