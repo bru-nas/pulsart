@@ -589,6 +589,22 @@ footer{background:#060607}
 .fmt .plano .btn{padding:9px 12px!important;font-size:.64rem!important;letter-spacing:.12em;min-width:0;width:auto!important;margin:0}
 .fmt .fgt{margin:22px 0 10px}
 .fmt .estr{padding:14px!important}.fmt .estr h3{font-size:1.1rem}}
+.fmt .fgt,.fmt .fmts{display:none!important}
+.cfg{max-width:760px;margin:26px auto 0;background:rgba(14,14,16,.84);border:1px solid rgba(194,162,58,.55);padding:22px 20px;backdrop-filter:blur(3px)}
+.cfgtabs{display:flex;gap:8px;margin-bottom:14px}
+.cfgtabs button{flex:1;background:transparent;border:1px solid rgba(194,162,58,.5);color:#e8d48a;padding:12px 8px;font:600 .72rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.cfgtabs button.on{background:linear-gradient(100deg,#8a7414,#e8d48a 45%,#c2a23a 70%,#f1e3a6);color:#16130a;border-color:transparent}
+.cfgd{color:#cfc8b4;font-size:.9rem;text-align:center;margin:0 0 14px}
+.cfgch{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.cfgch button{background:rgba(255,255,255,.04);border:1px solid rgba(194,162,58,.4);color:#f3efe7;padding:13px 10px;font:500 .95rem Inter,sans-serif;cursor:pointer;text-align:center}
+.cfgch button.on{background:rgba(194,162,58,.28);border-color:#e8d48a;color:#fff;box-shadow:inset 0 0 0 1px #e8d48a}
+.cfgch button.on:before{content:"\2713  "}
+.cfgres{margin-top:18px;border-top:1px solid rgba(194,162,58,.35);padding-top:16px;text-align:center}
+.cfgsel{color:#f3efe7;font-family:var(--fh,serif);font-size:1.1rem;line-height:1.3;min-height:1.4em}
+.cfgp{font-family:var(--fh,serif);font-weight:700;font-size:2.3rem;color:#c2a23a;margin:8px 0 14px}
+.cfgp.sm{font-size:1.1rem;font-weight:400;color:#cfc8b4}
+.cfgres .btn{width:100%;max-width:420px}
+@media(max-width:899px){.cfg{margin-top:14px;padding:16px 12px}.cfgch{grid-template-columns:1fr 1fr}.cfgch button{padding:12px 6px;font-size:.88rem}}
 </style>
 </head><body><div id="nmfx" aria-hidden="true"></div>
 <script>document.documentElement.classList.add("lock");(function(){var H=document.documentElement,f=false;function go(){if(f)return;f=true;H.classList.add("go");H.classList.remove("lock");setTimeout(function(){H.classList.add("ui")},250);setTimeout(function(){H.classList.add("ui2")},350);setTimeout(function(){var s=document.getElementById("splash");if(s)s.style.display="none"},50)}setTimeout(go,3250);window.addEventListener("load",function(){setTimeout(go,3250)});window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrollY>260)},{passive:true});document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#splash"))go()})})();</script>
@@ -629,6 +645,9 @@ footer{background:#060607}
 
 <section class="fmt" id="formatos"><div class="bgp" aria-hidden="true"><video data-m="fmt" data-bg autoplay muted loop playsinline preload="auto" src="/NAMORATE/v/formatos.mp4" aria-hidden="true"></video></div>
 <div class="wrap"><div class="cen"><div class="eb rv">Valores</div><h2 class="st rv">Formatos</h2><div class="orn rv"><i></i></div></div>
+<div class="cfg rv" id="cfg"><div class="cfgtabs"><button type="button" class="on" data-m="a">Voz e instrumentos</button><button type="button" data-m="b">Instrumental</button></div>
+<p class="cfgd" id="cfg-d"></p><div class="cfgch" id="cfg-ch"></div>
+<div class="cfgres"><div class="cfgsel" id="cfg-sel"></div><div class="cfgp" id="cfg-p"></div><button class="btn b1" id="cfg-go" type="button">Contratar</button></div></div>
 <h3 class="fgt rv">Voz e instrumentos</h3>
 <div class="fmts five"><div class="plano rv"><h3>Voz e Violão</h3><div class="preco">R$ 1.000</div><button class="btn b1" data-open type="button">Contratar</button></div><div class="plano rv"><h3>Voz, violão e violino</h3><div class="preco">R$ 1.400</div><button class="btn b1" data-open type="button">Contratar</button></div><div class="plano rv"><h3>Voz, violão, violino e teclado</h3><div class="preco">R$ 1.800</div><button class="btn b1" data-open type="button">Contratar</button></div><div class="plano rv"><h3>Voz masculina com violão, voz feminina, violino e teclado</h3><div class="preco">R$ 2.200</div><button class="btn b1" data-open type="button">Contratar</button></div><div class="plano rv"><h3>Voz masculina com violão, voz feminina, violino, saxofone e teclado</h3><div class="preco">R$ 2.600</div><button class="btn b1" data-open type="button">Contratar</button></div></div>
 <h3 class="fgt rv">Formação instrumental</h3>
@@ -2093,4 +2112,24 @@ setInterval(function(){bgs.forEach(function(v){v.muted=true;if(viva(v)){if(v.pau
  b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.getAttribute("data-y")+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Vídeo do Grupo Musical Namorate"></iframe>';
 })});
 })();</script>
+<script id="cfgjs">(function(){
+var F=FORMATOS,$=function(q){return document.querySelector(q)};
+var M={a:{d:"Voz masculina já incluída. Marque o que mais você quer.",it:[["violão","Violão"],["violino","Violino"],["teclado","Teclado"],["voz feminina","Voz feminina"],["saxofone","Saxofone"]],pre:["violão"],pf:"Voz"},
+b:{d:"Escolha no mínimo 3 instrumentos.",it:[["violino","Violino"],["violoncelo","Violoncelo"],["violão","Violão"],["teclado","Teclado"],["saxofone","Saxofone"]],pre:["violino","violoncelo","teclado"],pf:"Instrumental"}};
+var mode="a",sel={a:M.a.pre.slice(),b:M.b.pre.slice()};
+function preco(){var n=sel[mode].length;
+ if(mode==="a"){if(n<1)return 0;var a=[F["Voz e Violão"],F["Voz, violão e violino"],F["Voz, violão, violino e teclado"],F["Voz masculina com violão, voz feminina, violino e teclado"],F["Voz masculina com violão, voz feminina, violino, saxofone e teclado"]];return a[n-1]}
+ if(n<3)return 0;var p3=F["Instrumental: violino, violoncelo e teclado"],p5=F["Instrumental: violino, violoncelo, violão, saxofone e teclado"];return p3+(p5-p3)/2*(n-3)}
+function txt(){var l=sel[mode].slice();if(mode==="a")l.unshift("voz");var t=l.join(", ");t=t.replace(/, ([^,]*)$/," e $1");return mode==="b"?"Instrumental: "+t:t.charAt(0).toUpperCase()+t.slice(1)}
+function draw(){var m=M[mode];$("#cfg-d").textContent=m.d;var c=$("#cfg-ch");c.textContent="";
+ m.it.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[1];if(sel[mode].indexOf(x[0])>-1)b.className="on";
+  b.onclick=function(){var i=sel[mode].indexOf(x[0]);if(i>-1)sel[mode].splice(i,1);else sel[mode].push(x[0]);draw()};c.appendChild(b)});
+ var v=preco(),p=$("#cfg-p"),g=$("#cfg-go");
+ if(v){p.className="cfgp";p.textContent="R$ "+v.toLocaleString("pt-BR");$("#cfg-sel").textContent=txt();g.disabled=false;g.style.opacity=1}
+ else{p.className="cfgp sm";p.textContent=mode==="b"?"Escolha pelo menos 3 instrumentos":"Escolha pelo menos 1 instrumento";$("#cfg-sel").textContent="";g.disabled=true;g.style.opacity=.45}}
+document.querySelectorAll(".cfgtabs button").forEach(function(b){b.onclick=function(){mode=b.dataset.m;document.querySelectorAll(".cfgtabs button").forEach(function(o){o.classList.toggle("on",o===b)});draw()}});
+$("#cfg-go").onclick=function(){var v=preco();if(!v)return;var z=(typeof MEUZAP!=="undefined"&&MEUZAP)||"5543999925073";
+ var m="Olá! Vim pelo site do Grupo Musical Namorate e quero contratar o formato: *"+txt()+"* — R$ "+v.toLocaleString("pt-BR")+" (som incluso). Gostaria de combinar os detalhes.";
+ window.location.href="https://wa.me/"+z+"?text="+encodeURIComponent(m)};
+draw()})();</script>
 </body></html>
