@@ -308,42 +308,16 @@ footer img{width:min(46vw,200px)!important}
 .hero .gl2{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important}
 .hero .logo{width:min(86vw,560px)!important;height:auto!important}
 .vbg video{filter:grayscale(.85) contrast(1.05)}
-/* foto horizontal inteira, sem preto por cima */
-.hero .ph:after{display:none!important}
-.hero .ph{left:0!important}
-.hero .ph img{filter:none!important}
-.hero .gl2{padding:0!important}
-@media(max-width:899px){
- .hero{min-height:0!important;display:block!important;position:relative}
- .hero .ph{position:relative!important;inset:auto!important}
- .hero .ph img{height:auto!important;width:100%!important;object-fit:initial!important;display:block}
- .hero .hc{position:absolute!important;left:0;right:0;top:34%;padding:0 14px!important}
- .hero .logo{width:min(70vw,300px)!important;margin:0!important}
- .hero .hc{text-align:left!important}
-}
 @media(min-width:900px){
- .hero .ph img{object-position:50% 30%!important}
- .hero .hc{padding:0 28px!important}
- .hero .logo{width:min(36vw,500px)!important}
+.hero{display:block!important;position:relative;min-height:100svh!important}
+.hero .ph{position:absolute!important;inset:0!important;left:0!important}
+.hero .ph img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 30%!important;filter:none!important}
+.hero .ph:after{content:"";position:absolute;left:0;right:0;top:0;bottom:auto!important;height:42%;background:linear-gradient(180deg,rgba(11,11,14,.88) 0,rgba(11,11,14,.55) 45%,rgba(11,11,14,0) 100%)!important}
+.hero .hc{position:absolute!important;left:0;right:0;top:0;padding:18px 22px 0!important;text-align:left!important;max-width:none!important;margin:0!important;z-index:2}
+.hero .gl2{padding:0!important;width:auto!important}
+.hero .logo{width:min(30vw,440px)!important;margin:0!important}
 }
-@media(max-width:899px){
- .hero{display:flex!important;flex-direction:column;padding-top:64px;background:#0b0b0e}
- .hero .hc{position:static!important;order:-1;padding:0 18px 14px!important;text-align:center!important}
- .hero .logo{width:min(82vw,360px)!important;margin:0 auto!important}
- .hero .ph{order:0}
-}
-/* final: foto cobre tudo, logo no topo com degradê só em cima */
-.hero{display:block!important;position:relative;padding-top:0!important;min-height:100svh!important;background:#0b0b0e}
-.hero .ph{position:absolute!important;inset:0!important;left:0!important;order:0}
-.hero .ph img{width:100%!important;height:100%!important;object-fit:cover!important}
-.hero .ph:after{display:block!important;content:"";position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(180deg,rgba(11,11,14,.88) 0,rgba(11,11,14,.55) 45%,rgba(11,11,14,0) 100%)!important;inset:auto 0 auto 0!important;bottom:auto!important}
-.hero .hc{position:absolute!important;left:0;right:0;top:0;order:0;padding:18px 22px 0!important;text-align:left!important;z-index:2}
-.hero .logo{width:min(74vw,420px)!important;margin:0!important}
-@media(max-width:899px){.hero{min-height:92svh!important}.hero .ph img{object-position:74% 30%!important}.hero .hc{padding:22px 16px 0!important;text-align:left!important}.hero .logo{width:min(66vw,280px)!important}}
-@media(min-width:900px){.hero{min-height:100svh!important}.hero .ph img{object-position:50% 30%!important}.hero .logo{width:min(30vw,440px)!important}}
-@media(max-width:899px){.hero{min-height:100svh!important}.hero .logo{width:48vw!important;max-width:240px!important}.hero .hc{padding:24px 14px 0!important}}
-@media(max-width:899px){.hero .hc{padding:78px 14px 0!important;text-align:center!important}.hero .logo{width:72vw!important;max-width:340px!important;margin:0 auto!important}.hero .ph:after{height:46%!important}}
-@media(max-width:899px){.hero .hc{padding:22px 12px 0!important;text-align:left!important}.hero .logo{width:54vw!important;max-width:260px!important;margin:0!important}.hero .ph:after{height:34%!important}}
+.vbg video{filter:grayscale(.85) contrast(1.05)}
 
 /* ===== painel escondido ===== */
 #pn{position:fixed;inset:0;z-index:1000;background:#101114;overflow:auto;display:none;color:#f1f1f3;font-family:'Nunito',system-ui,sans-serif}
