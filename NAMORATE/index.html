@@ -573,8 +573,8 @@ footer{background:#060607}
 @media(min-width:900px){.hero .ph video{transform:scale(1.32);transform-origin:70% 64%}}
 @media(min-width:900px){.hero .hlg .logo{width:min(34vw,520px)!important;filter:drop-shadow(0 4px 22px rgba(0,0,0,.95))}
 .hero .hlg:before{display:none;content:"";position:absolute;left:-6vw;right:-10vw;top:-60px;bottom:-60px;background:radial-gradient(ellipse at 45% 50%,rgba(4,4,5,.9) 0,rgba(4,4,5,.7) 42%,rgba(4,4,5,0) 72%);z-index:-1;pointer-events:none}}
-@media(min-width:900px){.hero .hlg{top:46px!important}.hero .ph:after{background:linear-gradient(180deg,rgba(4,4,5,.92) 0,rgba(4,4,5,.8) 16%,rgba(4,4,5,.5) 28%,rgba(4,4,5,0) 40%,rgba(4,4,5,0) 84%,#0a0a0b 100%)!important}}
-@media(max-width:899px){.hero .hlg{top:58px!important}.hero .ph:after{display:block!important;background:linear-gradient(180deg,rgba(4,4,5,.92) 0,rgba(4,4,5,.8) 20%,rgba(4,4,5,.4) 33%,rgba(4,4,5,0) 44%)!important}}
+@media(min-width:900px){.hero .hlg{top:46px!important}.hero .ph:after{background:linear-gradient(180deg,rgba(4,4,5,.92) 0,rgba(4,4,5,.85) 10%,rgba(4,4,5,.6) 16%,rgba(4,4,5,.25) 20%,rgba(4,4,5,0) 23%,rgba(4,4,5,0) 84%,#0a0a0b 100%)!important}}
+@media(max-width:899px){.hero .hlg{top:58px!important}.hero .ph:after{display:block!important;background:linear-gradient(180deg,rgba(4,4,5,.92) 0,rgba(4,4,5,.8) 14%,rgba(4,4,5,.45) 24%,rgba(4,4,5,0) 31%)!important}}
 .fmt .cen{min-height:0}
 .fmt{padding-top:84px!important}
 .fmt .bgp video{filter:none!important;object-position:50% 42%!important}
@@ -643,6 +643,14 @@ footer{padding-bottom:70px!important;border-top:0!important}
 .red{background:linear-gradient(#0a0a0b,#151518 50%,#1b1b1e)!important}
 .dest:before{display:none!important}
 .nbio:before,.nbio:after{display:none!important}
+.yt,.gal,.faq,.red{background:#0a0a0b!important}
+.cta:before{background:linear-gradient(#0a0a0b,rgba(10,10,11,.55) 45%,rgba(10,10,11,0))!important}
+@media(max-width:899px){.fmt .bgp video{transform:scale(1.38);transform-origin:20% 100%}
+.fmt .bgp:after{background:linear-gradient(#0a0a0b 0,#0a0a0b 5%,rgba(10,10,11,.8) 14%,rgba(10,10,11,.4) 24%,rgba(10,10,11,.1) 38%,rgba(10,10,11,.5) 62%,rgba(10,10,11,.62) 90%,#0a0a0b 100%)!important}}
+.fmt{padding-bottom:36px!important}
+.faq{padding-top:36px!important;padding-bottom:20px!important}
+.red{padding-top:20px!important;padding-bottom:56px!important}
+.fq{margin-top:18px!important}
 </style>
 </head><body><div id="nmfx" aria-hidden="true"></div>
 <script>document.documentElement.classList.add("lock");(function(){var H=document.documentElement,f=false;function go(){if(f)return;f=true;H.classList.add("go");H.classList.remove("lock");setTimeout(function(){H.classList.add("ui")},250);setTimeout(function(){H.classList.add("ui2")},350);setTimeout(function(){var s=document.getElementById("splash");if(s)s.style.display="none"},50)}setTimeout(go,3250);window.addEventListener("load",function(){setTimeout(go,3250)});window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrollY>260)},{passive:true});document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#splash"))go()})})();</script>
@@ -2156,7 +2164,7 @@ setInterval(function(){bgs.forEach(function(v){v.muted=true;if(viva(v)){if(v.pau
 var F=FORMATOS,$=function(q){return document.querySelector(q)};
 var M={a:{d:"Voz masculina já incluída. Marque o que mais você quer.",it:[["violão","Violão"],["violino","Violino"],["teclado","Teclado"],["voz feminina","Voz feminina"],["saxofone","Saxofone"]],pre:["violão"],pf:"Voz"},
 b:{d:"Escolha no mínimo 3 instrumentos.",it:[["violino","Violino"],["violoncelo","Violoncelo"],["violão","Violão"],["teclado","Teclado"],["saxofone","Saxofone"]],pre:["violino","violoncelo","teclado"],pf:"Instrumental"}};
-var mode="a",sel={a:M.a.pre.slice(),b:M.b.pre.slice()};
+var mode="a",sel={a:[],b:[]};
 function preco(){var n=sel[mode].length;
  if(mode==="a"){if(n<1)return 0;var a=[F["Voz e Violão"],F["Voz, violão e violino"],F["Voz, violão, violino e teclado"],F["Voz masculina com violão, voz feminina, violino e teclado"],F["Voz masculina com violão, voz feminina, violino, saxofone e teclado"]];return a[n-1]}
  if(n<3)return 0;var p3=F["Instrumental: violino, violoncelo e teclado"],p5=F["Instrumental: violino, violoncelo, violão, saxofone e teclado"];return p3+(p5-p3)/2*(n-3)}
