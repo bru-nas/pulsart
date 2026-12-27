@@ -2227,18 +2227,17 @@ setInterval(function(){bgs.forEach(function(v){v.muted=true;if(viva(v)){if(v.pau
 })();</script>
 <script id="cfgjs">(function(){
 var F=FORMATOS,$=function(q){return document.querySelector(q)};
-var M={a:{d:"Obrigatório: um instrumento de base, como violão ou teclado.",it:[["violão","Violão"],["violino","Violino"],["teclado","Teclado"],["voz feminina","Voz feminina"],["saxofone","Saxofone"]],pre:["violão"],pf:"Voz"},
+var M={a:{d:"Obrigatório: um instrumento de base, como violão ou teclado.",it:[["violão","Violão"],["violino","Violino"],["teclado","Teclado"],["voz feminina","Voz feminina"],["voz masculina","Voz masculina"],["saxofone","Saxofone"]],pre:["violão"],pf:"Voz"},
 b:{d:"Escolha no mínimo 3 instrumentos. Obrigatório: um instrumento de base (violão ou teclado) em toda formação.",it:[["violino","Violino"],["violoncelo","Violoncelo"],["violão","Violão"],["teclado","Teclado"],["saxofone","Saxofone"],["bateria","Bateria"],["trompete","Trompete"],["flauta","Flauta"]],pre:["violino","violoncelo","teclado"],pf:"Instrumental"}};
-var mode="a",sel={a:[],b:[]},vm=false;function base(){var l=sel[mode];return l.indexOf("violão")>-1||l.indexOf("teclado")>-1}
+var mode="a",sel={a:[],b:[]};function base(){var l=sel[mode];return l.indexOf("violão")>-1||l.indexOf("teclado")>-1}
 function preco(){var n=sel[mode].length;
  if(!base())return 0;
- if(mode==="a"){if(vm)n++;if(n<1)return 0;var ex=n>5?n-5:0;if(n>5)n=5;var a=[F["Voz e Violão"],F["Voz, violão e violino"],F["Voz, violão, violino e teclado"],F["Voz masculina com violão, voz feminina, violino e teclado"],F["Voz masculina com violão, voz feminina, violino, saxofone e teclado"]];return a[n-1]+ex*300}
+ if(mode==="a"){if(n<1)return 0;var ex=n>5?n-5:0;if(n>5)n=5;var a=[F["Voz e Violão"],F["Voz, violão e violino"],F["Voz, violão, violino e teclado"],F["Voz masculina com violão, voz feminina, violino e teclado"],F["Voz masculina com violão, voz feminina, violino, saxofone e teclado"]];return a[n-1]+ex*300}
  if(n<3)return 0;var p3=F["Instrumental: violino, violoncelo e teclado"],p5=F["Instrumental: violino, violoncelo, violão, saxofone e teclado"];return p3+(p5-p3)/2*(n-3)}
-function txt(){var l=sel[mode].slice();if(mode==="a"){l.unshift("voz");if(vm)l.push("voz masculina")}var t=l.join(", ");t=t.replace(/, ([^,]*)$/," e $1");return mode==="b"?"Instrumental: "+t:t.charAt(0).toUpperCase()+t.slice(1)}
+function txt(){var l=sel[mode].slice();if(mode==="a"){l.unshift("voz")}var t=l.join(", ");t=t.replace(/, ([^,]*)$/," e $1");return mode==="b"?"Instrumental: "+t:t.charAt(0).toUpperCase()+t.slice(1)}
 function draw(){var m=M[mode];$("#cfg-d").textContent=m.d;var c=$("#cfg-ch");c.textContent="";
  m.it.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[1];if(sel[mode].indexOf(x[0])>-1)b.className="on";
   b.onclick=function(){var i=sel[mode].indexOf(x[0]);if(i>-1)sel[mode].splice(i,1);else sel[mode].push(x[0]);draw()};c.appendChild(b)});
- if(mode==="a"){var o=document.createElement("div");o.className="cfgopt";o.textContent="Opcional";c.appendChild(o);var vb=document.createElement("button");vb.type="button";vb.textContent="Voz masculina";if(vm)vb.className="on";vb.onclick=function(){vm=!vm;draw()};c.appendChild(vb)}
  var v=preco(),p=$("#cfg-p"),g=$("#cfg-go");
  if(v){p.className="cfgp";p.textContent="R$ "+v.toLocaleString("pt-BR");$("#cfg-sel").textContent=txt();g.disabled=false;g.style.opacity=1}
  else{p.className="cfgp sm";p.textContent=(mode==="b"&&sel.b.length<3)?"Escolha pelo menos 3 instrumentos":(!base()?"Inclua violão ou teclado (instrumento de base)":"Escolha pelo menos 1 instrumento");$("#cfg-sel").textContent="";g.disabled=true;g.style.opacity=.45}}
