@@ -2227,7 +2227,7 @@ b:{d:"Escolha no mínimo 3 instrumentos. Obrigatório: um instrumento de base (v
 var mode="a",sel={a:[],b:[]},vm=false;function base(){var l=sel[mode];return l.indexOf("violão")>-1||l.indexOf("teclado")>-1}
 function preco(){var n=sel[mode].length;
  if(!base())return 0;
- if(mode==="a"){if(n<1)return 0;var a=[F["Voz e Violão"],F["Voz, violão e violino"],F["Voz, violão, violino e teclado"],F["Voz masculina com violão, voz feminina, violino e teclado"],F["Voz masculina com violão, voz feminina, violino, saxofone e teclado"]];return a[n-1]}
+ if(mode==="a"){if(vm)n++;if(n>5)n=5;if(n<1)return 0;var a=[F["Voz e Violão"],F["Voz, violão e violino"],F["Voz, violão, violino e teclado"],F["Voz masculina com violão, voz feminina, violino e teclado"],F["Voz masculina com violão, voz feminina, violino, saxofone e teclado"]];return a[n-1]}
  if(n<3)return 0;var p3=F["Instrumental: violino, violoncelo e teclado"],p5=F["Instrumental: violino, violoncelo, violão, saxofone e teclado"];return p3+(p5-p3)/2*(n-3)}
 function txt(){var l=sel[mode].slice();if(mode==="a"){l.unshift("voz");if(vm)l.push("voz masculina")}var t=l.join(", ");t=t.replace(/, ([^,]*)$/," e $1");return mode==="b"?"Instrumental: "+t:t.charAt(0).toUpperCase()+t.slice(1)}
 function draw(){var m=M[mode];$("#cfg-d").textContent=m.d;var c=$("#cfg-ch");c.textContent="";
