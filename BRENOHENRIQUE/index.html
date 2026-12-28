@@ -2282,7 +2282,7 @@ var gimgs=[],grp=null,busy=false,A1=null,A2=null,aberto=false;
 function caixa(){var w=Math.min(innerWidth*.94,560),h=Math.min(innerHeight*.9,880);return{left:(innerWidth-w)/2,top:(innerHeight-h)/2,width:w,height:h}}
 function pausa(){$$("video").forEach(function(v){try{v.pause()}catch(e){}})}
 function atual(){return grp?Math.round(grp.scrollLeft/Math.max(1,grp.clientWidth)):0}
-function cont(){if(!grp)return;var t=$$(".vi",grp).length;num.textContent=(atual()+1)+" / "+t}
+function cont(){if(!grp)return;var t=$$(".vi:not(.vrm)",grp).length;num.textContent=(atual()+1)+" / "+t}
 function ir(d){if(!grp)return;grp.scrollBy({left:d*grp.clientWidth,behavior:"smooth"})}
 function abrir(card){
   if(busy||aberto)return;busy=true;aberto=true;
@@ -2416,4 +2416,77 @@ mk("‹",-1);mk("›",1);tr.insertAdjacentElement("afterend",nav)})();</script>
 <script id="mfixj">(function(){var v=window.visualViewport;function f(){var ms=document.querySelectorAll(".modal");for(var i=0;i<ms.length;i++){var m=ms[i],s=m.querySelector(".sheet");if(!m.classList.contains("on")){m.style.height="";m.style.top="";m.style.bottom="";if(s)s.style.maxHeight="";continue}if(v){m.style.bottom="auto";m.style.top=v.offsetTop+"px";m.style.height=v.height+"px";if(s)s.style.maxHeight=v.height+"px"}if(s)s.style.paddingBottom="120px"}}
 if(v){v.addEventListener("resize",f);v.addEventListener("scroll",f)}
 new MutationObserver(f).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
-document.addEventListener("focusin",function(e){var t=e.target;if(t&&t.closest&&t.closest(".sheet")){setTimeout(function(){try{t.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}},320)}});f()})();</script></body></html>
+document.addEventListener("focusin",function(e){var t=e.target;if(t&&t.closest&&t.closest(".sheet")){setTimeout(function(){try{t.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}},320)}});f()})();</script><script id="vdadd">(function(){
+ var st=document.createElement("style");st.textContent=".vi.vrm{display:none!important}.it.vrmv{opacity:.6}.it .vrbt{margin-top:8px}#vd-add{margin:0 0 14px}#vd-add .nota2{margin:10px 0 0}";document.head.appendChild(st);
+ const Q=(s,r)=>(r||document).querySelector(s),QA=(s,r)=>[].slice.call((r||document).querySelectorAll(s));
+ const MAXN=15,RM=new Set();
+ const GRP=()=>Q('#fxsrc .vgrp[data-g="banda"]');
+ const novos=()=>PAGE.midia.filter(m=>/^xn\d+$/.test(m.id));
+ const emGal=id=>{const e=Q('[data-m="'+id+'"]');return !!(e&&e.closest&&e.closest(".vgrp"))};
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ function marca(id,on){const e=Q('[data-m="'+id+'"]'),w=e&&e.closest&&e.closest(".vi");if(w)w.classList.toggle("vrm",!!on);if(on&&e){try{e.pause()}catch(_){}}}
+ function criar(id,nome,poster){
+   if(Q('[data-m="'+id+'"]'))return Q('[data-m="'+id+'"]');const g=GRP();if(!g)return null;
+   const w=document.createElement("div");w.className="vi";const v=document.createElement("video");
+   v.controls=true;v.playsInline=true;v.preload="none";v.dataset.m=id;v.dataset.x="1";v.setAttribute("aria-label",nome||"Vídeo");if(poster)v.poster=poster;
+   w.appendChild(v);g.appendChild(w);
+   if(!PAGE.midia.some(m=>m.id===id))PAGE.midia.push({id:id,tipo:"vid",label:nome||"Vídeo novo",grupo:"Vídeos adicionados",thumb:()=>v.poster||""});
+   return v}
+ async function publico(){
+   let K=null;try{K=await dbGet("midia/"+PAGE.art,"?shallow=true")}catch(_){return}
+   if(!K)return;
+   Object.keys(K).filter(k=>/^rm_xv\d+$/.test(k)).forEach(k=>{RM.add(k.slice(3));marca(k.slice(3),true)});
+   const ns=Object.keys(K).filter(k=>/^xn\d+$/.test(k)).sort((a,b)=>+a.slice(2)-+b.slice(2));
+   for(const id of ns){try{
+     const r=await Promise.all([dbGet("midia/"+PAGE.art+"/"+id+"/p"),dbGet("midia/"+PAGE.art+"/"+id+"/t")]);
+     criar(id,r[1]||"Vídeo",r[0]);PAGE.aplicar(id,{lazy:true,poster:r[0]})}catch(_){}}
+   if(window.desenharMidia&&Q("#vd-list"))try{desenharMidia()}catch(_){}}
+ window.__vdPublico=publico;publico();
+ const dm0=window.desenharMidia;
+ window.desenharMidia=function(){dm0.apply(this,arguments);try{extra()}catch(e){}};
+ function extra(){
+   const box=Q("#vd-list");if(!box)return;
+   let top=Q("#vd-add");if(!top){top=document.createElement("div");top.id="vd-add";box.parentNode.insertBefore(top,box)}
+   const n=novos().length,cheio=n>=MAXN,busy=top.dataset.busy==="1",ex0=Q("#vd-ex",top),keep=ex0?ex0.innerHTML:"";
+   top.innerHTML='<h3 style="margin:0 0 6px">Adicionar e remover vídeos</h3><p class="h">Você pode <b>adicionar até '+MAXN+' vídeos</b> novos. Já adicionados: <b>'+n+' de '+MAXN+'</b>. Cada vídeo tem no máximo 90 segundos e aparece no site em <b>Banda completa</b>, depois dos que já estavam.<br>Para <b>tirar</b> um vídeo do site, toque em <b>Remover</b> no vídeo que quiser da lista abaixo, tanto os que já estavam quanto os que você adicionou. Os que já estavam podem voltar a qualquer momento em <b>Mostrar de novo</b>.</p>'
+     +(cheio?'<p class="h"><b>Limite de '+MAXN+' vídeos novos atingido.</b> Remova um vídeo adicionado para poder colocar outro.</p>':'<label class="bt" style="margin:0;display:inline-block;cursor:pointer;text-align:center'+(busy?';opacity:.5;pointer-events:none':'')+'">Adicionar vídeo<input id="vd-new" type="file" accept="video/*" hidden></label>')
+     +'<div class="ex" id="vd-ex">'+keep+'</div>';
+   QA(".it",box).forEach(it=>{const id=it.dataset.id;if(!(emGal(id)||/^xn\d+$/.test(id)))return;
+     const rem=RM.has(id);it.classList.toggle("vrmv",rem);
+     const b=document.createElement("button");b.type="button";b.className="bt o vrbt";b.dataset.vr=rem?"m":"r";b.dataset.id=id;b.textContent=rem?"Mostrar de novo (está removido do site)":"Remover do site";
+     const ex=Q(".ex",it);it.insertBefore(b,ex)})}
+ document.addEventListener("click",async ev=>{
+   const b=ev.target.closest&&ev.target.closest("button[data-vr]");if(!b||b.disabled)return;
+   const id=b.dataset.id,a=b.dataset.vr,msg=Q("#vd-ex");
+   try{b.disabled=true;
+     if(/^xn\d+$/.test(id)){
+       if(!confirm("Remover este vídeo do site? Ele será apagado e não dá para desfazer."))return;
+       await dbPut("midia/"+PAGE.art+"/"+id,null);
+       const e=Q('[data-m="'+id+'"]'),w=e&&e.closest(".vi");if(w)w.remove();
+       const k=PAGE.midia.findIndex(m=>m.id===id);if(k>=0)PAGE.midia.splice(k,1);delete ST.midia[id]}
+     else if(a==="r"){
+       if(!confirm("Tirar este vídeo do site? Você pode colocar de volta depois em \"Mostrar de novo\"."))return;
+       await dbPut("midia/"+PAGE.art+"/rm_"+id,{v:"1",ts:TS});RM.add(id);marca(id,true)}
+     else{await dbPut("midia/"+PAGE.art+"/rm_"+id,null);RM.delete(id);marca(id,false)}
+     desenharMidia()}
+   catch(x){b.disabled=false;if(msg)msg.innerHTML='<p class="nota2">'+(x.status===401||x.status===403?"Não foi possível salvar (sua sessão pode ter expirado). Feche o painel e entre de novo.":"Erro ao salvar. Verifique a internet e tente de novo.")+'</p>'}});
+ document.addEventListener("change",async ev=>{
+   const inp=ev.target;if(!inp||inp.id!=="vd-new")return;const f=inp.files&&inp.files[0];inp.value="";if(!f)return;
+   const top=Q("#vd-add"),ex=()=>Q("#vd-ex");
+   if(novos().length>=MAXN){ex().innerHTML='<p class="nota2">Limite de '+MAXN+' vídeos novos atingido. Remova um para adicionar outro.</p>';return}
+   let id=null;for(let i=1;i<=MAXN;i++){const c="xn"+i;if(!PAGE.midia.some(m=>m.id===c)){id=c;break}}
+   if(!id)return;top.dataset.busy="1";
+   const msg=t=>{const e=ex();if(e)e.innerHTML='<p class="nota2">'+t+'</p><div class="prog"><i></i></div>'},
+         prog=p=>{const i=Q("#vd-ex .prog i");if(i)i.style.width=Math.round(p*100)+"%";const n=Q("#vd-ex .nota2");if(n){if(!n.dataset.b)n.dataset.b=n.textContent;n.textContent=n.dataset.b+" "+Math.round(p*100)+"%"}};
+   try{msg("Comprimindo o vídeo… mantenha a tela ligada.");
+     const r=await gravar(f,true,prog);const data=await lerBlob(r.blob);
+     const nome=(f.name||"Vídeo").replace(/\.[^.]+$/,"").slice(0,80)||"Vídeo";
+     msg("Enviando…");
+     const o={v:data,ts:TS,t:nome};if(r.poster)o.p=r.poster;
+     await dbPut("midia/"+PAGE.art+"/"+id,o);
+     criar(id,nome,r.poster);PAGE.aplicar(id,{lazy:true,poster:r.poster});ST.midia[id]=Date.now();
+     top.dataset.busy="";desenharMidia();
+     const e=ex();if(e)e.innerHTML='<p class="nota2">Pronto! O vídeo já está no site, em Banda completa.</p>'}
+   catch(x){top.dataset.busy="";desenharMidia();const e=ex();if(e)e.innerHTML='<p class="nota2">'+esc(x&&x.message&&x.constructor===Error?x.message:(x&&x.status===413?"Vídeo grande demais. Escolha um menor.":"Não consegui adicionar esse vídeo. Verifique a internet, escolha um vídeo de até 90 segundos e tente de novo."))+'</p>'}});
+})();</script>
+</body></html>
