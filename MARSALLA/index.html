@@ -1404,13 +1404,13 @@ setTimeout(fim,4400);
 
  <div id="v-prop" style="display:none">
   <div class="nopr"><button class="bt o" id="p-voltar" style="margin-top:0">← Voltar</button>
-   <button class="bt" id="p-pdf">Baixar PDF</button><button class="bt o" id="p-print">Imprimir</button><button class="bt o" id="p-zap">Compartilhar PDF</button><button class="bt o" id="p-copy">Copiar texto</button></div>
+   <button class="bt" id="p-pdf">Baixar PDF</button><button class="bt o" id="p-print" style="display:none">Imprimir</button><button class="bt o" id="p-zap" style="display:none">Compartilhar PDF</button><button class="bt o" id="p-copy" style="display:none">Copiar texto</button></div>
   <div id="propw"><div id="prop"></div></div>
  </div>
 
  <div id="v-ctr" style="display:none">
   <div class="nopr"><button class="bt o" id="r-voltar" style="margin-top:0">← Voltar</button>
-   <button class="bt" id="r-pdf">Baixar PDF</button><button class="bt o" id="r-print">Imprimir</button><button class="bt o" id="r-zap">Compartilhar PDF</button><button class="bt o" id="r-copy">Copiar texto</button></div>
+   <button class="bt" id="r-pdf">Baixar PDF</button><button class="bt o" id="r-print" style="display:none">Imprimir</button><button class="bt o" id="r-zap" style="display:none">Compartilhar PDF</button><button class="bt o" id="r-copy" style="display:none">Copiar texto</button></div>
   <div id="ctr"></div>
  </div>
 </div></div>
@@ -2828,7 +2828,7 @@ async function geraProposta(){
     return{blob:doc.output("blob"),nome:"Proposta_"+(nm(document.getElementById("pp-nome").value)||"Marsalla")+".pdf",txt:"Proposta de apresentação musical — Marsalla Eventos Musicais"};
   }finally{fr.remove()}
 }
-function baixar(r){var u=URL.createObjectURL(r.blob),a=document.createElement("a");a.href=u;a.download=r.nome;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},4000)}
+function baixar(r){var u=URL.createObjectURL(r.blob);if(/FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|; wv\)/i.test(navigator.userAgent)){window.open(u,"_blank");setTimeout(function(){URL.revokeObjectURL(u)},60000);return}var a=document.createElement("a");a.href=u;a.download=r.nome;a.rel="noopener";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},60000)}
 async function compartilhar(r){
   var cel=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/i.test(navigator.platform));
   if(!cel){baixar(r);return "baixou"}
