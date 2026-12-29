@@ -1515,7 +1515,7 @@ var cf=$("#cf");if(cf){
   function fechar(){lb.classList.remove("on","um");D.documentElement.classList.remove("lock");try{lv.pause()}catch(e){}lv.removeAttribute("src");lv.load()}
   $(".vx",lb).addEventListener("click",fechar);
   $(".vn",lb).addEventListener("click",function(){toca(cur+1)});
-  lv.addEventListener("ended",function(){if(!lb.classList.contains("um"))toca(cur+1)});
+  lv.addEventListener("ended",function(){try{lv.currentTime=0;lv.play()}catch(e){}});
   window.__abrirUm=function(src,poster){pauseAll(lv);lb.classList.add("on","um");D.documentElement.classList.add("lock");lv.src=src;lv.poster=poster||"";var p=lv.play();if(p&&p.catch)p.catch(function(){})};
   lb.addEventListener("click",function(e){if(e.target===lb)fechar()});
   D.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")fechar();if(e.key==="ArrowRight")toca(cur+1)});
