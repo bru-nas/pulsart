@@ -619,6 +619,7 @@ footer{border-top:0!important}
 #galeria{padding-top:44px!important;padding-bottom:36px!important}
 .pla.lt{padding-top:28px!important;padding-bottom:20px!important}
 .red.lt.wbg{padding-top:24px!important;padding-bottom:56px!important}
+html.lock #fab{display:none!important}
 </style></head><body>
 <script>document.documentElement.classList.add("lock");(function(){var H=document.documentElement,f=false;function go(){if(f)return;f=true;H.classList.add("go");H.classList.remove("lock");setTimeout(function(){H.classList.add("ui")},250);setTimeout(function(){H.classList.add("ui2")},350);setTimeout(function(){var s=document.getElementById("splash");if(s)s.style.display="none"},50)}setTimeout(go,3250);window.addEventListener("load",function(){setTimeout(go,3250)});window.addEventListener("scroll",function(){H.classList.toggle("sc",window.scrollY>260)},{passive:true});document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#splash"))go()})})();</script>
 <div class="splash" id="splash" aria-hidden="true"><div class="tvs"><img alt="" src="/SAMBADENEGO/logo.png"><div class="ldr"><i></i></div></div><div class="tvs r"><img alt="" src="/SAMBADENEGO/logo.png"><div class="ldr"><i></i></div></div></div>
@@ -1483,7 +1484,7 @@ if(nv){var nits=$$(".pv",nv),nn=nits.length,ncur=0,nc=$("#nvc");
 var cf0=$("#cf");if(cf0)vis.observe(cf0);
   
 var vc=$("#vcon");if(vc){var vv=$("video",vc);vv.controls=false;bindPlay(vc,vv,$(".vplay",vc));mkBar(vv,vc);vv.addEventListener("click",function(){if(!vc.classList.contains("on"))vv.play()})}
-var gb=$("#galbtn"),gm=$("#galm");if(gb&&gm){function gOpen(){gm.classList.add("on");gm.setAttribute("aria-hidden","false");D.documentElement.classList.add("lock")}
+var gb=$("#galbtn"),gm=$("#galm");if(gb&&gm){D.body.appendChild(gm);function gOpen(){gm.classList.add("on");gm.setAttribute("aria-hidden","false");D.documentElement.classList.add("lock")}
 function gClose(){gm.classList.remove("on");gm.setAttribute("aria-hidden","true");D.documentElement.classList.remove("lock")}
 gb.addEventListener("click",gOpen);$("#galx").addEventListener("click",gClose);
 D.addEventListener("keydown",function(e){if(e.key==="Escape"&&gm.classList.contains("on")&&!D.getElementById("lb")?.classList.contains("on"))gClose()})}
