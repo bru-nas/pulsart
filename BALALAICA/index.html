@@ -1476,10 +1476,11 @@ async function desenharArte(fmt){
   const [foto,logo]=await Promise.all([carregaImg(T.foto()),carregaImg(T.logo())]);
   cx.fillStyle=T.bg;cx.fillRect(0,0,W,H);
   const NEO=T.estilo==="neon", R=fmt==="reels";
-  const topH=NEO?(R?833:587):Math.round(H*(R?.36:.33));
-  const py=NEO?(R?70:50):(R?200:150),ph=NEO?(R?620:430):topH+80-py;
+  const lwN0=Math.min(380,W*.36);let lhN=logo?Math.min(170,lwN0*logo.height/logo.width):0;const lwN=logo?lhN*logo.width/logo.height:0,phN=Math.round(H*(R?.36:.36)),logoY=phN+14;
+  const topH=NEO?(R?833:587):logoY+lhN+6;
+  const py=NEO?(R?70:50):0,ph=NEO?(R?620:430):phN;
   if(foto){cx.save();const ch=Math.round(foto.height*(T.cortaFoto||1)),s0=Math.max(W/foto.width,ph/ch),iw=W/s0,ih=ph/s0;cx.drawImage(foto,(foto.width-iw)/2,Math.max(0,(ch-ih)*.1),iw,ih,0,py,W,ph);cx.restore();
-    let g=cx.createLinearGradient(0,py,0,py+ph);g.addColorStop(0,T.bg);g.addColorStop(.28,"rgba(0,0,0,0)");g.addColorStop(.72,"rgba(0,0,0,.1)");g.addColorStop(1,T.bg);cx.fillStyle=g;cx.fillRect(0,py,W,ph)}
+    let g=cx.createLinearGradient(0,py,0,py+ph);g.addColorStop(0,NEO?T.bg:"rgba(0,0,0,0)");g.addColorStop(NEO?.28:.6,"rgba(0,0,0,0)");g.addColorStop(NEO?.72:.82,"rgba(0,0,0,.1)");g.addColorStop(1,T.bg);cx.fillStyle=g;cx.fillRect(0,py,W,ph)}
   if(T.estilo==="vinil"){
     cx.save();cx.translate(W*.97,H*.94);for(let r=120;r<1100;r+=26){cx.beginPath();cx.arc(0,0,r,0,7);cx.strokeStyle="rgba(232,220,195,"+(r<300?.10:.055)+")";cx.lineWidth=2;cx.stroke()}
     cx.beginPath();cx.arc(0,0,96,0,7);cx.fillStyle=T.ac;cx.globalAlpha=.4;cx.fill();cx.restore();cx.globalAlpha=1;
@@ -1503,12 +1504,12 @@ async function desenharArte(fmt){
     let g=cx.createRadialGradient(W*.5,H*1.02,60,W*.5,H*1.02,H*.7);g.addColorStop(0,T.ac+"66");g.addColorStop(1,"transparent");cx.fillStyle=g;cx.fillRect(0,0,W,H);
     g=cx.createRadialGradient(W*.1,topH,20,W*.1,topH,520);g.addColorStop(0,T.ac+"33");g.addColorStop(1,"transparent");cx.fillStyle=g;cx.fillRect(0,0,W,H);
   }
-  if(logo){const lw=NEO?(R?330:260):Math.min(560,W*.52),lh=lw*logo.height/logo.width;cx.drawImage(logo,(W-lw)/2,NEO?(R?630:440):(R?96:62),lw,lh)}
+  if(logo){const lw=NEO?(R?330:260):lwN,lh=NEO?lw*logo.height/logo.width:lhN;cx.drawImage(logo,(W-lw)/2,NEO?(R?630:440):logoY,lw,lh)}
   cx.textAlign="center";cx.fillStyle=T.ac2||T.tx;cx.font="64px "+T.fh;
   const ty=topH+(T.estilo==="vinil"?60:34);
   cx.fillStyle=T.tx;cx.font=(T.pesoTit||"400")+" "+(fmt==="reels"?132:116)+"px "+T.fh;cx.fillText("AGENDA",W/2,ty+(fmt==="reels"?110:100));
   cx.fillStyle=T.ac;cx.font="500 30px "+T.fb;cx.letterSpacing="10px";cx.fillText("PRÓXIMOS SHOWS",W/2+5,ty+(fmt==="reels"?170:152));cx.letterSpacing="0px";
-  const L=futuros(ST.agenda).slice(0,NEO?(R?6:4):(R?8:6)), y0=ty+(fmt==="reels"?230:204), yEnd=H-(fmt==="reels"?210:150), avail=yEnd-y0, rh=Math.min(fmt==="reels"?190:165,avail/Math.max(L.length,1)), x0=110, yIni=y0+Math.max(0,(avail-rh*L.length)/2-20);
+  const L=futuros(ST.agenda).slice(0,NEO?(R?6:4):(R?7:4)), y0=ty+(fmt==="reels"?230:204), yEnd=H-(fmt==="reels"?210:150), avail=yEnd-y0, rh=Math.min(fmt==="reels"?190:165,avail/Math.max(L.length,1)), x0=110, yIni=y0+Math.max(0,(avail-rh*L.length)/2-20);
   L.forEach((s,i)=>{const y=yIni+i*rh,[a,m,d]=s.d.split("-").map(Number),dt=new Date(a,m-1,d),cy=y+rh/2;
     cx.textAlign="center";cx.fillStyle=T.tx;cx.font=(T.pesoTit||"400")+" "+Math.round(rh*.5)+"px "+T.fh;cx.fillText(String(d).padStart(2,"0"),x0+50,cy+rh*.1);
     cx.fillStyle=T.ac;cx.font="500 "+Math.round(rh*.19)+"px "+T.fb;cx.letterSpacing="4px";cx.fillText(MESES3[m-1],x0+50,cy+rh*.34);cx.letterSpacing="0px";
